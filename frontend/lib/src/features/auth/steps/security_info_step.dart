@@ -42,10 +42,10 @@ class _SecurityInfoStepState extends State<SecurityInfoStep> {
         ? 3
         : 2;
     final color = [
-      muted,
+      context.subtle,
       Colors.red.shade700,
       Colors.orange.shade900,
-      green,
+      context.accent,
     ][level];
     Widget passwordField(int i) => TextFormField(
       controller: i == 0 ? widget.password : widget.confirm,
@@ -86,14 +86,14 @@ class _SecurityInfoStepState extends State<SecurityInfoStep> {
       children: [
         Icon(
           met ? Icons.check_circle : Icons.radio_button_unchecked,
-          color: met ? green : muted,
+          color: met ? context.accent : context.subtle,
           size: 19,
         ),
         Expanded(
           child: Text(
             text,
             style: TextStyle(
-              color: met ? green : muted,
+              color: met ? context.accent : context.subtle,
               fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
@@ -111,7 +111,7 @@ class _SecurityInfoStepState extends State<SecurityInfoStep> {
           children: [
             Text(
               t.strength,
-              style: const TextStyle(color: navy, fontWeight: FontWeight.bold),
+              style: TextStyle(color: context.ink, fontWeight: FontWeight.bold),
             ),
             Text(
               ['', t.weak, t.fair, t.strong][level],
@@ -128,7 +128,7 @@ class _SecurityInfoStepState extends State<SecurityInfoStep> {
               child: Container(
                 height: 5,
                 decoration: BoxDecoration(
-                  color: i < level ? color : const Color(0xFFD6E5E2),
+                  color: i < level ? color : context.line,
                   borderRadius: BorderRadius.circular(6),
                 ),
               ),
@@ -141,7 +141,7 @@ class _SecurityInfoStepState extends State<SecurityInfoStep> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.panel,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
@@ -157,7 +157,7 @@ class _SecurityInfoStepState extends State<SecurityInfoStep> {
           ),
         ),
         const SizedBox(height: 14),
-        Text(t.demo, style: const TextStyle(color: muted, fontSize: 13)),
+        Text(t.demo, style: TextStyle(color: context.subtle, fontSize: 13)),
       ],
     );
   }

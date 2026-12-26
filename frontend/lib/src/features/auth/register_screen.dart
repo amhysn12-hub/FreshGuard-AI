@@ -120,9 +120,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         child: Scaffold(
           appBar: AppBar(
             leading: BackButton(onPressed: back),
-            backgroundColor: Colors.white,
-            surfaceTintColor: Colors.white,
-            foregroundColor: navy,
+            backgroundColor: context.panel,
+            surfaceTintColor: context.panel,
+            foregroundColor: context.ink,
             centerTitle: true,
             title: Text(
               t.create,
@@ -137,8 +137,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     widget.onToggleLanguage();
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: green,
-                    side: const BorderSide(color: Color(0xFFB6DAD1)),
+                    foregroundColor: context.accent,
+                    side: BorderSide(color: context.line),
                     minimumSize: const Size(0, 36),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     textStyle: const TextStyle(
@@ -163,16 +163,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   Container(
                     width: double.infinity,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.vertical(
+                    decoration: BoxDecoration(
+                      color: context.panel,
+                      borderRadius: const BorderRadius.vertical(
                         bottom: Radius.circular(32),
                       ),
                     ),
-                    child: Image.asset(
-                      'assets/images/logo/fresh_guard_original.jpeg',
-                      height: page == 0 ? 94 : 118,
-                      semanticLabel: 'Fresh Guard AI',
+                    child: Center(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(22),
+                        child: Image.asset(
+                          'assets/images/logo/fresh_guard_original.jpeg',
+                          height: page == 0 ? 94 : 118,
+                          semanticLabel: 'Fresh Guard AI',
+                        ),
+                      ),
                     ),
                   ),
                   ConstrainedBox(
@@ -188,16 +193,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             children: [
                               Text(
                                 [t.personal, t.business, t.security][page],
-                                style: const TextStyle(
-                                  color: navy,
+                                style: TextStyle(
+                                  color: context.ink,
                                   fontSize: 21,
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
                               Text(
                                 t.step(page),
-                                style: const TextStyle(
-                                  color: green,
+                                style: TextStyle(
+                                  color: context.accent,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -214,8 +219,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   height: 5,
                                   decoration: BoxDecoration(
                                     color: i <= page
-                                        ? green
-                                        : const Color(0xFFD6E5E2),
+                                        ? context.accent
+                                        : context.line,
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                 ),
@@ -296,7 +301,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             children: [
                               Text(
                                 t.existing,
-                                style: const TextStyle(color: muted),
+                                style: TextStyle(color: context.subtle),
                               ),
                               TextButton(
                                 onPressed: () => Navigator.pop(context),

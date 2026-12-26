@@ -23,16 +23,28 @@ class AppStrings {
   String get attention => isArabic ? 'تحتاج متابعة' : 'Needs attention';
   String get critical => isArabic ? 'حالة حرجة' : 'Critical';
   String get delivered => isArabic ? 'تم التسليم' : 'Delivered';
-  String get banana => isArabic ? 'موز كافنديش' : 'Cavendish bananas';
-  String get apple => isArabic ? 'تفاح أحمر' : 'Red apples';
+  String get banana => isArabic ? 'موز' : 'Bananas';
+  String get apple => isArabic ? 'تفاح' : 'Apples';
   String get track => isArabic ? 'متابعة الشحنات' : 'Track shipments';
   String get offers =>
       isArabic ? 'الشحنات المتاحة للاستيراد' : 'Shipments available for import';
   String get available => isArabic ? 'متاحة للاستيراد' : 'Available for import';
   String get alerts => isArabic ? 'الإشعارات' : 'Notifications';
   String get account => isArabic ? 'حسابي' : 'Account';
+  String get editPhoto =>
+      isArabic ? 'تغيير الصورة من المعرض' : 'Change photo from gallery';
+  String get photoError => isArabic
+      ? 'تعذّر عرض الصورة. اختر صورة أخرى.'
+      : 'Could not display this photo. Choose another one.';
+  String get copyCode => isArabic ? 'نسخ معرّف التاجر' : 'Copy merchant ID';
+  String get copied => isArabic ? 'تم نسخ معرّف التاجر' : 'Merchant ID copied';
+  String get totalShipments => isArabic ? 'إجمالي الشحنات' : 'Total shipments';
+  String get contact => isArabic ? 'معلومات التواصل' : 'Contact information';
+  String get fullName => isArabic ? 'الاسم الكامل' : 'Full name';
+  String get verification => isArabic ? 'حالة التوثيق' : 'Verification';
+  String get unverified => isArabic ? 'غير موثّق' : 'Unverified';
   String amount(int tons) => isArabic ? '$tons طن' : '$tons t';
-  String price(int value) => isArabic ? '$value د.أ / طن' : 'JOD $value / t';
+  String price(String value) => isArabic ? '$value د.أ / طن' : 'JOD $value / t';
   String previewOnly(String title) => isArabic
       ? '$title غير متاح في هذه المعاينة'
       : '$title is unavailable in this preview';
@@ -76,8 +88,8 @@ class AppStrings {
   String get dateHint =>
       isArabic ? 'اختر تاريخ ميلادك' : 'Select your birth date';
   String get age => isArabic
-      ? 'يجب أن يكون عمرك 18 عامًا على الأقل'
-      : 'You must be at least 18 years old';
+      ? 'العمر المسموح من 18 إلى 120 سنة'
+      : 'Age must be between 18 and 120';
   String get email => isArabic ? 'البريد الإلكتروني' : 'Email Address';
   String get emailHint =>
       isArabic ? 'أدخل بريدك الإلكتروني' : 'Enter your email address';
@@ -141,7 +153,7 @@ class AppStrings {
   String get idPrompt =>
       isArabic ? 'أدخل الرقم الوطني' : 'Enter your national ID';
   String get digitsOnly =>
-      isArabic ? 'هذا الحقل يقبل الأرقام فقط' : 'Use digits only';
+      isArabic ? 'استخدم الأرقام الإنجليزية 0–9 فقط' : 'Use digits 0–9 only';
   String get upperRule =>
       isArabic ? 'حرف إنجليزي كبير (A–Z)' : 'An uppercase letter (A–Z)';
   String get lowerRule =>
@@ -183,7 +195,7 @@ class AppStrings {
       ? 'يبقى المعرّف في الذاكرة خلال هذه الجلسة فقط.'
       : 'Your ID is remembered only during this session.';
   String step(int index) =>
-      isArabic ? 'الخطوة ${'١٢٣'[index]} من ٣' : 'Step ${index + 1} of 3';
+      isArabic ? 'الخطوة ${index + 1} من 3' : 'Step ${index + 1} of 3';
   String digits(int n) =>
       isArabic ? 'أدخل $n أرقام بالضبط' : 'Enter exactly $n digits';
   String get nameError => isArabic ? 'تحقّق من الاسم' : 'Check this name';
@@ -204,4 +216,64 @@ class AppStrings {
           'Cooperative',
           'Other',
         ];
+}
+
+extension ExportStrings on AppStrings {
+  String pick(String a, String e) => isArabic ? a : e;
+  String get createOffer => pick('إنشاء عرض تصدير', 'Create export offer');
+  String get productInfo => pick('معلومات المنتج', 'Product information');
+  String get selectFruit => pick('اختر نوع المنتج', 'Choose a product');
+  String get originCountry => pick('بلد المنشأ', 'Country of origin');
+  String get quantity => pick('الكمية', 'Quantity');
+  String get weightUnit => pick('الوحدة', 'Unit');
+  String get packaging => pick('نوع التعبئة', 'Packaging');
+  String get saveDraft => pick('حفظ كمسودة', 'Save draft');
+  String get savedDraft => pick(
+    'حُفظت المسودة لهذا الحساب حتى إغلاق التطبيق بالكامل',
+    'Draft saved for this account until the app closes',
+  );
+  String get restoredDraft => pick('تم استرجاع المسودة', 'Draft restored');
+  String get incomplete => pick(
+    'راجع الحقول المميزة قبل المتابعة',
+    'Check the highlighted fields before continuing',
+  );
+  String get positive => pick(
+    'أدخل من 10 إلى 40 طنًا، حتى 3 منازل عشرية',
+    'Enter 10–40 tons, up to 3 decimal places',
+  );
+}
+
+extension ShippingStrings on AppStrings {
+  String get shippingTitle => pick('الشحن والتسعير', 'Shipping & pricing');
+  String get dispatchCountry => pick('دولة الانطلاق', 'Departure country');
+  String get dispatchCity => pick('مدينة الانطلاق', 'Departure city');
+  String get arrivalCountry => pick('دولة الوجهة', 'Destination country');
+  String get arrivalCity => pick('مدينة الوجهة', 'Destination city');
+  String get departureDate => pick('تاريخ الشحن المتوقع', 'Expected departure');
+  String get arrivalDate => pick('تاريخ الوصول المتوقع', 'Expected arrival');
+  String get currency => pick('العملة', 'Currency');
+  String get totalPrice => pick('إجمالي سعر المنتج', 'Product total');
+  String get invalidDate =>
+      pick('راجع تسلسل التواريخ', 'Check the order of dates');
+}
+
+extension ReviewStrings on AppStrings {
+  String get review => pick('مراجعة العرض', 'Review offer');
+  String get publish => pick('نشر العرض', 'Publish offer');
+  String get accuracy => pick(
+    'أؤكد صحة المعلومات المدخلة',
+    'I confirm the information is accurate',
+  );
+  String get lifetime => pick(
+    'سيبقى العرض متاحًا لمدة 48 ساعة من لحظة النشر.',
+    'The offer stays available for 48 hours from publication.',
+  );
+  String get shippingRule => pick(
+    'أول يوم للشحن هو اليوم التالي لانتهاء مهلة العرض البالغة 48 ساعة. أقصى مهلة للشحن 90 يومًا ومدة الرحلة حتى 30 يومًا.',
+    'Shipping starts no earlier than the day after the 48-hour offer expires. Depart within 90 days, with up to 30 days in transit.',
+  );
+  String get stale => pick(
+    'راجع بيانات الشحن وتأكد من صلاحية التواريخ.',
+    'Check shipping details and dates.',
+  );
 }

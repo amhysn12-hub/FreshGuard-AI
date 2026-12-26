@@ -1,3 +1,5 @@
+import '../../export/models/shipping_details.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
@@ -18,22 +20,37 @@ class ShipmentCard extends StatelessWidget {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
     final s = shipment;
     final info = t.isArabic ? s.ar : s.en;
+    final total = s.pricePerTon == null || s.currency == null
+        ? null
+        : (ShippingDetails()
+                ..price = s.pricePerTon!
+                ..currency = s.currency!)
+              .total(s.tons.toString());
     final banana = s.fruit == Fruit.banana;
     final (status, color) = switch (s.status) {
-      ShipmentStatus.pending => (t.waiting, muted),
-      ShipmentStatus.inTransit => (t.moving, green),
-      ShipmentStatus.attention => (t.attention, const Color(0xFFAB5200)),
-      ShipmentStatus.critical => (t.critical, const Color(0xFFBB3736)),
-      ShipmentStatus.delivered => (t.delivered, const Color(0xFF1474AF)),
+      ShipmentStatus.pending => (t.waiting, context.subtle),
+      ShipmentStatus.inTransit => (t.moving, context.accent),
+      ShipmentStatus.attention => (
+        t.attention,
+        context.dark ? const Color(0xFFFFBC77) : const Color(0xFFAB5200),
+      ),
+      ShipmentStatus.critical => (
+        t.critical,
+        context.dark ? const Color(0xFFFF9491) : const Color(0xFFBB3736),
+      ),
+      ShipmentStatus.delivered => (
+        t.delivered,
+        context.dark ? const Color(0xFF84CDFF) : const Color(0xFF1474AF),
+      ),
     };
-    const bold = TextStyle(
-      color: navy,
+    final bold = TextStyle(
+      color: context.ink,
       fontSize: 14,
       fontWeight: FontWeight.bold,
       height: 1.6,
     );
-    const small = TextStyle(
-      color: muted,
+    final small = TextStyle(
+      color: context.subtle,
       fontSize: 12.5,
       fontWeight: FontWeight.w600,
       height: 1.6,
@@ -42,8 +59,8 @@ class ShipmentCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 4,
       children: [
-        Icon(icon, color: muted, size: 17),
-        Text(text, style: small.copyWith(color: navy)),
+        Icon(icon, color: context.subtle, size: 17),
+        Text(text, style: small.copyWith(color: context.ink)),
       ],
     );
     Widget location(bool start) => Expanded(
@@ -64,9 +81,9 @@ class ShipmentCard extends StatelessWidget {
     return Material(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(19),
-        side: const BorderSide(color: Color(0xFFD9E6E3)),
+        side: BorderSide(color: context.line),
       ),
-      color: Colors.white,
+      color: context.panel,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => ScaffoldMessenger.of(context)
@@ -148,15 +165,15 @@ class ShipmentCard extends StatelessWidget {
                         Row(
                           spacing: 5,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.person_outline_rounded,
                               size: 18,
-                              color: green,
+                              color: context.accent,
                             ),
                             Expanded(
                               child: Text(
                                 '${importing ? t.origin : t.destination} ${info.merchant}',
-                                style: bold.copyWith(color: green),
+                                style: bold.copyWith(color: context.accent),
                               ),
                             ),
                           ],
@@ -167,10 +184,40 @@ class ShipmentCard extends StatelessWidget {
                   Text(t.amount(s.tons), style: bold),
                 ],
               ),
+              const SizedBox(height: 10),
+              if (total != null)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        t.pick('سعر الطن', 'Price per ton'),
+                        style: small,
+                      ),
+                    ),
+                    Text(
+                      '${ShippingDetails.formatPrice(s.pricePerTon!)} ${s.currency}',
+                      textDirection: TextDirection.ltr,
+                      style: bold,
+                    ),
+                  ],
+                ),
+              Row(
+                children: [
+                  Expanded(child: Text(t.totalPrice, style: small)),
+                  Text(
+                    total == null
+                        ? t.pick('غير متوفر', 'Unavailable')
+                        : '$total ${s.currency}',
+                    style: total == null
+                        ? small
+                        : bold.copyWith(color: context.accent),
+                  ),
+                ],
+              ),
               const SizedBox(height: 14),
               Container(
                 decoration: BoxDecoration(
-                  color: mist,
+                  color: context.tint,
                   borderRadius: BorderRadius.circular(13),
                 ),
                 padding: const EdgeInsets.symmetric(
@@ -180,12 +227,12 @@ class ShipmentCard extends StatelessWidget {
                 child: Row(
                   children: [
                     location(true),
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.symmetric(horizontal: 6),
                       child: Icon(
                         Icons.arrow_forward_rounded,
                         size: 22,
-                        color: green,
+                        color: context.accent,
                       ),
                     ),
                     location(false),
@@ -209,7 +256,7 @@ class ShipmentCard extends StatelessWidget {
                 value: s.percent / 100,
                 minHeight: 6,
                 borderRadius: BorderRadius.circular(8),
-                backgroundColor: const Color(0xFFE4EEEC),
+                backgroundColor: context.line,
                 color: color,
               ),
               if (s.temperature != null || s.hours != null) ...[
@@ -228,18 +275,21 @@ class ShipmentCard extends StatelessWidget {
                   ],
                 ),
               ],
-              const Divider(height: 21, color: Color(0xFFE3EDEB)),
+              Divider(height: 21, color: context.line),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 6,
                 children: [
                   Flexible(
-                    child: Text(t.details, style: bold.copyWith(color: green)),
+                    child: Text(
+                      t.details,
+                      style: bold.copyWith(color: context.accent),
+                    ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.arrow_forward_rounded,
                     size: 18,
-                    color: green,
+                    color: context.accent,
                   ),
                 ],
               ),

@@ -7,6 +7,8 @@ typedef ShipmentLabels = ({String merchant, String origin, String destination});
 class Shipment {
   const Shipment({
     required this.id,
+    this.pricePerTon,
+    this.currency,
     required this.fruit,
     required this.tons,
     required this.status,
@@ -17,6 +19,7 @@ class Shipment {
     required this.en,
   });
   final String id;
+  final String? pricePerTon, currency;
   final Fruit fruit;
   final int tons, percent;
   final int? temperature, hours;

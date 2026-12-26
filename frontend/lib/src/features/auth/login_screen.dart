@@ -56,9 +56,9 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _busy = true);
     FocusScope.of(context).unfocus();
     try {
-      final firstName = await _auth.login(_id.text, _password.text);
+      final profile = await _auth.login(_id.text, _password.text);
       if (!mounted) return;
-      if (firstName != null) {
+      if (profile != null) {
         setState(() {
           _submitted = false;
           _hidden = true;
@@ -69,7 +69,8 @@ class _LoginScreenState extends State<LoginScreen> {
         await Navigator.of(context).push<void>(
           MaterialPageRoute(
             builder: (_) => HomeScreen(
-              firstName: firstName,
+              profile: profile,
+              auth: _auth,
               onToggleLanguage: widget.onToggleLanguage,
             ),
           ),
@@ -121,9 +122,9 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Container(
                 width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(
+                decoration: BoxDecoration(
+                  color: context.panel,
+                  borderRadius: const BorderRadius.vertical(
                     bottom: Radius.circular(36),
                   ),
                 ),
@@ -136,11 +137,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Image.asset(
-                            'assets/images/logo/fresh_guard_original.jpeg',
-                            height: logoSize,
-                            fit: BoxFit.contain,
-                            semanticLabel: 'Fresh Guard AI',
+                          child: Center(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(22),
+                              child: Image.asset(
+                                'assets/images/logo/fresh_guard_original.jpeg',
+                                height: logoSize,
+                                fit: BoxFit.contain,
+                                semanticLabel: 'Fresh Guard AI',
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -153,11 +159,11 @@ class _LoginScreenState extends State<LoginScreen> {
                             widget.onToggleLanguage();
                           },
                           style: OutlinedButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: green,
+                            backgroundColor: context.panel,
+                            foregroundColor: context.accent,
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             minimumSize: const Size(0, 36),
-                            side: const BorderSide(color: Color(0xFFB6DAD1)),
+                            side: BorderSide(color: context.line),
                             textStyle: const TextStyle(
                               fontFamily: 'Cairo',
                               fontSize: 13,
@@ -189,8 +195,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text(
                             t.welcome,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: navy,
+                            style: TextStyle(
+                              color: context.ink,
                               fontSize: 28,
                               fontWeight: FontWeight.w800,
                             ),
@@ -198,7 +204,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text(
                             t.subtitle,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: muted, fontSize: 15),
+                            style: TextStyle(
+                              color: context.subtle,
+                              fontSize: 15,
+                            ),
                           ),
                           const SizedBox(height: 24),
                           _Label(t.idLabel),
@@ -209,7 +218,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 context,
                                 InputValidators.emailInput,
                                 t.invalidId,
-                                digits: true,
                               ),
                             ],
                             onChanged: (_) => setState(() {}),
@@ -228,8 +236,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               helperText:
                                   _id.text.isNotEmpty &&
                                       !_id.text.contains('@') &&
-                                      RegExp('[0-9٠-٩۰-۹+]')
-                                          .hasMatch(_id.text[0])
+                                      RegExp('[0-9+]').hasMatch(_id.text[0])
                                   ? t.international
                                   : null,
                               helperMaxLines: 2,
@@ -284,8 +291,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                     Checkbox(
                                       value: _remember,
                                       visualDensity: VisualDensity.compact,
-                                      side: const BorderSide(
-                                        color: muted,
+                                      side: BorderSide(
+                                        color: context.subtle,
                                         width: 1.4,
                                       ),
                                       shape: RoundedRectangleBorder(
@@ -297,8 +304,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ),
                                     Text(
                                       t.remember,
-                                      style: const TextStyle(
-                                        color: navy,
+                                      style: TextStyle(
+                                        color: context.ink,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -344,7 +351,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             children: [
                               Text(
                                 t.noAccount,
-                                style: const TextStyle(color: muted),
+                                style: TextStyle(color: context.subtle),
                               ),
                               TextButton(
                                 onPressed: _busy ? null : _register,
@@ -374,10 +381,10 @@ class _Label extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 7),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontWeight: FontWeight.w700,
         fontSize: 15,
-        color: navy,
+        color: context.ink,
       ),
     ),
   );

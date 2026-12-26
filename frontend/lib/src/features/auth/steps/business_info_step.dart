@@ -1,3 +1,5 @@
+import '../../../validators/markets.dart';
+
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 
@@ -26,6 +28,7 @@ class CountryField extends StatelessWidget {
       onTap: () {
         FocusScope.of(context).unfocus();
         showCountryPicker(
+          countryFilter: List.of(Markets.countries),
           context: context,
           onSelect: onSelect,
           countryListTheme: CountryListThemeData(
@@ -47,7 +50,7 @@ class CountryField extends StatelessWidget {
           ),
           suffixIcon: const Icon(Icons.keyboard_arrow_down_rounded),
         ),
-        child: Text(name, style: const TextStyle(color: navy, fontSize: 15)),
+        child: Text(name, style: TextStyle(color: context.ink, fontSize: 15)),
       ),
     );
   }
@@ -57,9 +60,11 @@ class BusinessInfoStep extends StatefulWidget {
   const BusinessInfoStep({
     super.key,
     required this.draft,
+    this.editing = false,
     required this.onNext,
   });
   final RegistrationData draft;
+  final bool editing;
   final VoidCallback onNext;
   @override
   State<BusinessInfoStep> createState() => _BusinessInfoStepState();
@@ -91,9 +96,7 @@ class _BusinessInfoStepState extends State<BusinessInfoStep> {
           ? t.cityRule
           : t.businessRule;
       return TextFormField(
-        inputFormatters: [
-          InputValidators.restrict(context, pattern, message, digits: true),
-        ],
+        inputFormatters: [InputValidators.restrict(context, pattern, message)],
         initialValue: value,
         onChanged: save,
         textInputAction: last ? TextInputAction.done : TextInputAction.next,
@@ -125,22 +128,26 @@ class _BusinessInfoStepState extends State<BusinessInfoStep> {
           200,
           (v) => d.company = v,
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 5,
-          children: [
-            Text(
-              t.registeredIn,
-              style: const TextStyle(color: navy, fontWeight: FontWeight.bold),
-            ),
-            CountryField(
-              country: d.registrationCountry,
-              onSelect: (c) {
-                if (mounted) setState(() => d.registrationCountry = c);
-              },
-            ),
-          ],
-        ),
+        if (!widget.editing)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 5,
+            children: [
+              Text(
+                t.registeredIn,
+                style: TextStyle(
+                  color: context.ink,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              CountryField(
+                country: d.registrationCountry,
+                onSelect: (c) {
+                  if (mounted) setState(() => d.registrationCountry = c);
+                },
+              ),
+            ],
+          ),
         DropdownButtonFormField<int>(
           initialValue: d.type,
           isExpanded: true,
@@ -158,14 +165,15 @@ class _BusinessInfoStepState extends State<BusinessInfoStep> {
           onChanged: (v) => d.type = v,
           validator: (v) => v == null ? t.typeHint : null,
         ),
-        field(
-          t.registration,
-          d.registration,
-          Icons.badge_outlined,
-          100,
-          (v) => d.registration = v,
-          code: true,
-        ),
+        if (!widget.editing)
+          field(
+            t.registration,
+            d.registration,
+            Icons.badge_outlined,
+            100,
+            (v) => d.registration = v,
+            code: true,
+          ),
         field(
           t.city,
           d.city,

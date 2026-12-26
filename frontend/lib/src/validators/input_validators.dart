@@ -1,3 +1,6 @@
+import 'business_rules.dart';
+import 'markets.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
@@ -32,11 +35,10 @@ class InputValidators {
   static TextInputFormatter restrict(
     BuildContext context,
     RegExp allowed,
-    String message, {
-    bool digits = false,
-  }) => TextInputFormatter.withFunction((oldValue, newValue) {
-    final text = digits ? asciiDigits(newValue.text) : newValue.text;
-    if (!allowed.hasMatch(text)) {
+    String message,
+  ) => TextInputFormatter.withFunction((oldValue, newValue) {
+    final text = newValue.text;
+    if (BusinessRules.foreignDigit.hasMatch(text) || !allowed.hasMatch(text)) {
       final messenger = ScaffoldMessenger.of(context);
       messenger.clearSnackBars();
       messenger.showSnackBar(
@@ -44,14 +46,8 @@ class InputValidators {
       );
       return oldValue;
     }
-    return text == newValue.text ? newValue : newValue.copyWith(text: text);
+    return newValue;
   });
-
-  static DateTime latestBirthday(DateTime today) {
-    final year = today.year - 18;
-    final lastDay = DateTime(year, today.month + 1, 0).day;
-    return DateTime(year, today.month, today.day.clamp(1, lastDay));
-  }
 
   static bool email(String raw) {
     final address = raw.trim();
@@ -75,8 +71,8 @@ class InputValidators {
   }
 
   static String? normalizedPhone(String raw, String region) {
-    if (raw.length > 40) return null;
-    final digits = asciiDigits(raw.trim()).replaceAll(RegExp(r'[\s()-]'), '');
+    if (!Markets.countries.contains(region) || raw.length > 40) return null;
+    final digits = raw;
     if (!RegExp(r'^\+?[0-9]+$').hasMatch(digits)) return null;
     if (region == 'JO' &&
         !RegExp(r'^(?:\+962|0)?7[0-9]{8}$').hasMatch(digits)) {
@@ -97,16 +93,12 @@ class InputValidators {
     }
   }
 
-  static String asciiDigits(String raw) => raw.replaceAllMapped(
-    RegExp('[٠-٩۰-۹]'),
-    (m) => (m[0]!.codeUnitAt(0) % 16).toString(),
-  );
   static bool phone(String raw, String region) =>
       normalizedPhone(raw, region) != null;
   static String? loginKey(String raw) {
     if (email(raw)) return raw.trim().toLowerCase();
     if (!raw.trim().startsWith('+')) return normalizedPhone(raw, 'JO');
-    final digits = asciiDigits(raw).replaceAll(RegExp(r'[\s()-]'), '');
+    final digits = raw;
     if (!RegExp(r'^\+[0-9]{5,15}$').hasMatch(digits)) return null;
     try {
       final number = PhoneNumber.parse(digits);
@@ -118,13 +110,18 @@ class InputValidators {
 
   static const idLengths = {'JO': 10, 'EG': 14, 'AE': 15, 'SA': 10};
   static String idKey(String raw) =>
-      asciiDigits(raw).toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
+      raw.toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
   static bool validId(String raw, String iso) {
     final value = idKey(raw);
-    if (raw.length > 64 || RegExp(r'^0+$').hasMatch(value)) return false;
+    if (!Markets.countries.contains(iso) ||
+        BusinessRules.foreignDigit.hasMatch(raw) ||
+        raw.length > 64 ||
+        RegExp(r'^0+$').hasMatch(value)) {
+      return false;
+    }
     final length = idLengths[iso];
     if (length != null) {
-      return numeric.hasMatch(asciiDigits(raw)) &&
+      return numeric.hasMatch(raw) &&
           value.length == length &&
           RegExp(r'^[0-9]+$').hasMatch(value);
     }
@@ -134,7 +131,8 @@ class InputValidators {
 
   static bool text(String raw, int max, {int min = 2}) {
     final v = raw.trim();
-    return v.runes.length >= min &&
+    return !BusinessRules.foreignDigit.hasMatch(raw) &&
+        v.runes.length >= min &&
         v.runes.length <= max &&
         RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(v) &&
         !RegExp(r'[\x00-\x1f\x7f]').hasMatch(raw);
@@ -144,7 +142,8 @@ class InputValidators {
       p.runes.length >= 15 && p.runes.length <= 32;
   static bool upper(String p) => RegExp('[A-Z]').hasMatch(p);
   static bool lower(String p) => RegExp('[a-z]').hasMatch(p);
-  static bool digit(String p) => RegExp('[0-9]').hasMatch(p);
+  static bool digit(String p) =>
+      !BusinessRules.foreignDigit.hasMatch(p) && RegExp('[0-9]').hasMatch(p);
   static bool special(String p) =>
       RegExp(r'[\p{P}\p{S}]', unicode: true).hasMatch(p);
   static bool validPassword(String p) =>

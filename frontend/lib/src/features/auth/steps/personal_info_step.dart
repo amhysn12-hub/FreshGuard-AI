@@ -1,3 +1,7 @@
+import '../../../localization/number_calendar.dart';
+import '../../../validators/business_rules.dart';
+import '../../../validators/markets.dart';
+
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 
@@ -37,12 +41,16 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
   RegistrationData get data => widget.draft;
   Future<void> _pickDate(FormFieldState<DateTime> field, AppStrings t) async {
     FocusScope.of(context).unfocus();
-    final last = InputValidators.latestBirthday(DateTime.now());
+    final now = DateTime.now();
+    final last = BusinessRules.youngest(now);
     final selected = await showDatePicker(
+      builder: numberCalendar,
       context: context,
-      firstDate: DateTime(1900),
+      firstDate: BusinessRules.oldest(now),
       lastDate: last,
-      initialDate: data.birthDate ?? last,
+      initialDate: BusinessRules.validBirth(data.birthDate, now)
+          ? data.birthDate
+          : last,
       helpText: t.age,
       initialEntryMode: DatePickerEntryMode.calendarOnly,
       initialDatePickerMode: DatePickerMode.year,
@@ -55,6 +63,7 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
   void _country(AppStrings t) {
     FocusScope.of(context).unfocus();
     showCountryPicker(
+      countryFilter: List.of(Markets.countries),
       context: context,
       showPhoneCode: true,
       countryListTheme: CountryListThemeData(
@@ -73,8 +82,8 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
     padding: const EdgeInsets.only(bottom: 5),
     child: Text(
       text,
-      style: const TextStyle(
-        color: navy,
+      style: TextStyle(
+        color: context.ink,
         fontSize: 15,
         fontWeight: FontWeight.w700,
       ),
@@ -117,7 +126,7 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
         decoration: InputDecoration(
           labelText: names[i],
           helperText: optional ? t.optional : null,
-          labelStyle: const TextStyle(fontSize: 14, color: muted),
+          labelStyle: TextStyle(fontSize: 14, color: context.subtle),
         ),
       );
     }
@@ -126,7 +135,7 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _label(t.documents),
-        Text(t.testOnly, style: const TextStyle(fontSize: 13, color: muted)),
+        Text(t.testOnly, style: TextStyle(fontSize: 13, color: context.subtle)),
         const SizedBox(height: 7),
         LayoutBuilder(
           builder: (context, c) {
@@ -165,7 +174,6 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
                   ? InputValidators.internationalId
                   : InputValidators.numeric,
               length == null ? t.idError : t.digitsOnly,
-              digits: true,
             ),
           ],
           focusNode: _idFocus,
@@ -203,7 +211,7 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
           initialValue: data.birthDate,
           validator: (v) => v == null
               ? t.dateHint
-              : v.isAfter(InputValidators.latestBirthday(DateTime.now()))
+              : !BusinessRules.validBirth(v, DateTime.now())
               ? t.age
               : null,
           builder: (field) {
@@ -218,12 +226,9 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
                   suffixIcon: const Icon(Icons.keyboard_arrow_down_rounded),
                 ),
                 child: Text(
-                  date == null
-                      ? t.dateHint
-                      : MaterialLocalizations.of(context)
-                            .formatCompactDate(date),
+                  date == null ? t.dateHint : BusinessRules.date(date),
                   style: TextStyle(
-                    color: date == null ? const Color(0xFF647987) : navy,
+                    color: date == null ? context.subtle : context.ink,
                     fontSize: 14,
                   ),
                 ),
@@ -268,9 +273,9 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
             OutlinedButton(
               onPressed: () => _country(t),
               style: OutlinedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: navy,
-                side: const BorderSide(color: Color(0xFFD1E2DF)),
+                backgroundColor: context.panel,
+                foregroundColor: context.ink,
+                side: BorderSide(color: context.line),
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -304,7 +309,6 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
                     context,
                     InputValidators.numeric,
                     t.digitsOnly,
-                    digits: true,
                   ),
                 ],
                 focusNode: _phoneFocus,

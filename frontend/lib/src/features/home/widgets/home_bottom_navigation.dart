@@ -22,8 +22,8 @@ class HomeBottomNavigation extends StatelessWidget {
       Icons.person_outline_rounded,
     ];
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: context.panel,
         boxShadow: [
           BoxShadow(
             color: Color(0x0E103B4F),
@@ -55,17 +55,15 @@ class HomeBottomNavigation extends StatelessWidget {
                             height: 35,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: i == selectedIndex
-                                  ? const Color(0xFFE1F5EF)
-                                  : null,
+                              color: i == selectedIndex ? context.tint : null,
                               borderRadius: BorderRadius.circular(24),
                             ),
                             child: Icon(
                               icons[i],
                               size: 25,
                               color: i == selectedIndex
-                                  ? green
-                                  : const Color(0xFF405463),
+                                  ? context.accent
+                                  : context.subtle,
                             ),
                           ),
                           const SizedBox(height: 3),
@@ -76,7 +74,9 @@ class HomeBottomNavigation extends StatelessWidget {
                               fontWeight: i == selectedIndex
                                   ? FontWeight.w800
                                   : FontWeight.w600,
-                              color: i == selectedIndex ? green : navy,
+                              color: i == selectedIndex
+                                  ? context.accent
+                                  : context.ink,
                               fontSize: t.isArabic ? 12.5 : 11.5,
                               height: 1.55,
                             ),

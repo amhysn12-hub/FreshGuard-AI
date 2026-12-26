@@ -17,7 +17,7 @@ class ShipmentTabs extends StatelessWidget {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
     Widget tab(bool incoming) {
       final selected = importing == incoming;
-      final color = selected ? Colors.white : navy;
+      final color = selected ? Colors.white : context.ink;
       return Expanded(
         child: Semantics(
           selected: selected,
@@ -49,7 +49,7 @@ class ShipmentTabs extends StatelessWidget {
                   ),
                   CircleAvatar(
                     radius: 11,
-                    backgroundColor: selected ? Colors.white24 : mist,
+                    backgroundColor: selected ? Colors.white24 : context.tint,
                     child: Text(
                       (incoming ? Shipment.imports : Shipment.exports).length
                           .toString(),
@@ -69,9 +69,9 @@ class ShipmentTabs extends StatelessWidget {
     }
 
     return Material(
-      color: Colors.white,
+      color: context.panel,
       shape: RoundedRectangleBorder(
-        side: const BorderSide(color: Color(0xFFD9E6E3)),
+        side: BorderSide(color: context.line),
         borderRadius: BorderRadius.circular(17),
       ),
       child: Padding(

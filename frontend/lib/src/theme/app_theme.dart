@@ -39,3 +39,37 @@ final appTheme = ThemeData(
     ),
   ),
 );
+
+extension AppPalette on BuildContext {
+  bool get dark => Theme.of(this).brightness == Brightness.dark;
+  Color get ink => dark ? const Color(0xffe1f2fc) : navy;
+  Color get subtle => dark ? const Color(0xffafc6ce) : muted;
+  Color get accent => dark ? const Color(0xff66e1be) : green;
+  Color get panel => dark ? const Color(0xff142e39) : Colors.white;
+  Color get tint => dark ? const Color(0xff1f4648) : const Color(0xffe1f5ef);
+  Color get line => dark ? const Color(0xff34535c) : const Color(0xffd9e6e3);
+}
+
+final darkTheme = ThemeData(
+  fontFamily: 'Cairo',
+  brightness: Brightness.dark,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: green,
+    brightness: Brightness.dark,
+    primary: const Color(0xff66e1be),
+    surface: const Color(0xff142e39),
+  ),
+  scaffoldBackgroundColor: const Color(0xff091d26),
+  textButtonTheme: appTheme.textButtonTheme,
+  snackBarTheme: const SnackBarThemeData(
+    contentTextStyle: TextStyle(color: Colors.white, fontFamily: 'Cairo'),
+  ),
+  inputDecorationTheme: appTheme.inputDecorationTheme.copyWith(
+    fillColor: const Color(0xff142e39),
+    prefixIconColor: const Color(0xff66e1be),
+    suffixIconColor: Colors.white70,
+    hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
+    enabledBorder: _border(const Color(0xff34535c)),
+    focusedBorder: _border(const Color(0xff66e1be), 1.6),
+  ),
+);

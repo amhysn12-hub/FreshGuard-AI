@@ -16,12 +16,12 @@ class ShipmentPost {
     ShipmentPost(
       image: 'assets/images/shipments/banana.png',
       ar: (
-        product: 'موز — كافنديش',
+        product: 'موز',
         seller: 'شركة الوادي للتجارة الزراعية',
         place: 'الأغوار الشمالية، الأردن',
       ),
       en: (
-        product: 'Cavendish bananas',
+        product: 'Bananas',
         seller: 'Al Wadi Agricultural Trading',
         place: 'Northern Jordan Valley, Jordan',
       ),
@@ -31,12 +31,12 @@ class ShipmentPost {
     ShipmentPost(
       image: 'assets/images/shipments/apple.png',
       ar: (
-        product: 'تفاح — ريد ديليشس',
+        product: 'تفاح',
         seller: 'شركة البستان للتصدير',
         place: 'الشوبك، الأردن',
       ),
       en: (
-        product: 'Red Delicious apples',
+        product: 'Apples',
         seller: 'Al Bustan Exports',
         place: 'Shobak, Jordan',
       ),

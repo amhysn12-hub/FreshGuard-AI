@@ -1,3 +1,5 @@
+import '../../export/models/shipping_details.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../localization/app_strings.dart';
@@ -14,9 +16,9 @@ class ShipmentPostCard extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.panel,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFD9E6E3)),
+        border: Border.all(color: context.line),
         boxShadow: const [
           BoxShadow(
             color: Color(0x070D394B),
@@ -83,8 +85,8 @@ class ShipmentPostCard extends StatelessWidget {
               children: [
                 Text(
                   info.product,
-                  style: const TextStyle(
-                    color: navy,
+                  style: TextStyle(
+                    color: context.ink,
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
                     height: 1.5,
@@ -98,9 +100,9 @@ class ShipmentPostCard extends StatelessWidget {
                   children: [
                     Text(
                       info.seller,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
-                        color: muted,
+                        color: context.subtle,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -108,17 +110,17 @@ class ShipmentPostCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 3,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.location_on_outlined,
                           size: 16,
-                          color: muted,
+                          color: context.subtle,
                         ),
                         Flexible(
                           child: Text(
                             info.place,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
-                              color: muted,
+                              color: context.subtle,
                             ),
                           ),
                         ),
@@ -126,7 +128,7 @@ class ShipmentPostCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const Divider(color: Color(0xFFE4EDEB), height: 21),
+                Divider(color: context.line, height: 21),
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -136,15 +138,15 @@ class ShipmentPostCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       spacing: 6,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.inventory_2_outlined,
-                          color: muted,
+                          color: context.subtle,
                           size: 19,
                         ),
                         Text(
                           t.amount(post.tons),
-                          style: const TextStyle(
-                            color: navy,
+                          style: TextStyle(
+                            color: context.ink,
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             height: 1.55,
@@ -153,12 +155,43 @@ class ShipmentPostCard extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      t.price(post.pricePerTon),
-                      style: const TextStyle(
-                        color: Color(0xFF1076B8),
+                      t.price(
+                        ShippingDetails.formatPrice(
+                          post.pricePerTon.toString(),
+                        ),
+                      ),
+                      style: TextStyle(
+                        color: context.dark
+                            ? const Color(0xFF84CDFF)
+                            : const Color(0xFF1076B8),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         height: 1.55,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        t.totalPrice,
+                        style: TextStyle(
+                          color: context.ink,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Flexible(
+                      child: Text(
+                        '${(ShippingDetails()..price = post.pricePerTon.toString()).total(post.tons.toString())} JOD',
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(
+                          color: context.accent,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                        ),
                       ),
                     ),
                   ],

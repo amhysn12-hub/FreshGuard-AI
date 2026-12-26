@@ -1,4 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:country_picker/country_picker.dart';
+
+class MerchantProfile {
+  MerchantProfile(this.data, this.code);
+  final RegistrationData data;
+  final String code;
+  Uint8List? avatar;
+}
 
 class RegistrationData {
   final names = List.filled(4, '');

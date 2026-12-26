@@ -1,8 +1,16 @@
+import '../export/create_export_screen.dart';
+import '../export/widgets/offer_preview_card.dart';
+import '../export/repositories/in_memory_offer_repository.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../localization/app_strings.dart';
 import '../../theme/app_theme.dart';
 import '../shipments/shipments_screen.dart';
+import '../settings/settings_screen.dart';
+import '../auth/in_memory_auth_repository.dart';
+import '../account/account_screen.dart';
+import '../auth/registration_data.dart';
 import 'models/shipment_post.dart';
 import 'widgets/home_action_card.dart';
 import 'widgets/home_bottom_navigation.dart';
@@ -11,26 +19,67 @@ import 'widgets/shipment_post_card.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
-    required this.firstName,
+    required this.profile,
+    required this.auth,
     required this.onToggleLanguage,
   });
-  final String firstName;
+  final MerchantProfile profile;
+  final InMemoryAuthRepository auth;
   final VoidCallback onToggleLanguage;
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  final _scroll = ScrollController();
-  bool _shipments = false;
+enum _Page { home, shipments, account }
 
-  void _showShipments(bool show) {
+class _HomeScreenState extends State<HomeScreen> {
+  final offers = InMemoryOfferRepository.instance;
+  late final AppLifecycleListener lifecycle;
+  @override
+  void initState() {
+    super.initState();
+    offers.addListener(_refreshOffers);
+    offers.refresh();
+    lifecycle = AppLifecycleListener(onResume: offers.refresh);
+  }
+
+  void _refreshOffers() {
+    if (mounted) setState(() {});
+  }
+
+  final _scroll = ScrollController();
+  _Page _page = _Page.home;
+
+  Future<void> _settings() async {
+    final target = await Navigator.of(context).push<int>(
+      MaterialPageRoute(
+        builder: (_) =>
+            SettingsScreen(profile: widget.profile, auth: widget.auth),
+      ),
+    );
+    if (!mounted) return;
+    if (target == -1) {
+      ScaffoldMessenger.of(context).clearSnackBars();
+      Navigator.pop(context);
+      return;
+    }
+    _show(switch (target) {
+      0 => _Page.home,
+      2 => _Page.shipments,
+      3 => _Page.account,
+      _ => _page,
+    });
+  }
+
+  void _show(_Page page) {
     ScaffoldMessenger.of(context).clearSnackBars();
-    setState(() => _shipments = show);
+    setState(() => _page = page);
   }
 
   @override
   void dispose() {
+    lifecycle.dispose();
+    offers.removeListener(_refreshOffers);
     _scroll.dispose();
     super.dispose();
   }
@@ -60,17 +109,17 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return PopScope(
-      canPop: !_shipments,
+      canPop: _page == _Page.home,
       onPopInvokedWithResult: (popped, result) {
-        if (!popped && _shipments) _showShipments(false);
+        if (!popped && _page != _Page.home) _show(_Page.home);
       },
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
           toolbarHeight: 66,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
-          foregroundColor: navy,
+          backgroundColor: context.panel,
+          surfaceTintColor: context.panel,
+          foregroundColor: context.ink,
           titleSpacing: 18,
           centerTitle: false,
           title: Row(
@@ -98,9 +147,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               Flexible(
                 child: Text(
-                  _shipments ? t.shipments : t.home,
-                  style: const TextStyle(
-                    color: navy,
+                  [t.home, t.shipments, t.account][_page.index],
+                  style: TextStyle(
+                    color: context.ink,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                   ),
@@ -115,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 widget.onToggleLanguage();
               },
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFFB6DAD1)),
+                side: BorderSide(color: context.line),
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 minimumSize: const Size(0, 36),
                 textStyle: const TextStyle(
@@ -130,27 +179,27 @@ class _HomeScreenState extends State<HomeScreen> {
             IconButton(
               tooltip: t.settings,
               icon: const Icon(Icons.settings_outlined, size: 26),
-              onPressed: () => preview(t.settings),
+              onPressed: _settings,
             ),
             const SizedBox(width: 6),
           ],
         ),
         bottomNavigationBar: HomeBottomNavigation(
-          selectedIndex: _shipments ? 2 : 0,
+          selectedIndex: const [0, 2, 3][_page.index],
           onSelect: (i) {
             switch (i) {
               case 0:
-                if (_shipments) {
-                  _showShipments(false);
+                if (_page != _Page.home) {
+                  _show(_Page.home);
                 } else {
                   preview(t.home);
                 }
               case 1:
                 preview(t.alerts);
               case 2:
-                _showShipments(true);
+                _show(_Page.shipments);
               case 3:
-                preview(t.account);
+                _show(_Page.account);
             }
           },
         ),
@@ -160,7 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 640),
               child: IndexedStack(
-                index: _shipments ? 1 : 0,
+                index: _page.index,
                 children: [
                   ListView(
                     primary: false,
@@ -168,9 +217,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
                     children: [
                       Text(
-                        t.greet(widget.firstName),
-                        style: const TextStyle(
-                          color: navy,
+                        t.greet(widget.profile.data.names.first.trim()),
+                        style: TextStyle(
+                          color: context.ink,
                           fontWeight: FontWeight.w800,
                           fontSize: 26,
                           height: 1.55,
@@ -188,7 +237,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                 subtitle: t.newShipment,
                                 icon: Icons.file_upload_rounded,
                                 color: const Color(0xFF12876D),
-                                onTap: () => preview(t.exportTitle),
+                                onTap: () => Navigator.push<void>(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => CreateExportScreen(
+                                      owner: widget.profile,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                             Expanded(
@@ -197,7 +253,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 subtitle: t.track,
                                 icon: Icons.local_shipping_rounded,
                                 color: navy,
-                                onTap: () => _showShipments(true),
+                                onTap: () => _show(_Page.shipments),
                               ),
                             ),
                           ],
@@ -209,19 +265,36 @@ class _HomeScreenState extends State<HomeScreen> {
                         style: TextStyle(
                           fontSize: t.isArabic ? 19 : 18,
                           fontWeight: FontWeight.w700,
-                          color: navy,
+                          color: context.ink,
                           height: 1.55,
                         ),
                       ),
                       const SizedBox(height: 13),
-                      for (final post in ShipmentPost.samples)
+                      for (final offer in offers.visible)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 16),
-                          child: ShipmentPostCard(post: post),
+                          child: OfferPreviewCard(
+                            draft: offer.details,
+                            company: offer.company,
+                            id: offer.id,
+                          ),
                         ),
+                      if (!offers.showSamples && offers.visible.isEmpty)
+                        Text(
+                          t.isArabic
+                              ? 'لا توجد عروض متاحة حاليًا'
+                              : 'No active offers',
+                        ),
+                      if (offers.showSamples)
+                        for (final post in ShipmentPost.samples)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: ShipmentPostCard(post: post),
+                          ),
                     ],
                   ),
                   const ShipmentsScreen(),
+                  AccountScreen(profile: widget.profile),
                 ],
               ),
             ),
