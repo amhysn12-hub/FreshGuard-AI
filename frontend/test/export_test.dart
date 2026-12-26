@@ -47,7 +47,8 @@ void main() {
       expect(d.imageAsset, 'assets/images/shipments/banana.png');
       expect(repo.read(a)!.imageAsset, 'assets/images/shipments/apple.png');
       expect(repo.read(b), isNull);
-      repo.save(b, d);
+      expect(repo.save(b, d), false);
+      repo.save(b, ExportDraft()..choose(Fruit.banana));
       repo.read(a)!.choose(Fruit.banana);
       expect(repo.read(a)!.fruit, Fruit.apple);
       expect(repo.read(b)!.fruit, Fruit.banana);
@@ -77,7 +78,8 @@ void main() {
               onPressed: () => Navigator.push<void>(
                 c,
                 MaterialPageRoute(
-                  builder: (_) => CreateExportScreen(owner: owner),
+                  builder: (_) =>
+                      CreateExportScreen(owner: owner, saved: repo.read(owner)),
                 ),
               ),
               child: const Text('open'),

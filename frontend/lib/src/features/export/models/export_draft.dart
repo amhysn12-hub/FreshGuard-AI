@@ -14,6 +14,11 @@ enum Fruit {
 enum Packing { crates, cartons, other }
 
 class ExportDraft {
+  ExportDraft() : key = Object();
+  ExportDraft._(this.key, this.revision);
+  final Object key;
+  int revision = 0;
+
   ShippingDetails shipping = ShippingDetails();
 
   int step = 0;
@@ -36,7 +41,7 @@ class ExportDraft {
       (step == 0 || step == 1 && productValid || step == 2 && validAt(now));
   bool validAt(DateTime now) =>
       productValid && shipping.complete(quantity, now);
-  ExportDraft copy() => ExportDraft()
+  ExportDraft copy() => ExportDraft._(key, revision)
     ..shipping = shipping.copy()
     ..step = step
     ..fruit = fruit

@@ -6,10 +6,11 @@ import '../../../theme/app_theme.dart';
 class HomeBottomNavigation extends StatelessWidget {
   const HomeBottomNavigation({
     super.key,
+    this.alerts = 0,
     required this.selectedIndex,
     required this.onSelect,
   });
-  final int selectedIndex;
+  final int selectedIndex, alerts;
   final ValueChanged<int> onSelect;
   @override
   Widget build(BuildContext context) {
@@ -58,12 +59,16 @@ class HomeBottomNavigation extends StatelessWidget {
                               color: i == selectedIndex ? context.tint : null,
                               borderRadius: BorderRadius.circular(24),
                             ),
-                            child: Icon(
-                              icons[i],
-                              size: 25,
-                              color: i == selectedIndex
-                                  ? context.accent
-                                  : context.subtle,
+                            child: Badge.count(
+                              count: alerts,
+                              isLabelVisible: i == 1 && alerts > 0,
+                              child: Icon(
+                                icons[i],
+                                size: 25,
+                                color: i == selectedIndex
+                                    ? context.accent
+                                    : context.subtle,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 3),

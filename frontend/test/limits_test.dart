@@ -1,3 +1,4 @@
+import 'package:fresh_guard/src/features/export/models/market_city.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fresh_guard/src/validators/business_rules.dart';
@@ -9,6 +10,15 @@ import 'package:fresh_guard/src/features/export/repositories/in_memory_export_re
 import 'package:fresh_guard/src/features/auth/registration_data.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late MarketCity irbid, amman, riyadh, dubai;
+  setUpAll(() {
+    final jo = MarketCity.load('JO');
+    irbid = jo.firstWhere((c) => c.en == 'Irbid');
+    amman = jo.firstWhere((c) => c.en == 'Amman');
+    riyadh = (MarketCity.load('SA')).firstWhere((c) => c.en == 'Riyadh');
+    dubai = (MarketCity.load('AE')).firstWhere((c) => c.en == 'Dubai');
+  });
   test('Age is checked on calendar birthdays, including leap years', () {
     final now = DateTime(2026, 5, 12);
     expect(BusinessRules.validBirth(DateTime(2008, 5, 12), now), true);
@@ -82,13 +92,19 @@ void main() {
     final d = draft.shipping
       ..departure = Country.parse('JO')
       ..destination = Country.parse('JO')
-      ..from = 'عمّان'
-      ..to = 'عمان';
+      ..fromCity = amman
+      ..toCity = irbid;
     expect(repo.save(p, draft), false);
-    d.from = 'AMMAN';
-    d.to = ' Amman ';
+    d.destination = Country.parse('SA');
     expect(repo.save(p, draft), false);
-    d.to = 'Irbid';
+    d.toCity = riyadh;
+    expect(d.validFields(DateTime.now(), partial: true), true);
+    d.selectCountry(true, Country.parse('SA'));
+    expect(d.fromCity, isNull);
+    expect(d.destination, isNull);
+    expect(d.toCity, isNull);
+    d.selectCountry(false, Country.parse('AE'));
+    d.toCity = dubai;
     d.ship = DateTime.now();
     expect(repo.save(p, draft), false);
     d.ship = null;

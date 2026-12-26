@@ -60,9 +60,9 @@ class ReviewPublishStep extends StatelessWidget {
           edit: () => edit(1),
           values: {
             t.pick('الانطلاق', 'Departure'):
-                '${country(d.departure!)} · ${d.from.trim()}',
+                '${country(d.departure!)} · ${d.fromLabel(t.isArabic)}',
             t.pick('الوجهة', 'Destination'):
-                '${country(d.destination!)} · ${d.to.trim()}',
+                '${country(d.destination!)} · ${d.toLabel(t.isArabic)}',
             t.departureDate: date(d.ship!),
             t.arrivalDate: date(d.arrival!),
             t.pick('مدة الرحلة بالأيام', 'Transit days'): d.days.toString(),

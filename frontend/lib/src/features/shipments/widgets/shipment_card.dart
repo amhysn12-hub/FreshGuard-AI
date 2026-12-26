@@ -90,7 +90,14 @@ class ShipmentCard extends StatelessWidget {
           ..clearSnackBars()
           ..showSnackBar(
             SnackBar(
-              content: Text(t.unavailableDetails(s.id)),
+              content: Text(
+                s.status == ShipmentStatus.pending
+                    ? t.pick(
+                        'لم يتم شحن البضاعة بعد',
+                        'Shipment has not departed yet',
+                      )
+                    : t.unavailableDetails(s.id),
+              ),
               backgroundColor: navy,
               behavior: SnackBarBehavior.floating,
               duration: const Duration(seconds: 2),

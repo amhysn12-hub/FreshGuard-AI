@@ -1,3 +1,5 @@
+import '../models/market_city.dart';
+import '../widgets/city_picker.dart';
 import '../../../localization/number_calendar.dart';
 import '../../../validators/business_rules.dart';
 import '../../../validators/markets.dart';
@@ -54,7 +56,10 @@ class _ShippingState extends State<ShippingPricingStep> {
       ],
     );
     Widget country(bool source) => FormField<Country>(
-      key: ValueKey(source ? 'departure' : 'destination'),
+      key: ValueKey((
+        source,
+        source ? d.departure?.countryCode : d.destination?.countryCode,
+      )),
       initialValue: source ? d.departure : d.destination,
       validator: (v) => v != null && !Markets.countries.contains(v.countryCode)
           ? t.invalid
@@ -67,10 +72,10 @@ class _ShippingState extends State<ShippingPricingStep> {
             if (!source) {
               showDestinationPicker(context, t, (v) {
                 if (field.mounted) {
-                  d.destination = v;
+                  setState(() => d.selectCountry(false, v));
                   field.didChange(v);
                 }
-              });
+              }, d.departure?.countryCode);
               return;
             }
             showCountryPicker(
@@ -84,7 +89,7 @@ class _ShippingState extends State<ShippingPricingStep> {
               ),
               onSelect: (v) {
                 if (!field.mounted) return;
-                d.departure = v;
+                setState(() => d.selectCountry(true, v));
                 field.didChange(v);
               },
             );
@@ -106,28 +111,57 @@ class _ShippingState extends State<ShippingPricingStep> {
         );
       },
     );
-    Widget city(bool source) => TextFormField(
-      key: ValueKey(source ? 'from' : 'to'),
-      initialValue: source ? d.from : d.to,
-      decoration: InputDecoration(
-        labelText: source ? t.dispatchCity : t.arrivalCity,
-        prefixIcon: const Icon(Icons.location_city_outlined),
-      ),
-      onChanged: (v) {
-        if (source) {
-          d.from = v;
-        } else {
-          d.to = v;
-        }
-      },
-      validator: (v) => v == null || v.trim().isEmpty
-          ? requiredValue(null)
-          : !source && d.sameCity
-          ? t.pick('اختر مدينة مختلفة', 'Choose a different city')
-          : ExportValidators.city(v)
-          ? null
-          : t.cityRule,
-    );
+    Widget city(bool source) {
+      final iso = (source ? d.departure : d.destination)?.countryCode;
+      final value = source ? d.fromCity : d.toCity;
+      return FormField<MarketCity>(
+        key: ValueKey(('city', source, iso)),
+        initialValue: value,
+        validator: (c) => c == null
+            ? requiredValue(null)
+            : c.iso == iso
+            ? null
+            : t.invalid,
+        builder: (field) => InkWell(
+          key: ValueKey(source ? "from" : "to"),
+          onTap: iso == null
+              ? null
+              : () async {
+                  FocusScope.of(context).unfocus();
+                  final result = await showModalBottomSheet<MarketCity>(
+                    context: context,
+                    isScrollControlled: true,
+                    useSafeArea: true,
+                    showDragHandle: true,
+                    builder: (_) => CityPicker(iso),
+                  );
+                  if (!field.mounted || result == null || result.iso != iso) {
+                    return;
+                  }
+                  setState(() {
+                    if (source) {
+                      d.fromCity = result;
+                    } else {
+                      d.toCity = result;
+                    }
+                    field.didChange(result);
+                  });
+                },
+          child: InputDecorator(
+            isEmpty: value == null,
+            decoration: InputDecoration(
+              labelText: source ? t.dispatchCity : t.arrivalCity,
+              enabled: iso != null,
+              errorText: field.errorText,
+              prefixIcon: const Icon(Icons.location_city_outlined),
+              suffixIcon: const Icon(Icons.arrow_drop_down),
+            ),
+            child: Text(value?.label(t.isArabic) ?? ''),
+          ),
+        ),
+      );
+    }
+
     Widget date(int i) {
       final label = [t.departureDate, t.arrivalDate][i];
       final v = [d.ship, d.arrival][i];

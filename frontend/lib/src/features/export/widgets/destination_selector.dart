@@ -9,10 +9,11 @@ void showDestinationPicker(
   BuildContext context,
   AppStrings t,
   ValueChanged<Country> select,
+  String? excluded,
 ) {
   showCountryPicker(
     context: context,
-    countryFilter: List.of(Markets.countries),
+    countryFilter: Markets.countries.where((c) => c != excluded).toList(),
     countryListTheme: CountryListThemeData(
       inputDecoration: InputDecoration(
         hintText: t.countryOnly,
@@ -20,7 +21,8 @@ void showDestinationPicker(
       ),
     ),
     onSelect: (country) {
-      if (Markets.countries.contains(country.countryCode)) {
+      if (country.countryCode != excluded &&
+          Markets.countries.contains(country.countryCode)) {
         select(country);
       }
     },

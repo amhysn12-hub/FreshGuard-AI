@@ -10,10 +10,13 @@ class OfferPreviewCard extends StatelessWidget {
     required this.draft,
     required this.company,
     this.id,
+    this.badge,
+    this.footer,
   });
   final ExportDraft draft;
   final String company;
   final String? id;
+  final Widget? badge, footer;
   @override
   Widget build(BuildContext context) {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
@@ -41,23 +44,25 @@ class OfferPreviewCard extends StatelessWidget {
               PositionedDirectional(
                 top: 12,
                 end: 12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: green,
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: Text(
-                    t.pick('عرض تصدير', 'Export offer'),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
+                child:
+                    badge ??
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: green,
+                        borderRadius: BorderRadius.circular(22),
+                      ),
+                      child: Text(
+                        t.pick('عرض تصدير', 'Export offer'),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
               ),
             ],
           ),
@@ -105,7 +110,7 @@ class OfferPreviewCard extends StatelessWidget {
                 ),
                 Row(
                   children: [
-                    Flexible(child: Text(d.from.trim())),
+                    Flexible(child: Text(d.fromLabel(t.isArabic))),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: Icon(
@@ -114,7 +119,7 @@ class OfferPreviewCard extends StatelessWidget {
                         color: context.accent,
                       ),
                     ),
-                    Flexible(child: Text(d.to.trim())),
+                    Flexible(child: Text(d.toLabel(t.isArabic))),
                   ],
                 ),
                 Divider(color: context.line),
@@ -166,6 +171,7 @@ class OfferPreviewCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                ?footer,
               ],
             ),
           ),

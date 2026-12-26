@@ -14,7 +14,8 @@ import 'steps/shipping_pricing_step.dart';
 import 'widgets/export_progress_bar.dart';
 
 class CreateExportScreen extends StatefulWidget {
-  const CreateExportScreen({super.key, required this.owner});
+  const CreateExportScreen({super.key, required this.owner, this.saved});
+  final ExportDraft? saved;
   final MerchantProfile owner;
   @override
   State<CreateExportScreen> createState() => _CreateExportState();
@@ -23,7 +24,7 @@ class CreateExportScreen extends StatefulWidget {
 class _CreateExportState extends State<CreateExportScreen> {
   final form = GlobalKey<FormState>();
   final repo = InMemoryExportRepository.instance;
-  late final saved = repo.read(widget.owner);
+  late final saved = widget.saved;
   late final draft = saved ?? ExportDraft();
   late int step = draft.step == 2 && !draft.validAt(DateTime.now())
       ? 1
@@ -66,7 +67,7 @@ class _CreateExportState extends State<CreateExportScreen> {
       return;
     }
     final messenger = ScaffoldMessenger.of(context);
-    Navigator.pop(context);
+    Navigator.pop(context, true);
     messenger
       ..clearSnackBars()
       ..showSnackBar(
@@ -108,7 +109,7 @@ class _CreateExportState extends State<CreateExportScreen> {
         setState(() => notice = t.stale);
         return;
       }
-      Navigator.pop(context);
+      Navigator.pop(context, false);
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(SnackBar(content: Text(t.savedDraft)));

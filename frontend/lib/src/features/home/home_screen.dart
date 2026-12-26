@@ -1,4 +1,10 @@
-import '../export/create_export_screen.dart';
+import '../notifications/notifications_screen.dart';
+import '../import_requests/import_requests.dart';
+import '../export/models/export_offer.dart';
+import '../offers/models/offer_view_status.dart';
+import '../offers/widgets/offer_status_badge.dart';
+import '../offers/offer_details_screen.dart';
+import '../export/export_center.dart';
 import '../export/widgets/offer_preview_card.dart';
 import '../export/repositories/in_memory_offer_repository.dart';
 
@@ -30,14 +36,16 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-enum _Page { home, shipments, account }
+enum _Page { home, alerts, shipments, account }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final requests = ImportRequests.instance;
   final offers = InMemoryOfferRepository.instance;
   late final AppLifecycleListener lifecycle;
   @override
   void initState() {
     super.initState();
+    requests.addListener(_refreshOffers);
     offers.addListener(_refreshOffers);
     offers.refresh();
     lifecycle = AppLifecycleListener(onResume: offers.refresh);
@@ -71,6 +79,64 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Widget _card(ExportOffer offer, AppStrings t, {ShipmentPost? sample}) {
+    final viewer = widget.profile.code;
+    OfferViewStatus status() => OfferViewStatus.resolve(
+      offer,
+      viewer,
+      offers.clock(),
+      personal: ImportRequests.instance.find(offer, viewer)?.status,
+    );
+    final badge = OfferStatusBadge(status());
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          key: ValueKey(offer.uuid),
+          borderRadius: BorderRadius.circular(18),
+          onTap: () async {
+            final current = status();
+            final messenger = ScaffoldMessenger.of(context)..clearSnackBars();
+            if (current == OfferViewStatus.own ||
+                current == OfferViewStatus.expired) {
+              messenger.showSnackBar(
+                SnackBar(
+                  content: Text(
+                    current == OfferViewStatus.own
+                        ? t.ownOffer
+                        : t.expiredOffer,
+                  ),
+                ),
+              );
+              return;
+            }
+            await Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                builder: (_) => OfferDetailsScreen(
+                  offer: offer,
+                  viewer: viewer,
+                  buyer: widget.profile,
+                  clock: offers.clock,
+                ),
+              ),
+            );
+            if (mounted) setState(() {});
+          },
+          child: sample != null
+              ? ShipmentPostCard(post: sample, badge: badge)
+              : OfferPreviewCard(
+                  draft: offer.details,
+                  company: offer.company,
+                  id: offer.id,
+                  badge: badge,
+                ),
+        ),
+      ),
+    );
+  }
+
   void _show(_Page page) {
     ScaffoldMessenger.of(context).clearSnackBars();
     setState(() => _page = page);
@@ -79,6 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     lifecycle.dispose();
+    requests.removeListener(_refreshOffers);
     offers.removeListener(_refreshOffers);
     _scroll.dispose();
     super.dispose();
@@ -147,7 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               Flexible(
                 child: Text(
-                  [t.home, t.shipments, t.account][_page.index],
+                  [t.home, t.alerts, t.shipments, t.account][_page.index],
                   style: TextStyle(
                     color: context.ink,
                     fontSize: 22,
@@ -185,7 +252,8 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         bottomNavigationBar: HomeBottomNavigation(
-          selectedIndex: const [0, 2, 3][_page.index],
+          alerts: requests.unread(widget.profile.code, offers.clock()),
+          selectedIndex: _page.index,
           onSelect: (i) {
             switch (i) {
               case 0:
@@ -195,7 +263,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   preview(t.home);
                 }
               case 1:
-                preview(t.alerts);
+                requests.readResults(widget.profile.code);
+                _show(_Page.alerts);
               case 2:
                 _show(_Page.shipments);
               case 3:
@@ -234,15 +303,17 @@ class _HomeScreenState extends State<HomeScreen> {
                             Expanded(
                               child: HomeActionCard(
                                 title: t.exportTitle,
-                                subtitle: t.newShipment,
+                                subtitle: t.pick(
+                                  'العروض والمسودات',
+                                  'Offers and drafts',
+                                ),
                                 icon: Icons.file_upload_rounded,
                                 color: const Color(0xFF12876D),
                                 onTap: () => Navigator.push<void>(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (_) => CreateExportScreen(
-                                      owner: widget.profile,
-                                    ),
+                                    builder: (_) =>
+                                        ExportCenter(owner: widget.profile),
                                   ),
                                 ),
                               ),
@@ -271,14 +342,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       const SizedBox(height: 13),
                       for (final offer in offers.visible)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: OfferPreviewCard(
-                            draft: offer.details,
-                            company: offer.company,
-                            id: offer.id,
-                          ),
-                        ),
+                        if (requests.listedFor(offer, widget.profile.code))
+                          _card(offer, t),
                       if (!offers.showSamples && offers.visible.isEmpty)
                         Text(
                           t.isArabic
@@ -287,13 +352,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       if (offers.showSamples)
                         for (final post in ShipmentPost.samples)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
-                            child: ShipmentPostCard(post: post),
+                          _card(
+                            post.offer(t.isArabic, offers.samplesEnd),
+                            t,
+                            sample: post,
                           ),
                     ],
                   ),
-                  const ShipmentsScreen(),
+                  NotificationsScreen(profile: widget.profile),
+                  ShipmentsScreen(viewer: widget.profile.code),
                   AccountScreen(profile: widget.profile),
                 ],
               ),

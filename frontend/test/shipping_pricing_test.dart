@@ -1,3 +1,4 @@
+import 'package:fresh_guard/src/features/export/models/market_city.dart';
 import 'package:fresh_guard/src/validators/markets.dart';
 import 'package:fresh_guard/src/features/export/repositories/in_memory_offer_repository.dart';
 import 'package:country_picker/country_picker.dart';
@@ -13,6 +14,15 @@ import 'package:fresh_guard/src/features/export/validators/export_validators.dar
 import 'package:fresh_guard/src/theme/app_theme.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late MarketCity irbid, amman, riyadh, dubai;
+  setUpAll(() {
+    final jo = MarketCity.load('JO');
+    irbid = jo.firstWhere((c) => c.en == 'Irbid');
+    amman = jo.firstWhere((c) => c.en == 'Amman');
+    riyadh = (MarketCity.load('SA')).firstWhere((c) => c.en == 'Riyadh');
+    dubai = (MarketCity.load('AE')).firstWhere((c) => c.en == 'Dubai');
+  });
   test('Same precision and no redundant zeros for every offer currency', () {
     for (final currency in Markets.currencies) {
       final d = ShippingDetails()..currency = currency;
@@ -69,7 +79,7 @@ void main() {
     d.currency = 'EUR';
     expect(d.total('12'), isNull);
   });
-  test('Schedule, restricted destinations, consent, snapshot, deduplication and exact expiry', () {
+  test('Schedule, restricted destinations, consent, snapshot, deduplication and exact expiry', () async {
     var now = DateTime(2026, 12, 26, 15);
     final repo = InMemoryOfferRepository(clock: () => now);
     final owner = MerchantProfile(RegistrationData()..company = 'Farm', 'FG-1');
@@ -81,8 +91,8 @@ void main() {
     final d = draft.shipping
       ..ship = DateTime(2026, 12, 28)
       ..arrival = DateTime(2026, 12, 31)
-      ..from = 'Irbid'
-      ..to = 'Amman'
+      ..fromCity = irbid
+      ..toCity = amman
       ..price = '520'
       ..departure = Country.parse('JO')
       ..destination = Country.parse('JO');
@@ -93,11 +103,13 @@ void main() {
     expect(d.validDate(d.ship!, now, isArrival: true), true);
     for (final iso in 'SA AE KW QA BH OM JO PS SY LB IQ EG TR'.split(' ')) {
       d.destination = Country.parse(iso);
-      expect(draft.validAt(now), true, reason: iso);
+      d.toCity = (MarketCity.load(iso)).first;
+      expect(draft.validAt(now), iso != 'JO', reason: iso);
     }
     d.destination = Country.parse('US');
     expect(draft.validAt(now), false);
-    d.destination = Country.parse('JO');
+    d.destination = Country.parse('SA');
+    d.toCity = riyadh;
     expect(repo.publish(owner, draft, confirmed: false), isNull);
     InMemoryExportRepository.instance.save(owner, draft);
     final offer = repo.publish(owner, draft, confirmed: true)!;
@@ -141,8 +153,8 @@ void main() {
       draft.shipping
         ..departure = Country.parse('JO')
         ..destination = Country.parse('AE')
-        ..from = 'Amman'
-        ..to = 'Dubai'
+        ..fromCity = amman
+        ..toCity = dubai
         ..ship = date
         ..arrival = date.add(const Duration(days: 3));
       repo.save(owner, draft);
@@ -160,7 +172,8 @@ void main() {
               onPressed: () => Navigator.push<void>(
                 c,
                 MaterialPageRoute(
-                  builder: (_) => CreateExportScreen(owner: owner),
+                  builder: (_) =>
+                      CreateExportScreen(owner: owner, saved: repo.read(owner)),
                 ),
               ),
               child: const Text('open'),

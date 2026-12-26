@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
 import '../../../localization/app_strings.dart';
-import '../models/shipment.dart';
 
 class ShipmentTabs extends StatelessWidget {
   const ShipmentTabs({
     super.key,
+    required this.importCount,
+    required this.exportCount,
     required this.importing,
     required this.onChanged,
   });
   final bool importing;
+  final int importCount, exportCount;
   final ValueChanged<bool> onChanged;
   @override
   Widget build(BuildContext context) {
@@ -48,11 +50,10 @@ class ShipmentTabs extends StatelessWidget {
                     ),
                   ),
                   CircleAvatar(
-                    radius: 11,
+                    radius: 12,
                     backgroundColor: selected ? Colors.white24 : context.tint,
                     child: Text(
-                      (incoming ? Shipment.imports : Shipment.exports).length
-                          .toString(),
+                      (incoming ? importCount : exportCount).toString(),
                       style: TextStyle(
                         color: color,
                         fontSize: 12,

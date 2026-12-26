@@ -1,3 +1,8 @@
+import 'package:country_picker/country_picker.dart';
+
+import '../../import_requests/import_requests.dart';
+import '../../export/models/export_draft.dart' as product;
+
 enum ShipmentStatus { pending, inTransit, attention, critical, delivered }
 
 enum Fruit { banana, apple }
@@ -21,7 +26,36 @@ class Shipment {
   final String id;
   final String? pricePerTon, currency;
   final Fruit fruit;
-  final int tons, percent;
+  final num tons;
+  final int percent;
+  factory Shipment.booked(
+    ImportRequest r,
+    bool importing,
+    CountryLocalizations? loc,
+  ) {
+    final draft = r.offer.details;
+    final d = draft.shipping;
+    String country(Country c) =>
+        loc?.countryName(countryCode: c.countryCode) ?? c.name;
+    ShipmentLabels labels(bool ar) => (
+      merchant: importing ? r.offer.sellerName : r.buyerName,
+      origin: '${d.fromLabel(ar)} · ${country(d.departure!)}',
+      destination: '${d.toLabel(ar)} · ${country(d.destination!)}',
+    );
+    return Shipment(
+      id: r.shipmentId,
+      pricePerTon: d.price,
+      currency: d.currency,
+      fruit: draft.fruit == product.Fruit.banana ? Fruit.banana : Fruit.apple,
+      tons: num.parse(draft.quantity),
+      status: ShipmentStatus.pending,
+      percent: 0,
+      temperature: null,
+      hours: null,
+      ar: labels(true),
+      en: labels(false),
+    );
+  }
   final int? temperature, hours;
   final ShipmentStatus status;
   final ShipmentLabels ar, en;

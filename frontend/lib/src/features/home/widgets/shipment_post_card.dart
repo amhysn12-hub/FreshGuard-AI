@@ -7,8 +7,9 @@ import '../../../theme/app_theme.dart';
 import '../models/shipment_post.dart';
 
 class ShipmentPostCard extends StatelessWidget {
-  const ShipmentPostCard({super.key, required this.post});
+  const ShipmentPostCard({super.key, required this.post, required this.badge});
   final ShipmentPost post;
+  final Widget badge;
   @override
   Widget build(BuildContext context) {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
@@ -40,42 +41,7 @@ class ShipmentPostCard extends StatelessWidget {
                   excludeFromSemantics: true,
                 ),
               ),
-              PositionedDirectional(
-                top: 12,
-                start: 12,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: green,
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 6,
-                      children: [
-                        const Icon(
-                          Icons.check_circle_outline_rounded,
-                          color: Colors.white,
-                          size: 16,
-                        ),
-                        Text(
-                          t.available,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            height: 1.45,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+              PositionedDirectional(top: 12, start: 12, child: badge),
             ],
           ),
           Padding(

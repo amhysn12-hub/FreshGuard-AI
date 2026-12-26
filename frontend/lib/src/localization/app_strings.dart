@@ -43,7 +43,7 @@ class AppStrings {
   String get fullName => isArabic ? 'الاسم الكامل' : 'Full name';
   String get verification => isArabic ? 'حالة التوثيق' : 'Verification';
   String get unverified => isArabic ? 'غير موثّق' : 'Unverified';
-  String amount(int tons) => isArabic ? '$tons طن' : '$tons t';
+  String amount(num tons) => isArabic ? '$tons طن' : '$tons t';
   String price(String value) => isArabic ? '$value د.أ / طن' : 'JOD $value / t';
   String previewOnly(String title) => isArabic
       ? '$title غير متاح في هذه المعاينة'
@@ -246,9 +246,10 @@ extension ExportStrings on AppStrings {
 extension ShippingStrings on AppStrings {
   String get shippingTitle => pick('الشحن والتسعير', 'Shipping & pricing');
   String get dispatchCountry => pick('دولة الانطلاق', 'Departure country');
-  String get dispatchCity => pick('مدينة الانطلاق', 'Departure city');
+  String get dispatchCity =>
+      pick('محافظة / منطقة الانطلاق', 'Departure region');
   String get arrivalCountry => pick('دولة الوجهة', 'Destination country');
-  String get arrivalCity => pick('مدينة الوجهة', 'Destination city');
+  String get arrivalCity => pick('محافظة / منطقة الوجهة', 'Destination region');
   String get departureDate => pick('تاريخ الشحن المتوقع', 'Expected departure');
   String get arrivalDate => pick('تاريخ الوصول المتوقع', 'Expected arrival');
   String get currency => pick('العملة', 'Currency');
@@ -276,4 +277,22 @@ extension ReviewStrings on AppStrings {
     'راجع بيانات الشحن وتأكد من صلاحية التواريخ.',
     'Check shipping details and dates.',
   );
+}
+
+extension OfferStrings on AppStrings {
+  String get offerTitle => pick('تفاصيل العرض', 'Offer details');
+  String get ownOffer => pick(
+    'لا يمكنك استيراد شحنتك الخاصة.',
+    'You cannot import your own shipment.',
+  );
+  String get expiredOffer => pick('انتهت صلاحية العرض', 'Offer expired');
+  String get requestImport => pick('تقديم طلب استيراد', 'Request import');
+  String get comingImport =>
+      pick('تقديم طلبات الاستيراد قريبًا', 'Import requests are coming soon');
+  String get unavailable => pick('غير متوفر', 'Unavailable');
+  String get copyOffer => pick('نسخ رقم العرض', 'Copy offer ID');
+  String get copiedOffer => pick('تم نسخ رقم العرض', 'Offer ID copied');
+  String get sellerTitle => pick('معلومات البائع', 'Seller details');
+  String get routeTitle => pick('مسار الشحنة', 'Shipment route');
+  String get pricingTitle => pick('التفاصيل المالية', 'Price breakdown');
 }
