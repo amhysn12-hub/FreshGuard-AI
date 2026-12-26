@@ -11,6 +11,20 @@ Download the [release assets](https://github.com/amhysn12-hub/FreshGuard-AI/rele
 | apple-weights, banana-weights | Each fruit has eight saved classification checkpoints and a YOLO .pt file. The .pt files are separate from the trained .pth checkpoints. |
 | [Segmentation](segmentation) | One apple notebook, three banana notebooks and the accompanying notes. No separate segmentation weights were supplied. |
 
+## Download options
+
+With Python 3.12 from the repository root, use one of these commands. The helper verifies SHA-256 before extraction. Existing files with different contents are protected. Use a new cache folder if an earlier download was interrupted.
+
+```sh
+python ai/download.py --cache ../freshguard-archives
+python ai/download.py --group apple-weights
+python ai/download.py --group banana-weights
+python ai/download.py --group apple-data-224
+python ai/download.py --group banana-split
+```
+
+The full set uses about 1.75 GB of downloads plus 1.8 GB of extracted data. Each ZIP is independent. For manual installation extract every matching ZIP into ai, including each numbered part. See [file sizes and SHA-256](assets.json). All 15 training plots and confusion matrices are in the results folders above the model weights. No data download is needed for report tables or plots.
+
 ## Interpreting the results
 
 | Project classification split | Train | Validation | Test |

@@ -1,0 +1,134 @@
+{
+  "banana-weights-core.zip": {
+    "sha256": "1e3ff447949eeab18d42476f2da9608b4b8f8e41054ed96da050305c8bf067ac",
+    "size": 33820395
+  },
+  "apple-weights-core.zip": {
+    "sha256": "917535810a61de8cb6eff90727d74a9e9fa961c312d1e4647525afd28a63c3a4",
+    "size": 20564946
+  },
+  "banana-weights-inception-v3.zip": {
+    "sha256": "fd43a8b46c11cc41cdb19880b112780bdd305b3ac522007e551b0e074cf1b424",
+    "size": 81318564
+  },
+  "banana-weights-resnet50.zip": {
+    "sha256": "c41dce27baeeeb2ac64304025df4991aa4575b58e4e644704e727b6bb1c07823",
+    "size": 87955023
+  },
+  "apple-weights-apple-mlp.zip": {
+    "sha256": "62a7a96aeb205b91aee4f6d9cf0fa9a1aa30af87081aa4cab64cd476337fd612",
+    "size": 68881547
+  },
+  "apple-weights-inception-v3.zip": {
+    "sha256": "5684a2ed6766752b7918d3c354dcee03dfe2ee568f3919cead32abb4d43c3e39",
+    "size": 81318504
+  },
+  "apple-weights-resnet50.zip": {
+    "sha256": "e19ee5bcb4746fe2bfe2f24226a2eb8dda0f713d45618b6e65198cc75b4540a0",
+    "size": 87955072
+  },
+  "banana-split-01.zip": {
+    "sha256": "3f1d0020d40f9c666a3ea48be266385fc4124a315a86b8bd1c375644bed651b4",
+    "size": 54837917
+  },
+  "banana-split-02.zip": {
+    "sha256": "655f5525d0b8ad2a38de2cd4bd4ffd9d06fbcaa6966166bcb22b7e009aa807ea",
+    "size": 54647601
+  },
+  "banana-split-03.zip": {
+    "sha256": "76d3d9072c5b3e300b1fd0da3e466820fd0cfe615dca7c62512997f7dff95d28",
+    "size": 46658595
+  },
+  "apple-data-224-01.zip": {
+    "sha256": "f977b472641023040396d0f825c60e28a16076ee0930f6ef33570845a6715f06",
+    "size": 54143750
+  },
+  "apple-data-224-02.zip": {
+    "sha256": "99180787adb8b7dc8b08adbe6b94884262c2ba5368cffaf70b9b2995fd541093",
+    "size": 54113002
+  },
+  "apple-data-224-03.zip": {
+    "sha256": "8e30437622e829fedcc393ba1a6d79711bf3312c8a780d9edf813895626fd3f4",
+    "size": 18523483
+  },
+  "banana-original-01.zip": {
+    "sha256": "60358e6e641fd852af2a5f906579123b36a0855e2dd6aa3e88634b2f9824cfb6",
+    "size": 55064848
+  },
+  "banana-original-02.zip": {
+    "sha256": "1b1a104e8150ba1ce68e7b375c82d65979bcb1f258115f82f5d1bf96446561c0",
+    "size": 54731109
+  },
+  "banana-original-03.zip": {
+    "sha256": "222286b35709b05c2f56c4f5e8f1ea62258219e72952693949d103969710b831",
+    "size": 46838246
+  },
+  "apple-data-original-01.zip": {
+    "sha256": "49e18ef3012d1db3b71f9fdcc7dd3d225bb00d4ff39ab3cb4bc88c55965a3b12",
+    "size": 53862357
+  },
+  "apple-data-original-02.zip": {
+    "sha256": "186ebc8deb07505255bf6da660d627637a9b8d0c80a3105d124051a123ed7220",
+    "size": 53166795
+  },
+  "apple-data-original-03.zip": {
+    "sha256": "98790e1133f1b622659d3bfd6698128f5bdf1fff7355a16baf41af4d256c6558",
+    "size": 53971600
+  },
+  "apple-data-original-04.zip": {
+    "sha256": "3204165962b9d84da4a9062778b11a99789aa1ee2bee42fdd5b7290e7320f8e1",
+    "size": 53911542
+  },
+  "apple-data-original-05.zip": {
+    "sha256": "244c4b7fcf94f3c65260328fdf855d6cd6f19918562c7df23c7de8b05f10eaa3",
+    "size": 53313644
+  },
+  "apple-data-original-06.zip": {
+    "sha256": "f5200e6fcef73a57b1111d3306fc6da1ee7c9b95b0f0a3cdfa5e2de51e167d88",
+    "size": 53541353
+  },
+  "apple-data-original-07.zip": {
+    "sha256": "b2f131ff24419a44e4a2da481457286105cbb4ea296ae7adf521f6bc9287949e",
+    "size": 53458955
+  },
+  "apple-data-original-08.zip": {
+    "sha256": "867c922796420aaa2c803be4dcbcdcb68572a975d7bec7b048af0288c54ddbb3",
+    "size": 53059268
+  },
+  "apple-data-original-09.zip": {
+    "sha256": "d142280157b01b66c45dfca464c907ef7568f7956576447e3701b9497065171f",
+    "size": 53456957
+  },
+  "apple-data-original-10.zip": {
+    "sha256": "daeed9eaa533c656dc4cdf83b579f129b7e8c4f3c22eb18f46f35e611c6d7eeb",
+    "size": 54004359
+  },
+  "apple-data-original-11.zip": {
+    "sha256": "a677c3135454d0f599c8518bd2de59328bda1cb42fd4d39194ffd49c3a392941",
+    "size": 52098126
+  },
+  "apple-data-original-12.zip": {
+    "sha256": "70d3e578e7825c9ebfb459a4f92719a7efb1d12cf42dda1e44f413c1bf21e781",
+    "size": 53616042
+  },
+  "apple-data-original-13.zip": {
+    "sha256": "6cf3aa6399d1ecf7e5b53740d9729cc86bb918ecb53f8bf90998ba151d8973bc",
+    "size": 53306674
+  },
+  "apple-data-original-14.zip": {
+    "sha256": "06d443c22bbdb52c817f4dddb12cd2e256e102b96f275e39b981b1e49b02e50d",
+    "size": 1084376
+  },
+  "banana-all-images-01.zip": {
+    "sha256": "7b39ed839dab35fecceef2ddad5ace7a609bf196a07f58a54300cf340064f4e8",
+    "size": 54776362
+  },
+  "banana-all-images-02.zip": {
+    "sha256": "8a21149dae435666898e13f935fae03be91391c77d538a24336621eca6a85ee2",
+    "size": 54532089
+  },
+  "banana-all-images-03.zip": {
+    "sha256": "aeb48f2e6718b23c63d080234a9a2de1d64c84d870af35e134d4cae61e91f6a2",
+    "size": 46626082
+  }
+}
