@@ -1,0 +1,5 @@
+true_class,overripe,ripe,rotten,unripe
+overripe,157,2,0,0
+ripe,3,253,3,0
+rotten,7,7,271,3
+unripe,0,0,0,138

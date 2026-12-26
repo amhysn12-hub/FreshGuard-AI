@@ -1,0 +1,1805 @@
+{
+  "currencies": [
+    {
+      "code": "JOD",
+      "name_en": "Jordanian Dinar",
+      "name_ar": "دينار أردني",
+      "position": 1
+    },
+    {
+      "code": "USD",
+      "name_en": "US Dollar",
+      "name_ar": "دولار أمريكي",
+      "position": 2
+    },
+    {
+      "code": "SAR",
+      "name_en": "Saudi Riyal",
+      "name_ar": "ريال سعودي",
+      "position": 3
+    },
+    {
+      "code": "AED",
+      "name_en": "UAE Dirham",
+      "name_ar": "درهم إماراتي",
+      "position": 4
+    },
+    {
+      "code": "KWD",
+      "name_en": "Kuwaiti Dinar",
+      "name_ar": "دينار كويتي",
+      "position": 5
+    },
+    {
+      "code": "QAR",
+      "name_en": "Qatari Riyal",
+      "name_ar": "ريال قطري",
+      "position": 6
+    },
+    {
+      "code": "BHD",
+      "name_en": "Bahraini Dinar",
+      "name_ar": "دينار بحريني",
+      "position": 7
+    },
+    {
+      "code": "OMR",
+      "name_en": "Omani Rial",
+      "name_ar": "ريال عماني",
+      "position": 8
+    },
+    {
+      "code": "IQD",
+      "name_en": "Iraqi Dinar",
+      "name_ar": "دينار عراقي",
+      "position": 9
+    },
+    {
+      "code": "EGP",
+      "name_en": "Egyptian Pound",
+      "name_ar": "جنيه مصري",
+      "position": 10
+    },
+    {
+      "code": "TRY",
+      "name_en": "Turkish Lira",
+      "name_ar": "ليرة تركية",
+      "position": 11
+    },
+    {
+      "code": "SYP",
+      "name_en": "Syrian Pound",
+      "name_ar": "ليرة سورية",
+      "position": 12
+    },
+    {
+      "code": "LBP",
+      "name_en": "Lebanese Pound",
+      "name_ar": "ليرة لبنانية",
+      "position": 13
+    },
+    {
+      "code": "ILS",
+      "name_en": "Israeli New Shekel",
+      "name_ar": "شيكل إسرائيلي جديد",
+      "position": 14
+    }
+  ],
+  "countries": [
+    {
+      "code": "SA",
+      "name_en": "Saudi Arabia",
+      "name_ar": "السعودية",
+      "phone_code": "966",
+      "currency_code": "SAR",
+      "position": 1
+    },
+    {
+      "code": "AE",
+      "name_en": "United Arab Emirates",
+      "name_ar": "الإمارات العربية المتحدة",
+      "phone_code": "971",
+      "currency_code": "AED",
+      "position": 2
+    },
+    {
+      "code": "KW",
+      "name_en": "Kuwait",
+      "name_ar": "الكويت",
+      "phone_code": "965",
+      "currency_code": "KWD",
+      "position": 3
+    },
+    {
+      "code": "QA",
+      "name_en": "Qatar",
+      "name_ar": "قطر",
+      "phone_code": "974",
+      "currency_code": "QAR",
+      "position": 4
+    },
+    {
+      "code": "BH",
+      "name_en": "Bahrain",
+      "name_ar": "البحرين",
+      "phone_code": "973",
+      "currency_code": "BHD",
+      "position": 5
+    },
+    {
+      "code": "OM",
+      "name_en": "Oman",
+      "name_ar": "سلطنة عمان",
+      "phone_code": "968",
+      "currency_code": "OMR",
+      "position": 6
+    },
+    {
+      "code": "JO",
+      "name_en": "Jordan",
+      "name_ar": "الأردن",
+      "phone_code": "962",
+      "currency_code": "JOD",
+      "position": 7
+    },
+    {
+      "code": "PS",
+      "name_en": "Palestinian Territories",
+      "name_ar": "فلسطين",
+      "phone_code": "970",
+      "currency_code": "ILS",
+      "position": 8
+    },
+    {
+      "code": "SY",
+      "name_en": "Syria",
+      "name_ar": "سوريا",
+      "phone_code": "963",
+      "currency_code": "SYP",
+      "position": 9
+    },
+    {
+      "code": "LB",
+      "name_en": "Lebanon",
+      "name_ar": "لبنان",
+      "phone_code": "961",
+      "currency_code": "LBP",
+      "position": 10
+    },
+    {
+      "code": "IQ",
+      "name_en": "Iraq",
+      "name_ar": "العراق",
+      "phone_code": "964",
+      "currency_code": "IQD",
+      "position": 11
+    },
+    {
+      "code": "EG",
+      "name_en": "Egypt",
+      "name_ar": "مصر",
+      "phone_code": "20",
+      "currency_code": "EGP",
+      "position": 12
+    },
+    {
+      "code": "TR",
+      "name_en": "Turkey",
+      "name_ar": "تركيا",
+      "phone_code": "90",
+      "currency_code": "TRY",
+      "position": 13
+    }
+  ],
+  "regions": [
+    {
+      "id": "806bf1d2-ebe5-5b10-a6d0-11aa01ec3f72",
+      "country_code": "JO",
+      "name_en": "Amman",
+      "name_ar": "عمان",
+      "position": 1
+    },
+    {
+      "id": "6875373d-cfe1-5e45-9de5-4dd2874412e9",
+      "country_code": "JO",
+      "name_en": "Irbid",
+      "name_ar": "إربد",
+      "position": 2
+    },
+    {
+      "id": "2bb8b101-c61e-534a-bee6-cf2201c70c01",
+      "country_code": "JO",
+      "name_en": "Zarqa",
+      "name_ar": "الزرقاء",
+      "position": 3
+    },
+    {
+      "id": "3ed27f10-f7c0-5321-9f5e-3c5cf4acdcac",
+      "country_code": "JO",
+      "name_en": "Balqa",
+      "name_ar": "البلقاء",
+      "position": 4
+    },
+    {
+      "id": "374a4cf3-dd23-509f-8db3-42c607d598e0",
+      "country_code": "JO",
+      "name_en": "Madaba",
+      "name_ar": "مادبا",
+      "position": 5
+    },
+    {
+      "id": "63beaff1-e81d-5ad6-8170-48ea8bdf9685",
+      "country_code": "JO",
+      "name_en": "Karak",
+      "name_ar": "الكرك",
+      "position": 6
+    },
+    {
+      "id": "54f24771-397a-575b-aca2-3e893ec5612c",
+      "country_code": "JO",
+      "name_en": "Tafilah",
+      "name_ar": "الطفيلة",
+      "position": 7
+    },
+    {
+      "id": "63b0ce18-efed-5d75-9663-78433608c84e",
+      "country_code": "JO",
+      "name_en": "Ma'an",
+      "name_ar": "معان",
+      "position": 8
+    },
+    {
+      "id": "8567ae1e-9bec-5bc7-bc3e-0a152f1b6dbf",
+      "country_code": "JO",
+      "name_en": "Aqaba",
+      "name_ar": "العقبة",
+      "position": 9
+    },
+    {
+      "id": "d9134251-ca12-50c3-8caa-70d287886fdc",
+      "country_code": "JO",
+      "name_en": "Jerash",
+      "name_ar": "جرش",
+      "position": 10
+    },
+    {
+      "id": "c6c16f4b-cd74-5546-98f3-2b976841d9f6",
+      "country_code": "JO",
+      "name_en": "Ajloun",
+      "name_ar": "عجلون",
+      "position": 11
+    },
+    {
+      "id": "66dbcb38-e4ab-5310-9a13-1c577ab0dd36",
+      "country_code": "JO",
+      "name_en": "Mafraq",
+      "name_ar": "المفرق",
+      "position": 12
+    },
+    {
+      "id": "3bee0cdb-c38e-5cea-a85c-4b847b017862",
+      "country_code": "SA",
+      "name_en": "Riyadh",
+      "name_ar": "الرياض",
+      "position": 1
+    },
+    {
+      "id": "8b8eee96-e671-5703-9f9d-685e0a09c552",
+      "country_code": "SA",
+      "name_en": "Makkah",
+      "name_ar": "مكة المكرمة",
+      "position": 2
+    },
+    {
+      "id": "ff0e3dc2-6684-5f5d-a44d-2e2addfaa7ab",
+      "country_code": "SA",
+      "name_en": "Madinah",
+      "name_ar": "المدينة المنورة",
+      "position": 3
+    },
+    {
+      "id": "806d0d02-a864-5ab2-8edb-2ab73c7753cd",
+      "country_code": "SA",
+      "name_en": "Eastern Province",
+      "name_ar": "الشرقية",
+      "position": 4
+    },
+    {
+      "id": "2bc49893-e34d-562f-944a-b25944c3d2e4",
+      "country_code": "SA",
+      "name_en": "Qassim",
+      "name_ar": "القصيم",
+      "position": 5
+    },
+    {
+      "id": "5eaf0d88-4725-565f-96d9-f78d4dd1e9ff",
+      "country_code": "SA",
+      "name_en": "Asir",
+      "name_ar": "عسير",
+      "position": 6
+    },
+    {
+      "id": "53f2fee9-7209-556c-8e27-2c54651cc6f0",
+      "country_code": "SA",
+      "name_en": "Tabuk",
+      "name_ar": "تبوك",
+      "position": 7
+    },
+    {
+      "id": "782c36bf-69fb-5b6b-a4f5-c5e1e24d8c32",
+      "country_code": "SA",
+      "name_en": "Hail",
+      "name_ar": "حائل",
+      "position": 8
+    },
+    {
+      "id": "7c4c8ce9-969f-5355-84fb-cd3d87f714bc",
+      "country_code": "SA",
+      "name_en": "Northern Borders",
+      "name_ar": "الحدود الشمالية",
+      "position": 9
+    },
+    {
+      "id": "b7521254-ac77-53d7-b0b2-46ea7d22a84f",
+      "country_code": "SA",
+      "name_en": "Jazan",
+      "name_ar": "جازان",
+      "position": 10
+    },
+    {
+      "id": "86745355-59af-555d-9994-78d783e3bc56",
+      "country_code": "SA",
+      "name_en": "Najran",
+      "name_ar": "نجران",
+      "position": 11
+    },
+    {
+      "id": "9b6963ea-f999-5f9f-b69b-18944b420783",
+      "country_code": "SA",
+      "name_en": "Al Bahah",
+      "name_ar": "الباحة",
+      "position": 12
+    },
+    {
+      "id": "52e1cc3b-b0c6-5e25-9adc-0309a48b3e42",
+      "country_code": "SA",
+      "name_en": "Al Jawf",
+      "name_ar": "الجوف",
+      "position": 13
+    },
+    {
+      "id": "d08d42a8-35e4-5f24-958b-cd6878d06a3c",
+      "country_code": "AE",
+      "name_en": "Abu Dhabi",
+      "name_ar": "أبو ظبي",
+      "position": 1
+    },
+    {
+      "id": "efb2d15a-dee0-5cf5-b749-77c1c87f0cbc",
+      "country_code": "AE",
+      "name_en": "Dubai",
+      "name_ar": "دبي",
+      "position": 2
+    },
+    {
+      "id": "06ddb3ae-bfb1-5f4a-a031-015006c136a8",
+      "country_code": "AE",
+      "name_en": "Sharjah",
+      "name_ar": "الشارقة",
+      "position": 3
+    },
+    {
+      "id": "0552f591-f30b-5766-982a-866dd578f1f6",
+      "country_code": "AE",
+      "name_en": "Ajman",
+      "name_ar": "عجمان",
+      "position": 4
+    },
+    {
+      "id": "c38cb2dc-fb1e-5c26-8398-ec2add264e73",
+      "country_code": "AE",
+      "name_en": "Umm Al Quwain",
+      "name_ar": "أم القيوين",
+      "position": 5
+    },
+    {
+      "id": "c191b7bb-fe09-569d-babc-af30ad8622a2",
+      "country_code": "AE",
+      "name_en": "Ras Al Khaimah",
+      "name_ar": "رأس الخيمة",
+      "position": 6
+    },
+    {
+      "id": "06d3953d-2d0c-5b6f-8d4b-75024abdc44f",
+      "country_code": "AE",
+      "name_en": "Fujairah",
+      "name_ar": "الفجيرة",
+      "position": 7
+    },
+    {
+      "id": "9934665f-0957-5fb2-ac32-6c578138211f",
+      "country_code": "KW",
+      "name_en": "Capital",
+      "name_ar": "العاصمة",
+      "position": 1
+    },
+    {
+      "id": "d875e09b-aee0-5cbc-b329-9550a46a325e",
+      "country_code": "KW",
+      "name_en": "Hawalli",
+      "name_ar": "حولي",
+      "position": 2
+    },
+    {
+      "id": "426ae43d-54e8-5689-81c5-cb074d5047ba",
+      "country_code": "KW",
+      "name_en": "Farwaniya",
+      "name_ar": "الفروانية",
+      "position": 3
+    },
+    {
+      "id": "6a0494d1-d96e-5e28-afa6-0824607c2163",
+      "country_code": "KW",
+      "name_en": "Ahmadi",
+      "name_ar": "الأحمدي",
+      "position": 4
+    },
+    {
+      "id": "0a513187-cbec-5954-ac29-a7ebf81059bc",
+      "country_code": "KW",
+      "name_en": "Jahra",
+      "name_ar": "الجهراء",
+      "position": 5
+    },
+    {
+      "id": "fa8693f5-d802-53ef-8b3e-2f3f9f4eb52a",
+      "country_code": "KW",
+      "name_en": "Mubarak Al Kabeer",
+      "name_ar": "مبارك الكبير",
+      "position": 6
+    },
+    {
+      "id": "70cb0f8e-b203-59f9-9290-76b7e18290bb",
+      "country_code": "BH",
+      "name_en": "Capital",
+      "name_ar": "العاصمة",
+      "position": 1
+    },
+    {
+      "id": "00b16270-fe3b-5c2d-b7ed-9d3181cd1b40",
+      "country_code": "BH",
+      "name_en": "Muharraq",
+      "name_ar": "المحرق",
+      "position": 2
+    },
+    {
+      "id": "2190fa20-de19-5edd-bd42-0c2a125254d3",
+      "country_code": "BH",
+      "name_en": "Northern",
+      "name_ar": "الشمالية",
+      "position": 3
+    },
+    {
+      "id": "38d69944-66ff-52ad-ad51-f87feaadfa82",
+      "country_code": "BH",
+      "name_en": "Southern",
+      "name_ar": "الجنوبية",
+      "position": 4
+    },
+    {
+      "id": "4547ddd3-ec7a-58ec-9ef5-483384e86232",
+      "country_code": "QA",
+      "name_en": "Doha",
+      "name_ar": "الدوحة",
+      "position": 1
+    },
+    {
+      "id": "0b759e94-14f5-595a-9105-1b8350ee8a6e",
+      "country_code": "QA",
+      "name_en": "Al Rayyan",
+      "name_ar": "الريان",
+      "position": 2
+    },
+    {
+      "id": "7e49853a-f244-5f01-ba36-957c97a88ba6",
+      "country_code": "QA",
+      "name_en": "Al Wakrah",
+      "name_ar": "الوكرة",
+      "position": 3
+    },
+    {
+      "id": "5dd417d2-75ab-55cf-9bf8-204bcebb41e6",
+      "country_code": "QA",
+      "name_en": "Al Khor and Al Thakhira",
+      "name_ar": "الخور والذخيرة",
+      "position": 4
+    },
+    {
+      "id": "23a33a2e-97dd-5aea-b7ba-63ef0cb1b240",
+      "country_code": "QA",
+      "name_en": "Al Shamal",
+      "name_ar": "الشمال",
+      "position": 5
+    },
+    {
+      "id": "46e6b239-3a77-5dab-a8f9-18f05dd1c618",
+      "country_code": "QA",
+      "name_en": "Umm Salal",
+      "name_ar": "أم صلال",
+      "position": 6
+    },
+    {
+      "id": "d54df22c-599a-5581-9a6d-7e1edfd16ed9",
+      "country_code": "QA",
+      "name_en": "Al Daayen",
+      "name_ar": "الظعاين",
+      "position": 7
+    },
+    {
+      "id": "79688f47-8dc6-5e4f-aae8-9612e56b9d33",
+      "country_code": "QA",
+      "name_en": "Al Shahaniya",
+      "name_ar": "الشحانية",
+      "position": 8
+    },
+    {
+      "id": "a80a1c1d-62c9-5490-b804-f5c1c9120ed6",
+      "country_code": "OM",
+      "name_en": "Muscat",
+      "name_ar": "مسقط",
+      "position": 1
+    },
+    {
+      "id": "35564a95-e7a9-54f7-882b-48c246098bfd",
+      "country_code": "OM",
+      "name_en": "Dhofar",
+      "name_ar": "ظفار",
+      "position": 2
+    },
+    {
+      "id": "8bcc8258-f4d0-580e-8500-b26298460476",
+      "country_code": "OM",
+      "name_en": "Musandam",
+      "name_ar": "مسندم",
+      "position": 3
+    },
+    {
+      "id": "2d9fdfa2-5653-56ee-8b19-f144738c1a62",
+      "country_code": "OM",
+      "name_en": "Al Buraimi",
+      "name_ar": "البريمي",
+      "position": 4
+    },
+    {
+      "id": "2a7a1bac-9123-55fe-a99d-2113882278c1",
+      "country_code": "OM",
+      "name_en": "Ad Dakhiliyah",
+      "name_ar": "الداخلية",
+      "position": 5
+    },
+    {
+      "id": "3479bbc0-32fe-5bdb-9cdf-9f3f34beab4b",
+      "country_code": "OM",
+      "name_en": "North Al Batinah",
+      "name_ar": "شمال الباطنة",
+      "position": 6
+    },
+    {
+      "id": "4930cd69-ddf4-5764-8513-8d7f59cd25f3",
+      "country_code": "OM",
+      "name_en": "South Al Batinah",
+      "name_ar": "جنوب الباطنة",
+      "position": 7
+    },
+    {
+      "id": "beacef4e-24ed-5a90-89a3-02bc8dbb9439",
+      "country_code": "OM",
+      "name_en": "North Ash Sharqiyah",
+      "name_ar": "شمال الشرقية",
+      "position": 8
+    },
+    {
+      "id": "f4cae83d-881b-55cc-90b5-5731fb24759f",
+      "country_code": "OM",
+      "name_en": "South Ash Sharqiyah",
+      "name_ar": "جنوب الشرقية",
+      "position": 9
+    },
+    {
+      "id": "5d214a12-b030-5800-b592-9775f956d83b",
+      "country_code": "OM",
+      "name_en": "Ad Dhahirah",
+      "name_ar": "الظاهرة",
+      "position": 10
+    },
+    {
+      "id": "5555a42c-b2fe-5f40-b5dd-3eba2832616c",
+      "country_code": "OM",
+      "name_en": "Al Wusta",
+      "name_ar": "الوسطى",
+      "position": 11
+    },
+    {
+      "id": "e2ea8d31-05ef-5d0e-aee9-9ec117426250",
+      "country_code": "PS",
+      "name_en": "Jerusalem",
+      "name_ar": "القدس",
+      "position": 1
+    },
+    {
+      "id": "18f54537-6305-5309-908e-2debd04d92d8",
+      "country_code": "PS",
+      "name_en": "Ramallah and Al Bireh",
+      "name_ar": "رام الله والبيرة",
+      "position": 2
+    },
+    {
+      "id": "8cf6676d-d85d-5396-b6ff-ed96f97af83b",
+      "country_code": "PS",
+      "name_en": "Nablus",
+      "name_ar": "نابلس",
+      "position": 3
+    },
+    {
+      "id": "a3d1cf53-70df-5963-8e6f-28067afdf953",
+      "country_code": "PS",
+      "name_en": "Jenin",
+      "name_ar": "جنين",
+      "position": 4
+    },
+    {
+      "id": "a9fcf65d-6980-55c2-8e67-e05d3f9648b5",
+      "country_code": "PS",
+      "name_en": "Tubas and Northern Valleys",
+      "name_ar": "طوباس والأغوار الشمالية",
+      "position": 5
+    },
+    {
+      "id": "ac54aa9d-cb27-5924-aefe-5674fc423ba4",
+      "country_code": "PS",
+      "name_en": "Tulkarm",
+      "name_ar": "طولكرم",
+      "position": 6
+    },
+    {
+      "id": "d3f135be-12ac-52c8-9449-9cce9be9bab8",
+      "country_code": "PS",
+      "name_en": "Qalqilya",
+      "name_ar": "قلقيلية",
+      "position": 7
+    },
+    {
+      "id": "4545ce1e-aed2-58a7-90a8-288ad78c87fe",
+      "country_code": "PS",
+      "name_en": "Salfit",
+      "name_ar": "سلفيت",
+      "position": 8
+    },
+    {
+      "id": "da9167b1-8557-519f-ae63-c49e3c73fbbe",
+      "country_code": "PS",
+      "name_en": "Jericho and Jordan Valley",
+      "name_ar": "أريحا والأغوار",
+      "position": 9
+    },
+    {
+      "id": "abddb03b-22c2-5c61-b136-a84386b5acfc",
+      "country_code": "PS",
+      "name_en": "Bethlehem",
+      "name_ar": "بيت لحم",
+      "position": 10
+    },
+    {
+      "id": "83b5b8ef-498f-547a-93a2-f0477c2dc126",
+      "country_code": "PS",
+      "name_en": "Hebron",
+      "name_ar": "الخليل",
+      "position": 11
+    },
+    {
+      "id": "acd6db60-ae24-561c-9994-a59ea9fe0b0f",
+      "country_code": "PS",
+      "name_en": "North Gaza",
+      "name_ar": "شمال غزة",
+      "position": 12
+    },
+    {
+      "id": "3e43aace-56ba-5d05-b6ce-6bc41837646f",
+      "country_code": "PS",
+      "name_en": "Gaza",
+      "name_ar": "غزة",
+      "position": 13
+    },
+    {
+      "id": "a64060dd-d60f-56c4-9031-2c076d5dc053",
+      "country_code": "PS",
+      "name_en": "Deir al Balah",
+      "name_ar": "دير البلح",
+      "position": 14
+    },
+    {
+      "id": "92d317ad-b3c4-5cfa-a5fe-8c0936ce810b",
+      "country_code": "PS",
+      "name_en": "Khan Yunis",
+      "name_ar": "خان يونس",
+      "position": 15
+    },
+    {
+      "id": "a829f3b9-c527-5130-9ed9-d6421d49de18",
+      "country_code": "PS",
+      "name_en": "Rafah",
+      "name_ar": "رفح",
+      "position": 16
+    },
+    {
+      "id": "11ff5b15-812c-515f-a5a3-f32bd5bad6ca",
+      "country_code": "SY",
+      "name_en": "Damascus",
+      "name_ar": "دمشق",
+      "position": 1
+    },
+    {
+      "id": "797c296f-74a2-5dfa-b939-712fff7d5c48",
+      "country_code": "SY",
+      "name_en": "Rif Dimashq",
+      "name_ar": "ريف دمشق",
+      "position": 2
+    },
+    {
+      "id": "e3530b78-4e44-546f-ab7a-31e6ee4d7b34",
+      "country_code": "SY",
+      "name_en": "Aleppo",
+      "name_ar": "حلب",
+      "position": 3
+    },
+    {
+      "id": "7c7484b6-bffc-56b0-a4a7-e0c92134ee97",
+      "country_code": "SY",
+      "name_en": "Homs",
+      "name_ar": "حمص",
+      "position": 4
+    },
+    {
+      "id": "34d61354-cc5b-56b6-9de7-ee6ca884b165",
+      "country_code": "SY",
+      "name_en": "Hama",
+      "name_ar": "حماة",
+      "position": 5
+    },
+    {
+      "id": "dc37df40-a002-5c3a-a0d1-cf0279872005",
+      "country_code": "SY",
+      "name_en": "Latakia",
+      "name_ar": "اللاذقية",
+      "position": 6
+    },
+    {
+      "id": "19a982f2-5e4d-519e-bc2a-45f58dc1dac7",
+      "country_code": "SY",
+      "name_en": "Tartus",
+      "name_ar": "طرطوس",
+      "position": 7
+    },
+    {
+      "id": "f85e201a-7e9e-5faa-aedc-2de107882c11",
+      "country_code": "SY",
+      "name_en": "Idlib",
+      "name_ar": "إدلب",
+      "position": 8
+    },
+    {
+      "id": "50211b98-165f-5739-ba7a-0e10f22868b1",
+      "country_code": "SY",
+      "name_en": "Daraa",
+      "name_ar": "درعا",
+      "position": 9
+    },
+    {
+      "id": "d6857825-0179-5612-9d5a-274ca9b0a6dd",
+      "country_code": "SY",
+      "name_en": "As Suwayda",
+      "name_ar": "السويداء",
+      "position": 10
+    },
+    {
+      "id": "3f3532df-b7b4-586a-aeb7-44ceb8575ec2",
+      "country_code": "SY",
+      "name_en": "Quneitra",
+      "name_ar": "القنيطرة",
+      "position": 11
+    },
+    {
+      "id": "4e59e59f-5fb3-54df-a7b5-a4e30fa09080",
+      "country_code": "SY",
+      "name_en": "Deir ez-Zor",
+      "name_ar": "دير الزور",
+      "position": 12
+    },
+    {
+      "id": "151e97f1-8a3c-5886-a04b-190c83adf854",
+      "country_code": "SY",
+      "name_en": "Raqqa",
+      "name_ar": "الرقة",
+      "position": 13
+    },
+    {
+      "id": "ca37e7a4-e13f-50f9-aebf-894f31373752",
+      "country_code": "SY",
+      "name_en": "Hasakah",
+      "name_ar": "الحسكة",
+      "position": 14
+    },
+    {
+      "id": "14ff850e-fbbf-528b-9536-db7e85238f5f",
+      "country_code": "LB",
+      "name_en": "Beirut",
+      "name_ar": "بيروت",
+      "position": 1
+    },
+    {
+      "id": "5c25b703-00ad-591e-9c4b-4e4387e29f77",
+      "country_code": "LB",
+      "name_en": "Mount Lebanon",
+      "name_ar": "جبل لبنان",
+      "position": 2
+    },
+    {
+      "id": "62588266-8a41-5cb4-8e19-8cdf6673fd72",
+      "country_code": "LB",
+      "name_en": "North Lebanon",
+      "name_ar": "الشمال",
+      "position": 3
+    },
+    {
+      "id": "6ac733c3-183e-55a6-958b-2e8ae4a8b705",
+      "country_code": "LB",
+      "name_en": "Akkar",
+      "name_ar": "عكار",
+      "position": 4
+    },
+    {
+      "id": "2be0d4c3-2215-5672-90b9-36a3dcbf8327",
+      "country_code": "LB",
+      "name_en": "Beqaa",
+      "name_ar": "البقاع",
+      "position": 5
+    },
+    {
+      "id": "dfa39416-f01f-5e35-990c-c46beca6be2d",
+      "country_code": "LB",
+      "name_en": "Baalbek-Hermel",
+      "name_ar": "بعلبك الهرمل",
+      "position": 6
+    },
+    {
+      "id": "415b2ab5-cd02-50d6-945e-746bf4c2ad80",
+      "country_code": "LB",
+      "name_en": "South Lebanon",
+      "name_ar": "الجنوب",
+      "position": 7
+    },
+    {
+      "id": "cc1261f2-a1f2-510a-874d-be834204180a",
+      "country_code": "LB",
+      "name_en": "Nabatieh",
+      "name_ar": "النبطية",
+      "position": 8
+    },
+    {
+      "id": "53c07d8c-d677-51ee-8df7-1df268735d3e",
+      "country_code": "LB",
+      "name_en": "Keserwan-Jbeil",
+      "name_ar": "كسروان جبيل",
+      "position": 9
+    },
+    {
+      "id": "3e30b410-fba4-55a8-ac21-fdd0f396c2b2",
+      "country_code": "IQ",
+      "name_en": "Baghdad",
+      "name_ar": "بغداد",
+      "position": 1
+    },
+    {
+      "id": "32617177-b1e5-5591-a1a4-2145adecb4ab",
+      "country_code": "IQ",
+      "name_en": "Basra",
+      "name_ar": "البصرة",
+      "position": 2
+    },
+    {
+      "id": "17a93d67-6160-546a-a340-ded9cfe493f0",
+      "country_code": "IQ",
+      "name_en": "Nineveh",
+      "name_ar": "نينوى",
+      "position": 3
+    },
+    {
+      "id": "a5399a1c-1dcc-5d35-a147-0345170e3385",
+      "country_code": "IQ",
+      "name_en": "Erbil",
+      "name_ar": "أربيل",
+      "position": 4
+    },
+    {
+      "id": "e143232e-5784-5d43-ab56-4cbda967f5fd",
+      "country_code": "IQ",
+      "name_en": "Anbar",
+      "name_ar": "الأنبار",
+      "position": 5
+    },
+    {
+      "id": "f5b3c5a5-d73b-5c03-9881-cf18ca1dec2b",
+      "country_code": "IQ",
+      "name_en": "Babylon",
+      "name_ar": "بابل",
+      "position": 6
+    },
+    {
+      "id": "abf7352c-e677-5da9-a493-468516a3ac3e",
+      "country_code": "IQ",
+      "name_en": "Duhok",
+      "name_ar": "دهوك",
+      "position": 7
+    },
+    {
+      "id": "fc85cc17-94bb-52b7-960a-fb04c84fd769",
+      "country_code": "IQ",
+      "name_en": "Diyala",
+      "name_ar": "ديالى",
+      "position": 8
+    },
+    {
+      "id": "f3d298a0-b7f5-5bc6-bc76-f9fbd5f81eab",
+      "country_code": "IQ",
+      "name_en": "Dhi Qar",
+      "name_ar": "ذي قار",
+      "position": 9
+    },
+    {
+      "id": "8b8eee5d-764b-502b-83f6-dfea8c1d33fa",
+      "country_code": "IQ",
+      "name_en": "Sulaymaniyah",
+      "name_ar": "السليمانية",
+      "position": 10
+    },
+    {
+      "id": "2af6e685-aa53-5db6-b871-9430bb55970a",
+      "country_code": "IQ",
+      "name_en": "Salah al-Din",
+      "name_ar": "صلاح الدين",
+      "position": 11
+    },
+    {
+      "id": "991854bf-fe28-5b86-a5e6-46ce47bc51c0",
+      "country_code": "IQ",
+      "name_en": "Al Qadisiyah",
+      "name_ar": "القادسية",
+      "position": 12
+    },
+    {
+      "id": "af738315-cd49-5147-b04e-61d9a6b6346c",
+      "country_code": "IQ",
+      "name_en": "Karbala",
+      "name_ar": "كربلاء",
+      "position": 13
+    },
+    {
+      "id": "131c783c-96d2-5c5f-b1fd-274ac91e4ff0",
+      "country_code": "IQ",
+      "name_en": "Kirkuk",
+      "name_ar": "كركوك",
+      "position": 14
+    },
+    {
+      "id": "149b7ba7-b02f-5fc8-a934-1c5f034bac83",
+      "country_code": "IQ",
+      "name_en": "Al Muthanna",
+      "name_ar": "المثنى",
+      "position": 15
+    },
+    {
+      "id": "cb59e186-2901-51f5-835d-730da17ab962",
+      "country_code": "IQ",
+      "name_en": "Maysan",
+      "name_ar": "ميسان",
+      "position": 16
+    },
+    {
+      "id": "f309679c-8f8b-54fb-a0fe-6c2721b31543",
+      "country_code": "IQ",
+      "name_en": "Najaf",
+      "name_ar": "النجف",
+      "position": 17
+    },
+    {
+      "id": "bf0fb0d4-83d3-57a9-aee7-803a08367426",
+      "country_code": "IQ",
+      "name_en": "Wasit",
+      "name_ar": "واسط",
+      "position": 18
+    },
+    {
+      "id": "950077cc-8bbc-5e03-b2c4-fd1921b68ce0",
+      "country_code": "IQ",
+      "name_en": "Halabja",
+      "name_ar": "حلبجة",
+      "position": 19
+    },
+    {
+      "id": "4e597ab1-0d43-5b2d-8224-6f16b423f70b",
+      "country_code": "EG",
+      "name_en": "Cairo",
+      "name_ar": "القاهرة",
+      "position": 1
+    },
+    {
+      "id": "6069aab8-b0d5-5adc-99c3-51810c79ea4b",
+      "country_code": "EG",
+      "name_en": "Alexandria",
+      "name_ar": "الإسكندرية",
+      "position": 2
+    },
+    {
+      "id": "25f5402e-22ff-5136-998a-553354ae40a4",
+      "country_code": "EG",
+      "name_en": "Giza",
+      "name_ar": "الجيزة",
+      "position": 3
+    },
+    {
+      "id": "447fae17-9dde-5538-bdd7-698f6e8ccd8a",
+      "country_code": "EG",
+      "name_en": "Qalyubia",
+      "name_ar": "القليوبية",
+      "position": 4
+    },
+    {
+      "id": "92fe4610-39a0-56b7-8b7c-884ecbabfd28",
+      "country_code": "EG",
+      "name_en": "Dakahlia",
+      "name_ar": "الدقهلية",
+      "position": 5
+    },
+    {
+      "id": "a6ca9133-c24f-50ed-ad37-4d621a073685",
+      "country_code": "EG",
+      "name_en": "Sharqia",
+      "name_ar": "الشرقية",
+      "position": 6
+    },
+    {
+      "id": "9d5464e3-7e4d-52ac-90d7-cd7d518f6910",
+      "country_code": "EG",
+      "name_en": "Gharbia",
+      "name_ar": "الغربية",
+      "position": 7
+    },
+    {
+      "id": "14ee6f1a-d759-543e-baaf-0de153202f8c",
+      "country_code": "EG",
+      "name_en": "Monufia",
+      "name_ar": "المنوفية",
+      "position": 8
+    },
+    {
+      "id": "66bbaf24-a7af-5a00-b6a6-536163a74325",
+      "country_code": "EG",
+      "name_en": "Beheira",
+      "name_ar": "البحيرة",
+      "position": 9
+    },
+    {
+      "id": "1f0968fc-d51d-5d1f-8c15-76396fdd4f45",
+      "country_code": "EG",
+      "name_en": "Kafr El Sheikh",
+      "name_ar": "كفر الشيخ",
+      "position": 10
+    },
+    {
+      "id": "6e7785eb-7063-52f2-bf27-fe3be5e7d1a3",
+      "country_code": "EG",
+      "name_en": "Damietta",
+      "name_ar": "دمياط",
+      "position": 11
+    },
+    {
+      "id": "131f94bf-6ed5-5bf5-bbc5-9740130f1d6a",
+      "country_code": "EG",
+      "name_en": "Port Said",
+      "name_ar": "بورسعيد",
+      "position": 12
+    },
+    {
+      "id": "f558e484-4185-5b4f-bb56-841b81c6427e",
+      "country_code": "EG",
+      "name_en": "Ismailia",
+      "name_ar": "الإسماعيلية",
+      "position": 13
+    },
+    {
+      "id": "0ca81001-7de4-57dc-a62a-29c1786f34fd",
+      "country_code": "EG",
+      "name_en": "Suez",
+      "name_ar": "السويس",
+      "position": 14
+    },
+    {
+      "id": "a0113bb8-cbf2-503d-9df8-598386020f40",
+      "country_code": "EG",
+      "name_en": "North Sinai",
+      "name_ar": "شمال سيناء",
+      "position": 15
+    },
+    {
+      "id": "dd49ed7e-0caf-50ec-a540-c356e0facf92",
+      "country_code": "EG",
+      "name_en": "South Sinai",
+      "name_ar": "جنوب سيناء",
+      "position": 16
+    },
+    {
+      "id": "a3099111-848f-5b30-9f70-06207fa38a5f",
+      "country_code": "EG",
+      "name_en": "Red Sea",
+      "name_ar": "البحر الأحمر",
+      "position": 17
+    },
+    {
+      "id": "0814a92e-55bd-50ac-a420-fa94666ede3b",
+      "country_code": "EG",
+      "name_en": "Matrouh",
+      "name_ar": "مطروح",
+      "position": 18
+    },
+    {
+      "id": "3ef6015d-52f7-5fab-b60d-220402877cf3",
+      "country_code": "EG",
+      "name_en": "Faiyum",
+      "name_ar": "الفيوم",
+      "position": 19
+    },
+    {
+      "id": "e99af0af-0eb9-514e-a4d3-6f099bc33f8f",
+      "country_code": "EG",
+      "name_en": "Beni Suef",
+      "name_ar": "بني سويف",
+      "position": 20
+    },
+    {
+      "id": "e4ccbca2-65ed-583f-a7f0-0aebf8aa7a8e",
+      "country_code": "EG",
+      "name_en": "Minya",
+      "name_ar": "المنيا",
+      "position": 21
+    },
+    {
+      "id": "67d07a60-9921-5180-9fd3-9849bef4e40c",
+      "country_code": "EG",
+      "name_en": "Asyut",
+      "name_ar": "أسيوط",
+      "position": 22
+    },
+    {
+      "id": "73c4d6de-a33e-531e-9470-50d64a84d80a",
+      "country_code": "EG",
+      "name_en": "Sohag",
+      "name_ar": "سوهاج",
+      "position": 23
+    },
+    {
+      "id": "da4f0240-437c-5c63-b545-d1f37562ddd1",
+      "country_code": "EG",
+      "name_en": "Qena",
+      "name_ar": "قنا",
+      "position": 24
+    },
+    {
+      "id": "4e7be9c7-6676-5d97-a35f-135cfe99521e",
+      "country_code": "EG",
+      "name_en": "Luxor",
+      "name_ar": "الأقصر",
+      "position": 25
+    },
+    {
+      "id": "c46fbdbf-d0aa-5ffc-aaff-32f95bc1e4b1",
+      "country_code": "EG",
+      "name_en": "Aswan",
+      "name_ar": "أسوان",
+      "position": 26
+    },
+    {
+      "id": "c32c8e63-1b3d-5432-b083-66a3558d410f",
+      "country_code": "EG",
+      "name_en": "New Valley",
+      "name_ar": "الوادي الجديد",
+      "position": 27
+    },
+    {
+      "id": "6806837e-693a-5098-b0f1-0f0297efb9ca",
+      "country_code": "TR",
+      "name_en": "Adana",
+      "name_ar": "أضنة",
+      "position": 1
+    },
+    {
+      "id": "54635596-22f1-5e95-88da-4f46599b6662",
+      "country_code": "TR",
+      "name_en": "Adiyaman",
+      "name_ar": "أديامان",
+      "position": 2
+    },
+    {
+      "id": "72937555-7da8-5fb5-a50f-4666d38d10d3",
+      "country_code": "TR",
+      "name_en": "Afyonkarahisar",
+      "name_ar": "أفيون قره حصار",
+      "position": 3
+    },
+    {
+      "id": "499d7821-3484-514c-b420-60f0a637900d",
+      "country_code": "TR",
+      "name_en": "Agri",
+      "name_ar": "آغري",
+      "position": 4
+    },
+    {
+      "id": "f079829a-7187-50bd-b3f5-6455ec4f730e",
+      "country_code": "TR",
+      "name_en": "Amasya",
+      "name_ar": "أماسيا",
+      "position": 5
+    },
+    {
+      "id": "d7466ee0-37df-59cf-ab7c-ffc2f10d8467",
+      "country_code": "TR",
+      "name_en": "Ankara",
+      "name_ar": "أنقرة",
+      "position": 6
+    },
+    {
+      "id": "bcdf7d69-9715-5a8c-8614-a70e2a89da7b",
+      "country_code": "TR",
+      "name_en": "Antalya",
+      "name_ar": "أنطاليا",
+      "position": 7
+    },
+    {
+      "id": "4f39a349-f677-5a5b-85f4-be090a1bcf26",
+      "country_code": "TR",
+      "name_en": "Artvin",
+      "name_ar": "أرتوين",
+      "position": 8
+    },
+    {
+      "id": "b3413b0a-9469-5e1c-8dc0-6d385e79c001",
+      "country_code": "TR",
+      "name_en": "Aydin",
+      "name_ar": "أيدن",
+      "position": 9
+    },
+    {
+      "id": "837ac00c-6a8f-5dae-9fd9-7cafb182db69",
+      "country_code": "TR",
+      "name_en": "Balikesir",
+      "name_ar": "باليكسير",
+      "position": 10
+    },
+    {
+      "id": "9b3f5339-02e5-5041-9efe-011983eb8271",
+      "country_code": "TR",
+      "name_en": "Bilecik",
+      "name_ar": "بيله جك",
+      "position": 11
+    },
+    {
+      "id": "748f744e-b3f7-538e-9cb6-49adbd995e1a",
+      "country_code": "TR",
+      "name_en": "Bingol",
+      "name_ar": "بينغول",
+      "position": 12
+    },
+    {
+      "id": "f0ad213f-f5c3-5a45-a512-c15c5a585d7d",
+      "country_code": "TR",
+      "name_en": "Bitlis",
+      "name_ar": "بدليس",
+      "position": 13
+    },
+    {
+      "id": "380c6029-6cde-535c-8c63-67e82b68f918",
+      "country_code": "TR",
+      "name_en": "Bolu",
+      "name_ar": "بولو",
+      "position": 14
+    },
+    {
+      "id": "5957ab28-8d6c-5d19-a1e8-f6676ef9c318",
+      "country_code": "TR",
+      "name_en": "Burdur",
+      "name_ar": "بوردور",
+      "position": 15
+    },
+    {
+      "id": "1bf0993d-f9e4-5d6a-905c-c05e91ed488b",
+      "country_code": "TR",
+      "name_en": "Bursa",
+      "name_ar": "بورصة",
+      "position": 16
+    },
+    {
+      "id": "25a22c80-aa85-5545-a95c-e2a0fe45249a",
+      "country_code": "TR",
+      "name_en": "Canakkale",
+      "name_ar": "جناق قلعة",
+      "position": 17
+    },
+    {
+      "id": "043acc2f-beea-5f38-bf88-a22fd146b219",
+      "country_code": "TR",
+      "name_en": "Cankiri",
+      "name_ar": "جانقري",
+      "position": 18
+    },
+    {
+      "id": "62b2323f-7134-548c-870d-6f38e3dd6c19",
+      "country_code": "TR",
+      "name_en": "Corum",
+      "name_ar": "جوروم",
+      "position": 19
+    },
+    {
+      "id": "1eedbce1-1432-5dd7-93b1-06d71f47608f",
+      "country_code": "TR",
+      "name_en": "Denizli",
+      "name_ar": "دنيزلي",
+      "position": 20
+    },
+    {
+      "id": "92d68589-3586-50d3-bda9-110b534c89e0",
+      "country_code": "TR",
+      "name_en": "Diyarbakir",
+      "name_ar": "ديار بكر",
+      "position": 21
+    },
+    {
+      "id": "1911574b-9d65-590d-9c91-8032a34002d1",
+      "country_code": "TR",
+      "name_en": "Edirne",
+      "name_ar": "أدرنة",
+      "position": 22
+    },
+    {
+      "id": "60bdcfac-cba5-59d9-89f9-5f584dd15b57",
+      "country_code": "TR",
+      "name_en": "Elazig",
+      "name_ar": "إلازيغ",
+      "position": 23
+    },
+    {
+      "id": "3b583adf-3415-5ec8-87c9-d7fee95fd474",
+      "country_code": "TR",
+      "name_en": "Erzincan",
+      "name_ar": "أرزنجان",
+      "position": 24
+    },
+    {
+      "id": "d1cfb181-a6db-5b6d-937a-fb7c2a78c00b",
+      "country_code": "TR",
+      "name_en": "Erzurum",
+      "name_ar": "أرضروم",
+      "position": 25
+    },
+    {
+      "id": "d39beb50-b955-595c-ae10-37b6766a25c9",
+      "country_code": "TR",
+      "name_en": "Eskisehir",
+      "name_ar": "إسكي شهير",
+      "position": 26
+    },
+    {
+      "id": "af6ebe51-0509-5d78-b313-bc9eaea7946b",
+      "country_code": "TR",
+      "name_en": "Gaziantep",
+      "name_ar": "غازي عنتاب",
+      "position": 27
+    },
+    {
+      "id": "f96e0434-3b6e-5ca6-aafd-2e0a9932cda2",
+      "country_code": "TR",
+      "name_en": "Giresun",
+      "name_ar": "غيرسون",
+      "position": 28
+    },
+    {
+      "id": "d2cc58a6-1ab8-500f-beaf-8afb851feeaa",
+      "country_code": "TR",
+      "name_en": "Gumushane",
+      "name_ar": "غوموش خانة",
+      "position": 29
+    },
+    {
+      "id": "28eb4e48-6640-5314-b760-1b1cd3e56d78",
+      "country_code": "TR",
+      "name_en": "Hatay",
+      "name_ar": "هاتاي",
+      "position": 30
+    },
+    {
+      "id": "c1de8aeb-d481-530c-b407-e9091ecfe99e",
+      "country_code": "TR",
+      "name_en": "Isparta",
+      "name_ar": "إسبرطة",
+      "position": 31
+    },
+    {
+      "id": "0e2795a6-7b16-5ced-b627-b38420e9735a",
+      "country_code": "TR",
+      "name_en": "Mersin",
+      "name_ar": "مرسين",
+      "position": 32
+    },
+    {
+      "id": "2aa59f2f-d219-55b1-a498-f79f06a58f0d",
+      "country_code": "TR",
+      "name_en": "Istanbul",
+      "name_ar": "إسطنبول",
+      "position": 33
+    },
+    {
+      "id": "9675fc4f-28a9-59dc-a8c3-a2204bbedf6b",
+      "country_code": "TR",
+      "name_en": "Izmir",
+      "name_ar": "إزمير",
+      "position": 34
+    },
+    {
+      "id": "34f047fe-0e5b-5194-bca6-fe227ef10e64",
+      "country_code": "TR",
+      "name_en": "Kars",
+      "name_ar": "قارص",
+      "position": 35
+    },
+    {
+      "id": "ab48b12e-e8ed-548c-838c-af39fc6e8d5a",
+      "country_code": "TR",
+      "name_en": "Kastamonu",
+      "name_ar": "قسطموني",
+      "position": 36
+    },
+    {
+      "id": "89f2f808-7f6c-50dc-825e-89276e3eee51",
+      "country_code": "TR",
+      "name_en": "Kayseri",
+      "name_ar": "قيصري",
+      "position": 37
+    },
+    {
+      "id": "98987aba-15a1-529e-a597-0492019b1ebd",
+      "country_code": "TR",
+      "name_en": "Kirklareli",
+      "name_ar": "قرقلر إيلي",
+      "position": 38
+    },
+    {
+      "id": "988ce30b-099c-5ec2-8f38-dc4d0e1976b6",
+      "country_code": "TR",
+      "name_en": "Kirsehir",
+      "name_ar": "قرشهير",
+      "position": 39
+    },
+    {
+      "id": "aa134053-a08d-5a68-b061-878bbac93db4",
+      "country_code": "TR",
+      "name_en": "Kocaeli",
+      "name_ar": "قوجه إيلي",
+      "position": 40
+    },
+    {
+      "id": "c1c72651-2098-5210-bb5f-16c4db929a16",
+      "country_code": "TR",
+      "name_en": "Konya",
+      "name_ar": "قونية",
+      "position": 41
+    },
+    {
+      "id": "ce4dc8a4-9ae2-5a1e-9e1f-9713f5502cbe",
+      "country_code": "TR",
+      "name_en": "Kutahya",
+      "name_ar": "كوتاهية",
+      "position": 42
+    },
+    {
+      "id": "d672e551-4ac0-5565-b7b3-2254e776288c",
+      "country_code": "TR",
+      "name_en": "Malatya",
+      "name_ar": "ملاطية",
+      "position": 43
+    },
+    {
+      "id": "6d8075a3-081b-57db-977e-7baa3157ad7f",
+      "country_code": "TR",
+      "name_en": "Manisa",
+      "name_ar": "مانيسا",
+      "position": 44
+    },
+    {
+      "id": "24ee6ed2-52c4-5486-9469-3a762e64081d",
+      "country_code": "TR",
+      "name_en": "Kahramanmaras",
+      "name_ar": "قهرمان مرعش",
+      "position": 45
+    },
+    {
+      "id": "f4db441a-265f-5de1-be96-a1f038072497",
+      "country_code": "TR",
+      "name_en": "Mardin",
+      "name_ar": "ماردين",
+      "position": 46
+    },
+    {
+      "id": "1c3c0cba-9af4-5636-8fd1-2a2199819f59",
+      "country_code": "TR",
+      "name_en": "Mugla",
+      "name_ar": "موغلا",
+      "position": 47
+    },
+    {
+      "id": "cb6933b7-6c91-595e-82f7-f81107bf36b9",
+      "country_code": "TR",
+      "name_en": "Mus",
+      "name_ar": "موش",
+      "position": 48
+    },
+    {
+      "id": "e38df1ca-fd0a-5760-a78e-0349997658b8",
+      "country_code": "TR",
+      "name_en": "Nevsehir",
+      "name_ar": "نوشهير",
+      "position": 49
+    },
+    {
+      "id": "4706042d-4a1c-5eb5-813a-63b2dc4aa5d8",
+      "country_code": "TR",
+      "name_en": "Nigde",
+      "name_ar": "نيغدة",
+      "position": 50
+    },
+    {
+      "id": "73e42888-4cfd-536b-b3a1-c293e881d193",
+      "country_code": "TR",
+      "name_en": "Ordu",
+      "name_ar": "أوردو",
+      "position": 51
+    },
+    {
+      "id": "acc5bd14-f8ed-5e68-b4e6-f4a2ed029c88",
+      "country_code": "TR",
+      "name_en": "Rize",
+      "name_ar": "ريزة",
+      "position": 52
+    },
+    {
+      "id": "8067e236-7982-5101-8b6e-bf2c015b5ce2",
+      "country_code": "TR",
+      "name_en": "Sakarya",
+      "name_ar": "صقاريا",
+      "position": 53
+    },
+    {
+      "id": "5e10d59d-59d0-58e2-8b0e-695001de19dd",
+      "country_code": "TR",
+      "name_en": "Samsun",
+      "name_ar": "سامسون",
+      "position": 54
+    },
+    {
+      "id": "f6cb3113-ac0d-5067-baea-e9a019a350ad",
+      "country_code": "TR",
+      "name_en": "Siirt",
+      "name_ar": "سيرت",
+      "position": 55
+    },
+    {
+      "id": "bda5ea11-81c7-5f2a-8df6-1153cca38f20",
+      "country_code": "TR",
+      "name_en": "Sinop",
+      "name_ar": "سينوب",
+      "position": 56
+    },
+    {
+      "id": "d5743f4d-327f-5d35-b152-676cbb48d017",
+      "country_code": "TR",
+      "name_en": "Sivas",
+      "name_ar": "سيواس",
+      "position": 57
+    },
+    {
+      "id": "149f5e82-7583-5041-a02b-80a23d532156",
+      "country_code": "TR",
+      "name_en": "Tekirdag",
+      "name_ar": "تكيرداغ",
+      "position": 58
+    },
+    {
+      "id": "add2d2ff-bc29-54e8-8c23-57f44822bca2",
+      "country_code": "TR",
+      "name_en": "Tokat",
+      "name_ar": "توكات",
+      "position": 59
+    },
+    {
+      "id": "98bdc7af-a39d-5ec4-88fa-1fe5cab53180",
+      "country_code": "TR",
+      "name_en": "Trabzon",
+      "name_ar": "طرابزون",
+      "position": 60
+    },
+    {
+      "id": "7eb19a10-7519-52e0-8002-3ecb17801143",
+      "country_code": "TR",
+      "name_en": "Tunceli",
+      "name_ar": "تونجلي",
+      "position": 61
+    },
+    {
+      "id": "71c07e79-126b-5e1f-bdbd-aa889c1bfa56",
+      "country_code": "TR",
+      "name_en": "Sanliurfa",
+      "name_ar": "شانلي أورفا",
+      "position": 62
+    },
+    {
+      "id": "eace44a1-8a20-53a5-b7c2-94910aa9fbcc",
+      "country_code": "TR",
+      "name_en": "Usak",
+      "name_ar": "أوشاك",
+      "position": 63
+    },
+    {
+      "id": "e801d8c1-4115-503f-85b1-59187814b02f",
+      "country_code": "TR",
+      "name_en": "Van",
+      "name_ar": "وان",
+      "position": 64
+    },
+    {
+      "id": "956c48bf-a08c-56e9-8010-6fb3df31a37f",
+      "country_code": "TR",
+      "name_en": "Yozgat",
+      "name_ar": "يوزغات",
+      "position": 65
+    },
+    {
+      "id": "176cb334-3363-5aae-afeb-7d60192efdb6",
+      "country_code": "TR",
+      "name_en": "Zonguldak",
+      "name_ar": "زونغولداك",
+      "position": 66
+    },
+    {
+      "id": "e6be9ac6-3dd9-51f0-a0af-7a1aaeb32fe9",
+      "country_code": "TR",
+      "name_en": "Aksaray",
+      "name_ar": "أكسراي",
+      "position": 67
+    },
+    {
+      "id": "8fc2710d-6985-59d4-a4be-9f61b3b1793f",
+      "country_code": "TR",
+      "name_en": "Bayburt",
+      "name_ar": "بايبورت",
+      "position": 68
+    },
+    {
+      "id": "4d2852c2-0672-50ff-a1bf-5f32b4f8e7cf",
+      "country_code": "TR",
+      "name_en": "Karaman",
+      "name_ar": "قرمان",
+      "position": 69
+    },
+    {
+      "id": "47ef818b-e160-502b-88de-f7722535e1c3",
+      "country_code": "TR",
+      "name_en": "Kirikkale",
+      "name_ar": "قرق قلعة",
+      "position": 70
+    },
+    {
+      "id": "3eda224f-d7e0-56f8-8d6b-e69cafae408e",
+      "country_code": "TR",
+      "name_en": "Batman",
+      "name_ar": "باطمان",
+      "position": 71
+    },
+    {
+      "id": "fc76f969-1d26-57da-b926-a8028c58ff6d",
+      "country_code": "TR",
+      "name_en": "Sirnak",
+      "name_ar": "شرناق",
+      "position": 72
+    },
+    {
+      "id": "043821bc-93c7-504c-9b18-cc9925b2204d",
+      "country_code": "TR",
+      "name_en": "Bartin",
+      "name_ar": "بارتين",
+      "position": 73
+    },
+    {
+      "id": "02a6ce95-3d21-5f0e-b20c-d11550e33f22",
+      "country_code": "TR",
+      "name_en": "Ardahan",
+      "name_ar": "أردهان",
+      "position": 74
+    },
+    {
+      "id": "2b59bb0f-7c68-56bf-bdab-75e76aafba50",
+      "country_code": "TR",
+      "name_en": "Igdir",
+      "name_ar": "إغدير",
+      "position": 75
+    },
+    {
+      "id": "91d938f9-5ac7-5d04-995b-f0de3af691d0",
+      "country_code": "TR",
+      "name_en": "Yalova",
+      "name_ar": "يالوفا",
+      "position": 76
+    },
+    {
+      "id": "287595aa-fcc6-5053-a317-7ce1973db8d8",
+      "country_code": "TR",
+      "name_en": "Karabuk",
+      "name_ar": "قره بوك",
+      "position": 77
+    },
+    {
+      "id": "b3ae710c-9d5f-5f88-a4fa-160c0a293440",
+      "country_code": "TR",
+      "name_en": "Kilis",
+      "name_ar": "كليس",
+      "position": 78
+    },
+    {
+      "id": "ad3a42b0-2bb7-55fb-9533-b02139566acd",
+      "country_code": "TR",
+      "name_en": "Osmaniye",
+      "name_ar": "عثمانية",
+      "position": 79
+    },
+    {
+      "id": "1a39c55b-83de-5668-8f4b-f6f768db7f72",
+      "country_code": "TR",
+      "name_en": "Duzce",
+      "name_ar": "دوزجه",
+      "position": 80
+    },
+    {
+      "id": "133b7e51-9533-5384-a5dc-b68c0907234f",
+      "country_code": "TR",
+      "name_en": "Hakkari",
+      "name_ar": "هكاري",
+      "position": 81
+    }
+  ],
+  "products": [
+    {
+      "id": "f2f578cb-4745-52b7-a858-18e46af21e0e",
+      "code": "banana",
+      "name_en": "Bananas",
+      "name_ar": "موز",
+      "image_key": "assets/images/shipments/banana.png",
+      "is_active": true,
+      "position": 1
+    },
+    {
+      "id": "9b3ba4f8-6d6b-5297-8159-bff6071ddf3b",
+      "code": "apple",
+      "name_en": "Apples",
+      "name_ar": "تفاح",
+      "image_key": "assets/images/shipments/apple.png",
+      "is_active": true,
+      "position": 2
+    }
+  ]
+}

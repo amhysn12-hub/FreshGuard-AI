@@ -95,11 +95,9 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
     final direction = Directionality.of(context);
     final align = t.isArabic ? TextAlign.right : TextAlign.left;
-    final jo = data.nationality.countryCode == 'JO';
     final names = [t.first, t.father, t.grand, t.family];
     final length = InputValidators.idLengths[data.nationality.countryCode];
     Widget name(int i) {
-      final optional = !jo && (i == 1 || i == 2);
       return TextFormField(
         initialValue: data.names[i],
         textDirection: TextDirection.ltr,
@@ -119,13 +117,12 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
         style: const TextStyle(fontSize: 15),
         validator: (v) {
           if (v == null || v.trim().isEmpty) {
-            return optional ? null : t.requiredField;
+            return t.requiredField;
           }
           return InputValidators.name(v) ? null : t.nameError;
         },
         decoration: InputDecoration(
           labelText: names[i],
-          helperText: optional ? t.optional : null,
           labelStyle: TextStyle(fontSize: 14, color: context.subtle),
         ),
       );

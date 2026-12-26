@@ -5,7 +5,8 @@ import '../../theme/app_theme.dart';
 import 'registration_data.dart';
 import 'steps/personal_info_step.dart';
 
-import 'in_memory_auth_repository.dart';
+import 'auth_repository.dart';
+import '../../core/auth_client.dart';
 import 'steps/business_info_step.dart';
 import 'steps/security_info_step.dart';
 
@@ -19,7 +20,7 @@ class RegisterScreen extends StatefulWidget {
   final RegistrationData draft;
   final VoidCallback onToggleLanguage;
 
-  final InMemoryAuthRepository auth;
+  final AuthRepository auth;
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
 }
@@ -82,10 +83,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       });
       return;
     }
-    if (page == 0 && widget.auth.duplicate(draft)) {
-      notice(strings.duplicate);
-      return;
-    }
     if (page < 2) {
       move(page + 1);
       return;
@@ -100,6 +97,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
         move(0);
         notice(strings.duplicate);
       }
+    } on AuthFailure catch (e) {
+      if (!mounted) return;
+      if (e.code == 'duplicate' || e.code == 'registry_mismatch') move(0);
+      notice(strings.authError(e.code));
     } on Exception {
       if (mounted) notice(strings.failure);
     } finally {

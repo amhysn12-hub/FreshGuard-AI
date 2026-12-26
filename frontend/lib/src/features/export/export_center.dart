@@ -11,12 +11,15 @@ import '../offers/widgets/offer_status_badge.dart';
 import 'create_export_screen.dart';
 import 'models/export_draft.dart';
 import 'models/export_offer.dart';
+import 'repositories/server_offers.dart';
+import '../../core/auth_client.dart';
 import 'repositories/in_memory_export_repository.dart';
 import 'repositories/in_memory_offer_repository.dart';
 import 'widgets/offer_preview_card.dart';
 
 class ExportCenter extends StatefulWidget {
-  const ExportCenter({super.key, required this.owner});
+  const ExportCenter({super.key, required this.owner, this.server});
+  final ServerOffers? server;
   final MerchantProfile owner;
   @override
   State<ExportCenter> createState() => _ExportCenterState();
@@ -27,11 +30,62 @@ class _ExportCenterState extends State<ExportCenter> {
   final offers = InMemoryOfferRepository.instance;
   final requests = ImportRequests.instance;
   bool editing = false;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.server?.refresh(mine: true);
+    });
+    widget.server?.addListener(changed);
+  }
+
+  void changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    widget.server?.removeListener(changed);
+    super.dispose();
+  }
+
+  Future<void> showOffer(ExportOffer offer, AppStrings t) async {
+    try {
+      final selected = widget.server == null
+          ? offer
+          : await widget.server!.detail(offer.uuid);
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => OfferDetailsScreen(
+            offer: selected,
+            viewer: widget.owner.code,
+            clock: offers.clock,
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            t.offerError(e is AuthFailure ? e.code : 'invalid_offer'),
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> open([ExportDraft? draft]) async {
     final posted = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (_) => CreateExportScreen(owner: widget.owner, saved: draft),
+        builder: (_) => CreateExportScreen(
+          owner: widget.owner,
+          saved: draft,
+          server: widget.server,
+        ),
       ),
     );
     if (!mounted || posted == null) return;
@@ -214,16 +268,7 @@ class _ExportCenterState extends State<ExportCenter> {
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => Navigator.push<void>(
-          context,
-          MaterialPageRoute(
-            builder: (_) => OfferDetailsScreen(
-              offer: offer,
-              viewer: widget.owner.code,
-              clock: offers.clock,
-            ),
-          ),
-        ),
+        onTap: () => showOffer(offer, t),
         child: OfferPreviewCard(
           draft: offer.details,
           company: offer.company,
@@ -288,7 +333,7 @@ class _ExportCenterState extends State<ExportCenter> {
   Widget build(BuildContext context) {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
     final items = drafts.all(widget.owner);
-    final posts = offers.publishedBy(widget.owner);
+    final posts = widget.server?.mine ?? offers.publishedBy(widget.owner);
     Widget tab(bool saved, String label, int count) {
       final selected = saved == editing;
       return Expanded(
@@ -297,7 +342,10 @@ class _ExportCenterState extends State<ExportCenter> {
           button: true,
           child: InkWell(
             borderRadius: BorderRadius.circular(14),
-            onTap: () => setState(() => editing = saved),
+            onTap: () {
+              setState(() => editing = saved);
+              if (!saved) widget.server?.refresh(mine: true);
+            },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
               alignment: Alignment.center,
@@ -411,8 +459,22 @@ class _ExportCenterState extends State<ExportCenter> {
                     ],
                   ),
                 ),
+                if (!editing && widget.server?.loadingMine == true)
+                  const LinearProgressIndicator(),
+                if (!editing && widget.server?.mineError != null)
+                  TextButton.icon(
+                    onPressed: () => widget.server?.refresh(mine: true),
+                    icon: const Icon(Icons.refresh),
+                    label: Text(t.offerError(widget.server!.mineError!)),
+                  ),
                 Expanded(
-                  child: empty
+                  child:
+                      empty &&
+                          !editing &&
+                          (widget.server?.loadingMine == true ||
+                              widget.server?.mineError != null)
+                      ? const SizedBox.shrink()
+                      : empty
                       ? Center(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,

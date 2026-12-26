@@ -1,0 +1,2 @@
+split,checkpoint_epoch,images,correct,errors,loss,accuracy,macro_f1
+valid,6,844,819,25,0.1284589570932612,0.9703791469194313,0.9720148800791901

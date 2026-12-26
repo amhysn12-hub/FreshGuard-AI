@@ -14,13 +14,17 @@ import '../../localization/app_strings.dart';
 import '../../theme/app_theme.dart';
 import '../shipments/shipments_screen.dart';
 import '../settings/settings_screen.dart';
-import '../auth/in_memory_auth_repository.dart';
+import '../auth/auth_repository.dart';
+import '../auth/server_auth.dart';
+
+import 'package:flutter/services.dart';
+
 import '../account/account_screen.dart';
 import '../auth/registration_data.dart';
-import 'models/shipment_post.dart';
+import '../../core/auth_client.dart';
 import 'widgets/home_action_card.dart';
 import 'widgets/home_bottom_navigation.dart';
-import 'widgets/shipment_post_card.dart';
+import '../export/repositories/server_offers.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -30,7 +34,7 @@ class HomeScreen extends StatefulWidget {
     required this.onToggleLanguage,
   });
   final MerchantProfile profile;
-  final InMemoryAuthRepository auth;
+  final AuthRepository auth;
   final VoidCallback onToggleLanguage;
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -41,14 +45,30 @@ enum _Page { home, alerts, shipments, account }
 class _HomeScreenState extends State<HomeScreen> {
   final requests = ImportRequests.instance;
   final offers = InMemoryOfferRepository.instance;
+  ServerOffers? server;
+  Future<void> reload() async {
+    if (server != null) {
+      await server!.refresh();
+    } else {
+      offers.refresh();
+    }
+  }
+
   late final AppLifecycleListener lifecycle;
   @override
   void initState() {
     super.initState();
     requests.addListener(_refreshOffers);
     offers.addListener(_refreshOffers);
-    offers.refresh();
-    lifecycle = AppLifecycleListener(onResume: offers.refresh);
+    final auth = widget.auth;
+    if (auth is ServerAuth) {
+      server = ServerOffers(auth.offerRequest, widget.profile);
+      server!.refresh();
+      server!.addListener(_refreshOffers);
+    } else {
+      offers.refresh();
+    }
+    lifecycle = AppLifecycleListener(onResume: reload);
   }
 
   void _refreshOffers() {
@@ -79,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  Widget _card(ExportOffer offer, AppStrings t, {ShipmentPost? sample}) {
+  Widget _card(ExportOffer offer, AppStrings t) {
     final viewer = widget.profile.code;
     OfferViewStatus status() => OfferViewStatus.resolve(
       offer,
@@ -111,11 +131,30 @@ class _HomeScreenState extends State<HomeScreen> {
               );
               return;
             }
+            ExportOffer selected;
+            try {
+              selected = server == null
+                  ? offer
+                  : await server!.detail(offer.uuid);
+            } catch (e) {
+              if (!mounted) return;
+              messenger.showSnackBar(
+                SnackBar(
+                  content: Text(
+                    t.offerError(e is AuthFailure ? e.code : 'invalid_offer'),
+                  ),
+                ),
+              );
+              return;
+            }
+            if (!mounted || ModalRoute.of(context)?.isCurrent != true) {
+              return;
+            }
             await Navigator.push<void>(
               context,
               MaterialPageRoute(
                 builder: (_) => OfferDetailsScreen(
-                  offer: offer,
+                  offer: selected,
                   viewer: viewer,
                   buyer: widget.profile,
                   clock: offers.clock,
@@ -124,14 +163,12 @@ class _HomeScreenState extends State<HomeScreen> {
             );
             if (mounted) setState(() {});
           },
-          child: sample != null
-              ? ShipmentPostCard(post: sample, badge: badge)
-              : OfferPreviewCard(
-                  draft: offer.details,
-                  company: offer.company,
-                  id: offer.id,
-                  badge: badge,
-                ),
+          child: OfferPreviewCard(
+            draft: offer.details,
+            company: offer.company,
+            id: offer.id,
+            badge: badge,
+          ),
         ),
       ),
     );
@@ -139,12 +176,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _show(_Page page) {
     ScaffoldMessenger.of(context).clearSnackBars();
+    if (page == _Page.home) reload();
     setState(() => _page = page);
   }
 
   @override
   void dispose() {
     lifecycle.dispose();
+    server?.dispose();
     requests.removeListener(_refreshOffers);
     offers.removeListener(_refreshOffers);
     _scroll.dispose();
@@ -154,8 +193,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
+    final visible = (server?.visible ?? offers.visible)
+        .where((o) => requests.listedFor(o, widget.profile.code))
+        .toList();
     void preview(String title) {
       if (title == t.home) {
+        reload();
         _scroll.animateTo(
           0,
           duration: const Duration(milliseconds: 320),
@@ -176,8 +219,11 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return PopScope(
-      canPop: _page == _Page.home,
+      canPop: _page == _Page.home && widget.auth is! ServerAuth,
       onPopInvokedWithResult: (popped, result) {
+        if (!popped && _page == _Page.home && widget.auth is ServerAuth) {
+          SystemNavigator.pop();
+        }
         if (!popped && _page != _Page.home) _show(_Page.home);
       },
       child: Scaffold(
@@ -280,84 +326,92 @@ class _HomeScreenState extends State<HomeScreen> {
               child: IndexedStack(
                 index: _page.index,
                 children: [
-                  ListView(
-                    primary: false,
-                    controller: _scroll,
-                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
-                    children: [
-                      Text(
-                        t.greet(widget.profile.data.names.first.trim()),
-                        style: TextStyle(
-                          color: context.ink,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 26,
-                          height: 1.55,
+                  RefreshIndicator(
+                    onRefresh: reload,
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      primary: false,
+                      controller: _scroll,
+                      padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
+                      children: [
+                        Text(
+                          t.greet(widget.profile.data.names.first.trim()),
+                          style: TextStyle(
+                            color: context.ink,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 26,
+                            height: 1.55,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 16),
-                      IntrinsicHeight(
-                        child: Row(
-                          spacing: 12,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: HomeActionCard(
-                                title: t.exportTitle,
-                                subtitle: t.pick(
-                                  'العروض والمسودات',
-                                  'Offers and drafts',
-                                ),
-                                icon: Icons.file_upload_rounded,
-                                color: const Color(0xFF12876D),
-                                onTap: () => Navigator.push<void>(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) =>
-                                        ExportCenter(owner: widget.profile),
+                        const SizedBox(height: 16),
+                        IntrinsicHeight(
+                          child: Row(
+                            spacing: 12,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: HomeActionCard(
+                                  title: t.exportTitle,
+                                  subtitle: t.pick(
+                                    'العروض والمسودات',
+                                    'Offers and drafts',
+                                  ),
+                                  icon: Icons.file_upload_rounded,
+                                  color: const Color(0xFF12876D),
+                                  onTap: () => Navigator.push<void>(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => ExportCenter(
+                                        owner: widget.profile,
+                                        server: server,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                            Expanded(
-                              child: HomeActionCard(
-                                title: t.shipments,
-                                subtitle: t.track,
-                                icon: Icons.local_shipping_rounded,
-                                color: navy,
-                                onTap: () => _show(_Page.shipments),
+                              Expanded(
+                                child: HomeActionCard(
+                                  title: t.shipments,
+                                  subtitle: t.track,
+                                  icon: Icons.local_shipping_rounded,
+                                  color: navy,
+                                  onTap: () => _show(_Page.shipments),
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        t.offers,
-                        style: TextStyle(
-                          fontSize: t.isArabic ? 19 : 18,
-                          fontWeight: FontWeight.w700,
-                          color: context.ink,
-                          height: 1.55,
-                        ),
-                      ),
-                      const SizedBox(height: 13),
-                      for (final offer in offers.visible)
-                        if (requests.listedFor(offer, widget.profile.code))
-                          _card(offer, t),
-                      if (!offers.showSamples && offers.visible.isEmpty)
-                        Text(
-                          t.isArabic
-                              ? 'لا توجد عروض متاحة حاليًا'
-                              : 'No active offers',
-                        ),
-                      if (offers.showSamples)
-                        for (final post in ShipmentPost.samples)
-                          _card(
-                            post.offer(t.isArabic, offers.samplesEnd),
-                            t,
-                            sample: post,
+                            ],
                           ),
-                    ],
+                        ),
+                        const SizedBox(height: 24),
+                        Text(
+                          t.offers,
+                          style: TextStyle(
+                            fontSize: t.isArabic ? 19 : 18,
+                            fontWeight: FontWeight.w700,
+                            color: context.ink,
+                            height: 1.55,
+                          ),
+                        ),
+                        const SizedBox(height: 13),
+                        if (server?.loading == true)
+                          const LinearProgressIndicator(),
+                        if (server?.error != null)
+                          TextButton.icon(
+                            onPressed: reload,
+                            icon: const Icon(Icons.refresh),
+                            label: Text(t.offerError(server!.error!)),
+                          ),
+                        for (final offer in visible) _card(offer, t),
+                        if (visible.isEmpty &&
+                            server?.loading != true &&
+                            server?.error == null)
+                          Text(
+                            t.pick(
+                              'لا توجد عروض متاحة حاليًا',
+                              'No active offers',
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                   NotificationsScreen(profile: widget.profile),
                   ShipmentsScreen(viewer: widget.profile.code),

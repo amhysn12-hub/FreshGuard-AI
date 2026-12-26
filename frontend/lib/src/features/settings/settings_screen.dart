@@ -4,6 +4,7 @@ import '../../theme/app_theme.dart';
 import '../../localization/app_strings.dart';
 import '../auth/registration_data.dart';
 import '../auth/in_memory_auth_repository.dart';
+import '../auth/auth_repository.dart';
 import '../home/widgets/home_bottom_navigation.dart';
 import 'preferences.dart';
 import 'edit_screen.dart';
@@ -12,7 +13,7 @@ import 'support.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.profile, required this.auth});
   final MerchantProfile profile;
-  final InMemoryAuthRepository auth;
+  final AuthRepository auth;
 
   @override
   Widget build(BuildContext context) {
@@ -211,14 +212,29 @@ class SettingsScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 18),
             children: [
               group(tr('الحساب والأمان', 'Account & security'), [
-                for (final edit in Edit.values)
-                  row(
-                    edit.icon,
-                    edit.label(ar),
-                    () => open(
-                      EditScreen(edit: edit, profile: profile, auth: auth),
+                if (auth is! InMemoryAuthRepository)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      tr(
+                        'بيانات الحساب للعرض فقط حاليًا. يمكنك مراجعتها من «حسابي».',
+                        'Account details are currently read-only. View them in My account.',
+                      ),
                     ),
-                  ),
+                  )
+                else
+                  for (final edit in Edit.values)
+                    row(
+                      edit.icon,
+                      edit.label(ar),
+                      () => open(
+                        EditScreen(
+                          edit: edit,
+                          profile: profile,
+                          auth: auth as InMemoryAuthRepository,
+                        ),
+                      ),
+                    ),
               ]),
               group(tr('تفضيلات التطبيق', 'App preferences'), [
                 row(

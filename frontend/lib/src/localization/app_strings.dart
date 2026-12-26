@@ -55,19 +55,16 @@ class AppStrings {
       ? 'لغير الأردن، اكتب الرقم مع مفتاح الدولة (+).'
       : 'Outside Jordan, include the calling code (+).';
   String get otherLanguage => isArabic ? 'English' : 'العربية';
-  String get idHint => isArabic
-      ? 'أدخل بريدك الإلكتروني أو رقم هاتفك'
-      : 'Enter your email or phone number';
-  String get invalidId => isArabic
-      ? 'تحقّق من البريد الإلكتروني أو رقم الهاتف'
-      : 'Check your email address or phone number';
+  String get idHint =>
+      isArabic ? 'أدخل بريدك الإلكتروني' : 'Enter your email address';
+  String get invalidId =>
+      isArabic ? 'تحقّق من البريد الإلكتروني' : 'Check your email address';
 
   String get welcome => isArabic ? 'أهلًا بعودتك' : 'Welcome Back';
   String get subtitle => isArabic
       ? 'سجّل الدخول لمتابعة شحناتك'
       : 'Sign in to track your shipments';
-  String get idLabel =>
-      isArabic ? 'البريد الإلكتروني أو رقم الهاتف' : 'Email or Phone Number';
+  String get idLabel => isArabic ? 'البريد الإلكتروني' : 'Email address';
   String get password => isArabic ? 'كلمة المرور' : 'Password';
   String get passwordHint =>
       isArabic ? 'أدخل كلمة المرور' : 'Enter your password';
@@ -176,11 +173,11 @@ class AppStrings {
   String get fair => isArabic ? 'متوسطة' : 'Fair';
   String get strong => isArabic ? 'قوية' : 'Strong';
   String get duplicate => isArabic
-      ? 'البريد أو الهاتف أو الهوية مستخدمة في حساب تجريبي آخر'
-      : 'Email, phone or ID already used in this session';
+      ? 'البريد أو الهاتف أو الهوية مستخدمة في حساب آخر'
+      : 'Email, phone or ID already registered';
   String get created => isArabic
-      ? 'تم إنشاء الحساب التجريبي. سجّل الدخول الآن.'
-      : 'Demo account created. Sign in now.';
+      ? 'تم إنشاء الحساب. سجّل الدخول الآن.'
+      : 'Account created. Sign in now.';
   String get signedIn =>
       isArabic ? 'تم تسجيل الدخول بنجاح' : 'Signed in successfully';
   String get invalidLogin =>
@@ -189,11 +186,56 @@ class AppStrings {
       ? 'تعذّر إكمال العملية. حاول مرة أخرى.'
       : 'Could not complete the request. Try again.';
   String get demo => isArabic
-      ? 'حساب مؤقت ينتهي بإغلاق التطبيق بالكامل. استخدم بيانات تجريبية فقط.'
-      : 'Session only. Use test data. Accounts disappear when the app closes.';
+      ? 'استخدم بيانات السجلات التجريبية فقط. يُحفظ الحساب على الخادم.'
+      : 'Use demo registry data only. Accounts are saved on the server.';
+  String offerError(String code) => switch (code) {
+    'publication_conflict' => pick(
+      'تم نشر هذه المسودة سابقًا. راجع عروضي المنشورة.',
+      'This draft was published already. Check My offers.',
+    ),
+    'offer_missing' => pick(
+      'العرض لم يعد متاحًا.',
+      'This offer is no longer available.',
+    ),
+    'invalid_offer' => pick(
+      'تعذّرت قراءة بيانات العرض.',
+      'Could not read offer details.',
+    ),
+    'invalid_input' => pick(
+      'راجع الكمية والسعر ومسار الشحن والتواريخ.',
+      'Check quantity, price, route and dates.',
+    ),
+    _ => authError(code),
+  };
+
+  String authError(String code) => switch (code) {
+    'credentials' => invalidLogin,
+    'duplicate' => duplicate,
+    'registry_mismatch' =>
+      isArabic
+          ? 'تأكد من تطابق بيانات الهوية والمنشأة مع السجلات التجريبية ومن صلاحية السجل.'
+          : 'Check your identity and business details against an active demo registration.',
+    'invalid_input' =>
+      isArabic
+          ? 'راجع البيانات المدخلة وحاول مرة أخرى.'
+          : 'Check the entered details and try again.',
+    'session' =>
+      isArabic
+          ? 'انتهت الجلسة. سجّل الدخول مجددًا.'
+          : 'Session expired. Sign in again.',
+    'unavailable' =>
+      isArabic
+          ? 'تعذّر الاتصال بالخادم. حاول مرة أخرى.'
+          : 'Cannot reach the server. Try again.',
+    'local_logout' =>
+      isArabic
+          ? 'تم الخروج من الجهاز فقط. تعذّر تأكيد إنهاء الجلسة على الخادم.'
+          : 'Signed out locally. Server sign-out could not be confirmed.',
+    _ => failure,
+  };
   String get rememberNotice => isArabic
-      ? 'يبقى المعرّف في الذاكرة خلال هذه الجلسة فقط.'
-      : 'Your ID is remembered only during this session.';
+      ? 'تُستعاد جلستك على هذا الجهاز دون حفظ كلمة المرور.'
+      : 'Restore this session on this device without saving your password.';
   String step(int index) =>
       isArabic ? 'الخطوة ${index + 1} من 3' : 'Step ${index + 1} of 3';
   String digits(int n) =>

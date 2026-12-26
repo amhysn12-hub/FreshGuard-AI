@@ -1,0 +1,5 @@
+class,support,accuracy_ovr,precision,recall,f1
+Anthracnose,24,1.0,1.0,1.0,1.0
+Black Pox,25,1.0,1.0,1.0,1.0
+Healthy,15,1.0,1.0,1.0,1.0
+Powdery Mildew,22,1.0,1.0,1.0,1.0

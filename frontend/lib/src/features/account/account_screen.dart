@@ -112,7 +112,8 @@ class AccountScreen extends StatelessWidget {
             ltr: true,
           ),
           InfoRow(Icons.public, t.nationality, country(data.nationality)),
-          InfoRow(Icons.badge_outlined, t.nationalId, masked, ltr: true),
+          if (id.isNotEmpty)
+            InfoRow(Icons.badge_outlined, t.nationalId, masked, ltr: true),
           InfoRow(
             Icons.calendar_month_outlined,
             t.birth,

@@ -1,0 +1,2 @@
+split,epoch,images,loss,accuracy,macro_f1,correct,errors
+valid,19,86,0.03739085731226518,0.9883720930232558,0.9858237547892721,85,1

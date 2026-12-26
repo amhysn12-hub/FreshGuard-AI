@@ -10,6 +10,7 @@ import 'package:cryptography/cryptography.dart';
 
 import '../../validators/input_validators.dart';
 import 'registration_data.dart';
+import 'auth_repository.dart';
 
 enum UpdateResult { saved, invalid, duplicate, wrongPassword, unchanged }
 
@@ -20,7 +21,7 @@ class _Account {
   _Account(this.profile, this.salt, this.hash);
 }
 
-class InMemoryAuthRepository {
+class InMemoryAuthRepository implements AuthRepository {
   final _accounts = <String, _Account>{};
   final _ids = <String>{};
   int _nextCode = 100001;
@@ -48,6 +49,7 @@ class InMemoryAuthRepository {
         return result.extract();
       });
 
+  @override
   Future<bool> register(RegistrationData d, String password) async {
     if (!InputValidators.validPassword(password)) {
       throw const FormatException('Invalid password format');

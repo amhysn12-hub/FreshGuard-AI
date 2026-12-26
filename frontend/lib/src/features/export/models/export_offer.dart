@@ -15,6 +15,7 @@ class ExportOffer {
     this.avatar,
     this.sample = false,
     required this.publishedAt,
+    this.expires,
     required ExportDraft draft,
   }) : uuid = uuid ?? const Uuid().v4(),
        _snapshot = draft.copy();
@@ -26,6 +27,8 @@ class ExportOffer {
   final DateTime publishedAt;
   final ExportDraft _snapshot;
   ExportDraft get details => _snapshot.copy();
-  DateTime get expiresAt => publishedAt.add(ExportValidators.lifetime);
+  final DateTime? expires;
+  DateTime get expiresAt =>
+      expires ?? publishedAt.add(ExportValidators.lifetime);
   bool active(DateTime now) => now.isBefore(expiresAt);
 }

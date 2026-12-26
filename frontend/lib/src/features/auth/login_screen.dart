@@ -4,7 +4,11 @@ import '../../localization/app_strings.dart';
 import '../../theme/app_theme.dart';
 import '../../validators/input_validators.dart';
 import '../home/home_screen.dart';
-import 'in_memory_auth_repository.dart';
+
+import 'dart:async';
+
+import '../../core/auth_client.dart';
+import 'server_auth.dart';
 import 'register_screen.dart';
 import 'registration_data.dart';
 
@@ -19,11 +23,88 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _form = GlobalKey<FormState>();
   var _draft = RegistrationData();
-  final _auth = InMemoryAuthRepository();
+  late final _auth = ServerAuth(
+    ApiClient(() => strings.isArabic ? 'ar' : 'en'),
+    DeviceStore(),
+  );
+  Timer? _timer;
+  AppLifecycleListener? _lifecycle;
+  bool _inHome = false;
+  bool _expired = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _busy = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _restore());
+  }
+
+  Future<void> _restore() async {
+    if (!mounted) return;
+    try {
+      final profile = await _auth.restore();
+      if (mounted && profile != null) await _open(profile);
+    } on AuthFailure catch (e) {
+      if (mounted) _notice(strings.authError(e.code));
+    } on Exception {
+      if (mounted) _notice(strings.failure);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _schedule([Duration? delay]) {
+    _timer?.cancel();
+    if (!_inHome || !_auth.signedIn) return;
+    _timer = Timer(delay ?? _auth.untilRenewal, _renew);
+  }
+
+  Future<void> _renew() async {
+    if (!_inHome || !mounted) return;
+    try {
+      await _auth.ensureSession();
+      _schedule();
+    } on Exception {
+      if (!mounted || !_inHome) return;
+      if (_auth.signedIn) {
+        _schedule(const Duration(seconds: 30));
+      } else {
+        _expired = true;
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      }
+    }
+  }
+
+  Future<void> _open(MerchantProfile profile) async {
+    _inHome = true;
+    _expired = false;
+    _schedule();
+    _lifecycle = AppLifecycleListener(onResume: _renew);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => HomeScreen(
+          profile: profile,
+          auth: _auth,
+          onToggleLanguage: widget.onToggleLanguage,
+        ),
+      ),
+    );
+    _inHome = false;
+    _timer?.cancel();
+    _lifecycle?.dispose();
+    _lifecycle = null;
+    final confirmed = await _auth.logout();
+    if (!mounted) return;
+    if (_expired) _notice(strings.authError('session'));
+    if (!confirmed) _notice(strings.authError('local_logout'));
+  }
+
   final _id = TextEditingController(), _password = TextEditingController();
   bool _busy = false;
   @override
   void dispose() {
+    _timer?.cancel();
+    _lifecycle?.dispose();
     _id.dispose();
     _password.dispose();
     super.dispose();
@@ -39,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _validateId(String? input) {
     final value = input?.trim() ?? '';
     if (value.isEmpty) return strings.idHint;
-    return InputValidators.loginKey(value) == null ? strings.invalidId : null;
+    return !InputValidators.email(value) ? strings.invalidId : null;
   }
 
   void _notice(String message) {
@@ -56,28 +137,22 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() => _busy = true);
     FocusScope.of(context).unfocus();
     try {
-      final profile = await _auth.login(_id.text, _password.text);
+      final profile = await _auth.login(
+        _id.text,
+        _password.text,
+        remember: _remember,
+      );
       if (!mounted) return;
-      if (profile != null) {
-        setState(() {
-          _submitted = false;
-          _hidden = true;
-        });
-        _password.clear();
-        if (!_remember) _id.clear();
-        ScaffoldMessenger.of(context).clearSnackBars();
-        await Navigator.of(context).push<void>(
-          MaterialPageRoute(
-            builder: (_) => HomeScreen(
-              profile: profile,
-              auth: _auth,
-              onToggleLanguage: widget.onToggleLanguage,
-            ),
-          ),
-        );
-      } else {
-        _notice(strings.invalidLogin);
-      }
+      setState(() {
+        _submitted = false;
+        _hidden = true;
+      });
+      _password.clear();
+      if (!_remember) _id.clear();
+      ScaffoldMessenger.of(context).clearSnackBars();
+      await _open(profile);
+    } on AuthFailure catch (e) {
+      if (mounted) _notice(strings.authError(e.code));
     } on Exception {
       if (mounted) _notice(strings.failure);
     } finally {
@@ -233,13 +308,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 : TextAlign.left,
                             decoration: InputDecoration(
                               hintText: t.idHint,
-                              helperText:
-                                  _id.text.isNotEmpty &&
-                                      !_id.text.contains('@') &&
-                                      RegExp('[0-9+]').hasMatch(_id.text[0])
-                                  ? t.international
-                                  : null,
-                              helperMaxLines: 2,
                               hintTextDirection: Directionality.of(context),
                               prefixIcon: const Icon(
                                 Icons.person_outline_rounded,
