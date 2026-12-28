@@ -3,11 +3,14 @@ from decimal import Decimal
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, aliased
 
 from app.models.offer import Offer
+from app.models.accounts import Business
+from app.models.registry import CommercialRecord
+from app.models.import_request import ImportRequest as R
 from app.models.reference import Country, Currency, Product, Region
 from app.schemas.offer import OfferPage, OfferView, Publish
 from app.services import auth
@@ -22,20 +25,40 @@ def amount(value: Decimal) -> str:
     return format(value.normalize(), "f")
 
 
-def query():
+def reserved():
+    return select(R.id).where(R.offer_id == Offer.id, R.status == "accepted").correlate(Offer).exists()
+
+
+def query(viewer):
     source, target = aliased(Region), aliased(Region)
-    return (select(Offer, Product.image_key, source.name_ar, target.name_ar)
-            .select_from(Offer).join(Product, Product.code == Offer.product)
+    country = (select(CommercialRecord.registration_country).select_from(Business)
+               .join(CommercialRecord).where(Business.user_id == viewer).scalar_subquery())
+    count = (select(func.count()).select_from(R).where(R.offer_id == Offer.id,
+             R.status != "cancelled", Offer.seller_id == viewer).correlate(Offer).scalar_subquery())
+    latest = (select(R.id).where(R.offer_id == Offer.id, R.buyer_id == viewer)
+              .order_by(R.number.desc()).limit(1).correlate(Offer).scalar_subquery())
+    personal = aliased(R)
+    return (select(Offer, Product.image_key, source.name_ar, target.name_ar,
+                   reserved(), country, count, personal.id, personal.status)
+            .select_from(Offer).outerjoin(personal, personal.id == latest).join(Product, Product.code == Offer.product)
             .join(source, (source.country_code == Offer.departure) & (source.name_en == Offer.from_region))
             .join(target, (target.country_code == Offer.destination) & (target.name_en == Offer.to_region)))
 
 
 def view(row, viewer, now):
-    offer, image, source, target = row
+    offer, image, source, target, booked, country, count, request_id, state = row
+    active = offer.published_at <= now < offer.expires_at and not booked
+    if state == "pending" and now >= offer.expires_at:
+        state = "expired"
     return OfferView(
         id=offer.id, code=f"FG-OF-{offer.number}", seller_id=offer.seller_id,
         seller_name=offer.seller_name, company=offer.company, is_mine=viewer == offer.seller_id,
-        status="active" if now < offer.expires_at else "expired",
+        status="reserved" if booked else "active" if active else "expired",
+        is_reserved=booked, my_request_id=request_id, my_request_status=state,
+        can_request=active and viewer != offer.seller_id and country == offer.destination
+                    and state in (None, "cancelled"),
+        can_cancel=active and state == "pending",
+        request_count=count if viewer == offer.seller_id else None,
         published_at=offer.published_at.astimezone(timezone.utc),
         expires_at=offer.expires_at.astimezone(timezone.utc),
         product=offer.product, image_key=image, origin=offer.origin, packing=offer.packing,
@@ -75,7 +98,7 @@ def publish(db: Session, seller: UUID, data: Publish):
     values = data.model_dump(exclude={"confirmed"})
     for field in ("price_per_ton", "quantity_tons"):
         values[field] = Decimal(values[field])
-    by_key = query().where(Offer.seller_id == seller, Offer.publication_key == data.publication_key)
+    by_key = query(seller).where(Offer.seller_id == seller, Offer.publication_key == data.publication_key)
 
     def original(row):
         if any(getattr(row[0], key) != value for key, value in values.items()):
@@ -103,7 +126,11 @@ def publish(db: Session, seller: UUID, data: Publish):
 
 def listing(db: Session, viewer: UUID, mine: bool, limit: int, before: int | None):
     now = offer_time()
-    stmt = query().where(Offer.seller_id == viewer if mine else Offer.expires_at > now)
+    stmt = query(viewer)
+    if mine:
+        stmt = stmt.where(Offer.seller_id == viewer)
+    else:
+        stmt = stmt.where(Offer.published_at <= now, Offer.expires_at > now, ~reserved())
     if before is not None:
         stmt = stmt.where(Offer.number < before)
     rows = db.execute(stmt.order_by(Offer.number.desc()).limit(limit + 1)).all()
@@ -113,8 +140,8 @@ def listing(db: Session, viewer: UUID, mine: bool, limit: int, before: int | Non
 
 def detail(db: Session, viewer: UUID, offer_id: UUID):
     now = offer_time()
-    row = db.execute(query().where(Offer.id == offer_id,
-                     (Offer.expires_at > now) | (Offer.seller_id == viewer))).one_or_none()
+    row = db.execute(query(viewer).where(Offer.id == offer_id,
+                     ((Offer.expires_at > now) & ~reserved()) | (Offer.seller_id == viewer))).one_or_none()
     if row is None:
         raise AuthError("offer_missing", 404)
     return view(row, viewer, now)

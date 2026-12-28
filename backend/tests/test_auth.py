@@ -14,7 +14,7 @@ from app.models.auth import AuthSession
 from app.services import auth
 from tests.test_registry import BY_NUMBER, form
 
-LOGIN = {"email": "trader@example.org", "password": "DemoPassword1234"}
+LOGIN = {"email": "trader@example.org", "password": "DemoPassword!1234"}
 
 
 def registration(number="FGJO001"):

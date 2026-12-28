@@ -29,11 +29,19 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("freshGuardRelease") {
+            storeFile = System.getenv("FG_RELEASE_KEY")?.let { file(it) }
+            storeType = "PKCS12"
+            storePassword = System.getenv("FG_SIGNING_PASSWORD")
+            keyAlias = "freshguard"
+            keyPassword = System.getenv("FG_SIGNING_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("freshGuardRelease")
         }
     }
 }

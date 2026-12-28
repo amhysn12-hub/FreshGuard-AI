@@ -4,9 +4,11 @@ import 'package:image_picker/image_picker.dart';
 import '../../../theme/app_theme.dart';
 import '../../../localization/app_strings.dart';
 import '../../auth/registration_data.dart';
+import '../../auth/server_auth.dart';
 
 class ProfileAvatar extends StatefulWidget {
-  const ProfileAvatar({super.key, required this.profile});
+  const ProfileAvatar({super.key, required this.profile, this.server});
+  final ServerAuth? server;
   final MerchantProfile profile;
   @override
   State<ProfileAvatar> createState() => _ProfileAvatarState();
@@ -29,7 +31,15 @@ class _ProfileAvatarState extends State<ProfileAvatar> {
       if (!mounted) return;
       final decoded = await decodeImageFromList(bytes);
       decoded.dispose();
-      if (mounted) setState(() => widget.profile.avatar = bytes);
+      final server = widget.server;
+      if (server == null) {
+        widget.profile.avatar = bytes;
+      } else {
+        await server.saveAvatar(widget.profile, bytes);
+      }
+      if (mounted) {
+        setState(() {});
+      }
     } catch (_) {
       if (!mounted) return;
       final t = AppStrings(

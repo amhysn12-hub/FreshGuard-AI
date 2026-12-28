@@ -1,0 +1,211 @@
+[
+  {
+    "scene": "mixed",
+    "shipment": 101,
+    "mode": "replay",
+    "frames": 25,
+    "last_counts": {
+      "Anthracnose": 6,
+      "Black Pox": 9,
+      "Healthy": 70,
+      "Powdery Mildew": 0,
+      "uncertain": 1
+    },
+    "max_processing_ms": 1319.96,
+    "report": {
+      "last": {
+        "seconds": 120,
+        "hours": 72.0,
+        "detected": 86,
+        "Anthracnose": 6,
+        "Black Pox": 9,
+        "Healthy": 70,
+        "Powdery Mildew": 0,
+        "uncertain": 1,
+        "known": 85,
+        "suspected": 15,
+        "ratio": 0.17647058823529413,
+        "quality": "ok",
+        "status": "priority",
+        "event": "",
+        "action": "prioritize_inspection"
+      },
+      "usable_frames": 25,
+      "peak": 0.17857142857142858,
+      "highest": "priority",
+      "events": [
+        [
+          25,
+          "watch"
+        ],
+        [
+          70,
+          "review"
+        ],
+        [
+          110,
+          "priority"
+        ]
+      ]
+    }
+  },
+  {
+    "scene": "preventive",
+    "shipment": 99,
+    "mode": "dynamic",
+    "frames": 25,
+    "last_counts": {
+      "unripe": 46,
+      "ripe": 9,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 22
+    },
+    "max_processing_ms": 1348.99,
+    "initial_c": 15,
+    "final_c": 13.973134235876964,
+    "target_c": 13.972773946301706,
+    "decisions": [
+      "confirming",
+      "ripeness",
+      "stable",
+      "uncertain",
+      "warming_up"
+    ]
+  },
+  {
+    "scene": "healthy",
+    "shipment": 100,
+    "mode": "replay",
+    "frames": 25,
+    "last_counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 95,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "max_processing_ms": 588.44,
+    "report": {
+      "last": {
+        "seconds": 120,
+        "hours": 72.0,
+        "detected": 100,
+        "Anthracnose": 0,
+        "Black Pox": 0,
+        "Healthy": 95,
+        "Powdery Mildew": 0,
+        "uncertain": 5,
+        "known": 95,
+        "suspected": 0,
+        "ratio": 0.0,
+        "quality": "ok",
+        "status": "observe",
+        "event": "",
+        "action": "continue_monitoring"
+      },
+      "usable_frames": 25,
+      "peak": 0.0,
+      "highest": "observe",
+      "events": []
+    }
+  },
+  {
+    "scene": "adaptive",
+    "shipment": 100,
+    "mode": "dynamic",
+    "frames": 25,
+    "last_counts": {
+      "unripe": 70,
+      "ripe": 87,
+      "overripe": 0,
+      "rotten": 8,
+      "uncertain": 39
+    },
+    "max_processing_ms": 1584.86,
+    "initial_c": 16,
+    "final_c": 13.893418316871491,
+    "target_c": 13.892805810066621,
+    "decisions": [
+      "confirming",
+      "ripeness",
+      "stable",
+      "warming_up"
+    ]
+  },
+  {
+    "scene": "mixed",
+    "shipment": 103,
+    "mode": "replay",
+    "frames": 25,
+    "last_counts": {
+      "Anthracnose": 6,
+      "Black Pox": 9,
+      "Healthy": 70,
+      "Powdery Mildew": 0,
+      "uncertain": 1
+    },
+    "max_processing_ms": 605.96,
+    "report": {
+      "last": {
+        "seconds": 120,
+        "hours": 72.0,
+        "detected": 86,
+        "Anthracnose": 6,
+        "Black Pox": 9,
+        "Healthy": 70,
+        "Powdery Mildew": 0,
+        "uncertain": 1,
+        "known": 85,
+        "suspected": 15,
+        "ratio": 0.17647058823529413,
+        "quality": "ok",
+        "status": "priority",
+        "event": "",
+        "action": "prioritize_inspection"
+      },
+      "usable_frames": 25,
+      "peak": 0.17857142857142858,
+      "highest": "priority",
+      "events": [
+        [
+          25,
+          "watch"
+        ],
+        [
+          70,
+          "review"
+        ],
+        [
+          110,
+          "priority"
+        ]
+      ]
+    }
+  },
+  {
+    "scene": "emergency",
+    "shipment": 101,
+    "mode": "dynamic",
+    "frames": 25,
+    "last_counts": {
+      "unripe": 18,
+      "ripe": 66,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 30
+    },
+    "max_processing_ms": 1125.82,
+    "initial_c": 14,
+    "final_c": 13.851983186057302,
+    "target_c": 13.831501115819796,
+    "decisions": [
+      "confirming",
+      "heat_emergency",
+      "ripeness",
+      "stable",
+      "uncertain",
+      "warming_up"
+    ]
+  }
+]

@@ -1,0 +1,87 @@
+file,truth,seg,label,score,direct,confidence
+0115_IMG (142)_original.png,Anthracnose,0.9186534881591797,Anthracnose,1.0,Anthracnose,0.99989
+0116_IMG (112)_original.png,Anthracnose,0.9053409099578857,Anthracnose,1.0,Anthracnose,1.0
+0117_IMG (160)_original.png,Anthracnose,0.9574545621871948,Anthracnose,0.99997,Anthracnose,0.99992
+0118_IMG (151)_original.png,Anthracnose,0.9699212312698364,Anthracnose,0.99999,Anthracnose,0.99996
+0119_IMG (36)_original.png,Anthracnose,0.962234377861023,Anthracnose,1.0,Anthracnose,1.0
+0120_IMG (103)_original.png,Anthracnose,0.920600175857544,Anthracnose,1.0,Anthracnose,0.99995
+0121_IMG (45)_original.png,Anthracnose,0.8800167441368103,Anthracnose,0.99999,Anthracnose,0.99992
+0122_IMG (129)_original.png,Anthracnose,0.9320766925811768,Anthracnose,0.68931,Anthracnose,0.74904
+0123_IMG (21)_original.png,Anthracnose,0.8156676292419434,Anthracnose,1.0,Anthracnose,0.99941
+0124_IMG (139)_original.png,Anthracnose,0.9155685305595398,Anthracnose,1.0,Anthracnose,0.99996
+0125_IMG (74)_original.png,Anthracnose,0.9106386303901672,Anthracnose,0.9998,Anthracnose,0.99229
+0126_IMG (14)_original.png,Anthracnose,0.9214608073234558,Anthracnose,1.0,Anthracnose,1.0
+0127_IMG (11)_original.png,Anthracnose,0.8809276223182678,Anthracnose,1.0,Anthracnose,1.0
+0128_IMG (4)_original.png,Anthracnose,0.9411243200302124,Anthracnose,1.0,Anthracnose,0.99999
+0129_IMG (87)_original.png,Anthracnose,0.9338345527648926,Anthracnose,1.0,Anthracnose,0.99997
+0130_IMG (93)_original.png,Anthracnose,0.9239364266395569,Anthracnose,1.0,Anthracnose,0.99994
+0131_IMG (3)_original.png,Anthracnose,0.916050910949707,Anthracnose,1.0,Anthracnose,1.0
+0132_IMG (86)_original.png,Anthracnose,0.9514090418815613,Anthracnose,0.99898,Anthracnose,0.99992
+0133_IMG (134)_original.png,Anthracnose,0.8342355489730835,Anthracnose,1.0,Anthracnose,0.99999
+0134_IMG (77)_original.png,Anthracnose,0.9405073523521423,Anthracnose,1.0,Anthracnose,0.99999
+0135_IMG (30)_original.png,Anthracnose,0.8956702351570129,Anthracnose,1.0,Anthracnose,0.99996
+0136_IMG (9)_original.png,Anthracnose,0.935429573059082,Anthracnose,1.0,Anthracnose,1.0
+0137_IMG (135)_original.png,Anthracnose,0.9284353256225586,Anthracnose,1.0,Anthracnose,1.0
+0138_IMG (10)_original.png,Anthracnose,0.9435117244720459,Anthracnose,1.0,Anthracnose,0.99999
+0280_IMG (106)_original.png,Black Pox,0.9378640651702881,Black Pox,0.99999,Black Pox,0.99999
+0281_IMG (82)_original.png,Black Pox,0.9029908776283264,Black Pox,1.0,Black Pox,0.99997
+0282_IMG (127)_original.png,Black Pox,0.9358214735984802,Black Pox,1.0,Black Pox,0.99996
+0283_IMG (112)_original.png,Black Pox,0.9566340446472168,Black Pox,1.0,Black Pox,1.0
+0284_IMG (150)_original.png,Black Pox,0.9648593664169312,Black Pox,1.0,Black Pox,0.99999
+0285_IMG (159)_original.png,Black Pox,0.9302242398262024,Black Pox,0.99999,Black Pox,0.99998
+0286_IMG (53)_original.png,Black Pox,0.9305115342140198,Black Pox,1.0,Black Pox,1.0
+0287_IMG (15)_original.png,Black Pox,0.9469753503799438,Black Pox,0.99999,Black Pox,0.99989
+0288_IMG (141)_original.png,Black Pox,0.8049988746643066,Black Pox,1.0,Black Pox,0.99999
+0289_IMG (24)_original.png,Black Pox,0.9032132029533386,Black Pox,1.0,Black Pox,1.0
+0290_IMG (26)_original.png,Black Pox,0.9337792992591858,Black Pox,0.99999,Black Pox,0.99996
+0291_IMG (41)_original.png,Black Pox,0.9332243204116821,Black Pox,1.0,Black Pox,1.0
+0292_IMG (20)_original.png,Black Pox,0.9556227922439575,Black Pox,0.99914,Black Pox,0.99893
+0293_IMG (145)_original.png,Black Pox,0.9474309682846069,Black Pox,1.0,Black Pox,1.0
+0294_IMG (148)_original.png,Black Pox,0.9595255255699158,Black Pox,1.0,Black Pox,0.97151
+0295_IMG (47)_original.png,Black Pox,0.9479572176933289,Black Pox,1.0,Black Pox,1.0
+0296_IMG (16)_original.png,Black Pox,0.9572880268096924,Black Pox,0.99939,Black Pox,0.99965
+0297_IMG (137)_original.png,Black Pox,0.8891049027442932,Black Pox,1.0,Black Pox,1.0
+0298_IMG (59)_original.png,Black Pox,0.9266205430030823,Black Pox,0.99987,Black Pox,0.99995
+0299_IMG (73)_original.png,Black Pox,0.8745042085647583,Black Pox,1.0,Black Pox,0.99999
+0300_IMG (128)_original.png,Black Pox,0.8986864686012268,Black Pox,0.99999,Black Pox,0.9995
+0301_IMG (72)_original.png,Black Pox,0.8802182674407959,Black Pox,1.0,Black Pox,0.99999
+0302_IMG (114)_original.png,Black Pox,0.9455156326293945,Black Pox,1.0,Black Pox,0.99999
+0303_IMG (61)_original.png,Black Pox,0.9427362680435181,Black Pox,0.99995,Black Pox,0.99956
+0304_IMG (118)_original.png,Black Pox,0.9587656855583191,Black Pox,0.99958,Black Pox,0.99943
+0549_IMG (8)_original.png,Healthy,0.9555848240852356,Healthy,0.9972,Healthy,0.9998
+0550_IMG (11)_original.png,Healthy,0.9478452801704407,Healthy,0.99997,Healthy,0.99999
+0551_IMG (36)_original.png,Healthy,0.9187986850738525,Healthy,0.99567,Healthy,0.99236
+0552_IMG (29)_original.png,Healthy,0.9448338150978088,Healthy,0.99995,Healthy,0.99998
+0553_IMG (73)_original.png,Healthy,0.9201479554176331,Healthy,0.99997,Healthy,1.0
+0554_IMG (51)_original.png,Healthy,0.9088029861450195,Healthy,0.99994,Healthy,0.99996
+0555_IMG (9)_original.png,Healthy,0.9679580330848694,Healthy,0.99998,Healthy,0.99995
+0556_IMG (95)_original.png,Healthy,0.9405586123466492,Healthy,0.79389,Healthy,0.97175
+0557_IMG (77)_original.png,Healthy,0.9492917060852051,Healthy,0.99995,Healthy,1.0
+0558_IMG (82)_original.png,Healthy,0.9536364674568176,Healthy,0.99997,Healthy,0.99975
+0559_IMG (43)_original.png,Healthy,0.9519436955451965,Healthy,0.99912,Healthy,1.0
+0560_IMG (97)_original.png,Healthy,0.9398552775382996,Healthy,0.9129,Healthy,0.75091
+0561_IMG (57)_original.png,Healthy,0.8823606371879578,Healthy,0.99961,Healthy,0.99996
+0562_IMG (76)_original.png,Healthy,0.9394494295120239,Healthy,0.99973,Healthy,0.99999
+0563_IMG (19)_original.png,Healthy,0.9263192415237427,Healthy,0.99955,Healthy,0.9996
+0434_IMG (133)_original.png,Powdery Mildew,0.8926290273666382,Powdery Mildew,0.99617,Powdery Mildew,0.99999
+0435_IMG (47)_original.png,Powdery Mildew,0.9443446397781372,Anthracnose,0.70622,Powdery Mildew,0.99728
+0436_IMG (28)_original.png,Powdery Mildew,0.9418537020683289,Powdery Mildew,0.83923,Powdery Mildew,0.99965
+0437_IMG (61)_original.png,Powdery Mildew,0.9192171096801758,Powdery Mildew,0.99999,Powdery Mildew,1.0
+0438_IMG (16)_original.png,Powdery Mildew,0.9460150599479675,Powdery Mildew,0.9492,Powdery Mildew,0.99998
+0439_IMG (94)_original.png,Powdery Mildew,0.9611721634864807,Powdery Mildew,0.999,Powdery Mildew,0.99975
+0440_IMG (131)_original.png,Powdery Mildew,0.9554532170295715,Powdery Mildew,0.99166,Powdery Mildew,0.99999
+0441_IMG (141)_original.png,Powdery Mildew,0.913407027721405,Powdery Mildew,0.98657,Powdery Mildew,0.99997
+0442_IMG (127)_original.png,Powdery Mildew,0.955520510673523,Powdery Mildew,0.87802,Powdery Mildew,0.99914
+0443_IMG (7)_original.png,Powdery Mildew,0.9441994428634644,Powdery Mildew,0.99035,Powdery Mildew,0.92612
+0444_IMG (106)_original.png,Powdery Mildew,0.9478753805160522,Powdery Mildew,0.99914,Powdery Mildew,1.0
+0445_IMG (67)_original.png,Powdery Mildew,0.9352840185165405,Powdery Mildew,0.99735,Powdery Mildew,0.99999
+0446_IMG (139)_original.png,Powdery Mildew,0.9485915899276733,Powdery Mildew,0.99459,Powdery Mildew,0.99998
+0447_IMG (113)_original.png,Powdery Mildew,0.9083003401756287,Powdery Mildew,0.99852,Powdery Mildew,0.99999
+0448_IMG (85)_original.png,Powdery Mildew,0.8971289396286011,Powdery Mildew,0.99995,Powdery Mildew,1.0
+0449_IMG (23)_original.png,Powdery Mildew,0.9197067022323608,Powdery Mildew,0.99899,Powdery Mildew,0.99998
+0450_IMG (123)_original.png,Powdery Mildew,0.8818244338035583,Powdery Mildew,0.9825,Powdery Mildew,1.0
+0451_IMG (27)_original.png,Powdery Mildew,0.8798394799232483,Powdery Mildew,0.99539,Powdery Mildew,0.99979
+0452_IMG (107)_original.png,Powdery Mildew,0.9520683884620667,Powdery Mildew,0.99863,Powdery Mildew,1.0
+0453_IMG (11)_original.png,Powdery Mildew,0.9408468008041382,Powdery Mildew,0.99997,Powdery Mildew,1.0
+0454_IMG (30)_original.png,Powdery Mildew,0.9420228600502014,Powdery Mildew,0.99294,Powdery Mildew,0.99992
+0455_IMG (37)_original.png,Powdery Mildew,0.949414849281311,Powdery Mildew,0.99885,Powdery Mildew,0.99999

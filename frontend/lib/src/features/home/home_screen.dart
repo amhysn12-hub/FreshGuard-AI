@@ -1,3 +1,8 @@
+import '../shipments/server_shipments.dart';
+import '../notifications/server_notifications.dart';
+import '../notifications/server_inbox.dart';
+import '../../core/session_sync.dart';
+import '../import_requests/server_requests.dart';
 import '../notifications/notifications_screen.dart';
 import '../import_requests/import_requests.dart';
 import '../export/models/export_offer.dart';
@@ -46,6 +51,8 @@ class _HomeScreenState extends State<HomeScreen> {
   final requests = ImportRequests.instance;
   final offers = InMemoryOfferRepository.instance;
   ServerOffers? server;
+  ServerNotifications? inbox;
+  ServerShipments? shipments;
   Future<void> reload() async {
     if (server != null) {
       await server!.refresh();
@@ -62,13 +69,35 @@ class _HomeScreenState extends State<HomeScreen> {
     offers.addListener(_refreshOffers);
     final auth = widget.auth;
     if (auth is ServerAuth) {
-      server = ServerOffers(auth.offerRequest, widget.profile);
-      server!.refresh();
+      server = ServerOffers(
+        auth.offerRequest,
+        widget.profile,
+        imports: ServerRequests(auth),
+      );
+      inbox = ServerNotifications(auth, () async {
+        await server!.refresh();
+        if (mounted) await server!.refresh(mine: true);
+      })..addListener(_refreshOffers);
+      shipments = ServerShipments(auth, () async {
+        await inbox?.refresh(force: true);
+      })..addListener(_refreshOffers);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        inbox?.start();
+        shipments?.start();
+        auth.sync.watch('home.market', SessionSync.market, () async {
+          if (mounted &&
+              _page == _Page.home &&
+              ModalRoute.of(context)?.isCurrent == true) {
+            await server!.refresh(silent: server!.visible.isNotEmpty);
+          }
+        });
+      });
       server!.addListener(_refreshOffers);
     } else {
       offers.refresh();
     }
-    lifecycle = AppLifecycleListener(onResume: reload);
+    lifecycle = AppLifecycleListener(onResume: server == null ? reload : null);
   }
 
   void _refreshOffers() {
@@ -101,12 +130,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _card(ExportOffer offer, AppStrings t) {
     final viewer = widget.profile.code;
-    OfferViewStatus status() => OfferViewStatus.resolve(
-      offer,
-      viewer,
-      offers.clock(),
-      personal: ImportRequests.instance.find(offer, viewer)?.status,
-    );
+    OfferViewStatus status() => server != null
+        ? OfferViewStatus.server(offer, viewer, offers.clock())
+        : OfferViewStatus.resolve(
+            offer,
+            viewer,
+            offers.clock(),
+            personal: ImportRequests.instance.find(offer, viewer)?.status,
+          );
     final badge = OfferStatusBadge(status());
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
@@ -155,6 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
               MaterialPageRoute(
                 builder: (_) => OfferDetailsScreen(
                   offer: selected,
+                  server: server,
                   viewer: viewer,
                   buyer: widget.profile,
                   clock: offers.clock,
@@ -176,13 +208,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _show(_Page page) {
     ScaffoldMessenger.of(context).clearSnackBars();
+    shipments?.show(
+      list: page == _Page.shipments,
+      account: page == _Page.account,
+    );
+    inbox?.show(page == _Page.alerts);
     if (page == _Page.home) reload();
     setState(() => _page = page);
   }
 
   @override
   void dispose() {
+    shipments?.dispose();
+    inbox?.dispose();
     lifecycle.dispose();
+    server?.imports?.sync.unwatch('home.market');
     server?.dispose();
     requests.removeListener(_refreshOffers);
     offers.removeListener(_refreshOffers);
@@ -194,7 +234,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
     final visible = (server?.visible ?? offers.visible)
-        .where((o) => requests.listedFor(o, widget.profile.code))
+        .where(
+          (o) => server != null || requests.listedFor(o, widget.profile.code),
+        )
         .toList();
     void preview(String title) {
       if (title == t.home) {
@@ -298,7 +340,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         bottomNavigationBar: HomeBottomNavigation(
-          alerts: requests.unread(widget.profile.code, offers.clock()),
+          alerts:
+              inbox?.unread ??
+              requests.unread(widget.profile.code, offers.clock()),
           selectedIndex: _page.index,
           onSelect: (i) {
             switch (i) {
@@ -309,7 +353,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   preview(t.home);
                 }
               case 1:
-                requests.readResults(widget.profile.code);
+                if (inbox == null) requests.readResults(widget.profile.code);
                 _show(_Page.alerts);
               case 2:
                 _show(_Page.shipments);
@@ -398,7 +442,13 @@ class _HomeScreenState extends State<HomeScreen> {
                           TextButton.icon(
                             onPressed: reload,
                             icon: const Icon(Icons.refresh),
-                            label: Text(t.offerError(server!.error!)),
+                            label: Text(
+                              t.offerError(
+                                server!.imports?.sync.offline == true
+                                    ? 'offline'
+                                    : server!.error!,
+                              ),
+                            ),
                           ),
                         for (final offer in visible) _card(offer, t),
                         if (visible.isEmpty &&
@@ -413,9 +463,21 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
-                  NotificationsScreen(profile: widget.profile),
-                  ShipmentsScreen(viewer: widget.profile.code),
-                  AccountScreen(profile: widget.profile),
+                  if (inbox != null)
+                    ServerInbox(inbox!)
+                  else
+                    NotificationsScreen(profile: widget.profile),
+                  ShipmentsScreen(
+                    viewer: widget.profile.code,
+                    server: shipments,
+                  ),
+                  AccountScreen(
+                    profile: widget.profile,
+                    shipments: shipments,
+                    server: widget.auth is ServerAuth
+                        ? widget.auth as ServerAuth
+                        : null,
+                  ),
                 ],
               ),
             ),

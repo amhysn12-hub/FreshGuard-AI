@@ -1,0 +1,1000 @@
+[
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 0,
+    "simulated_hours": 0,
+    "frame_index": 0,
+    "detected": 102,
+    "regions": 100,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 94,
+      "Powdery Mildew": 0,
+      "uncertain": 6
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.96285,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 94,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 24.04,
+      "segmentation_filter": 403.16,
+      "classification_assessment": 110.12,
+      "total": 537.32
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 5,
+    "simulated_hours": 3,
+    "frame_index": 150,
+    "detected": 102,
+    "regions": 99,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 94,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.9669,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 94,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 162.43,
+      "segmentation_filter": 230.57,
+      "classification_assessment": 111.66,
+      "total": 504.66
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 10,
+    "simulated_hours": 6,
+    "frame_index": 300,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 96,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97405,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 96,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 159.65,
+      "segmentation_filter": 232.32,
+      "classification_assessment": 117.62,
+      "total": 509.59
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 15,
+    "simulated_hours": 9,
+    "frame_index": 450,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 101,
+      "Powdery Mildew": 0,
+      "uncertain": 0
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.9854,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 101,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 163.28,
+      "segmentation_filter": 239.63,
+      "classification_assessment": 114.32,
+      "total": 517.24
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 20,
+    "simulated_hours": 12,
+    "frame_index": 600,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 99,
+      "Powdery Mildew": 0,
+      "uncertain": 2
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.98204,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 99,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 164.65,
+      "segmentation_filter": 245.29,
+      "classification_assessment": 119.36,
+      "total": 529.3
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 25,
+    "simulated_hours": 15,
+    "frame_index": 750,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 100,
+      "Powdery Mildew": 0,
+      "uncertain": 1
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97852,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 100,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 162.88,
+      "segmentation_filter": 292.68,
+      "classification_assessment": 132.88,
+      "total": 588.44
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 30,
+    "simulated_hours": 18,
+    "frame_index": 900,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 99,
+      "Powdery Mildew": 0,
+      "uncertain": 2
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97258,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 99,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 159.76,
+      "segmentation_filter": 242.69,
+      "classification_assessment": 134.31,
+      "total": 536.76
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 35,
+    "simulated_hours": 21,
+    "frame_index": 1050,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 99,
+      "Powdery Mildew": 0,
+      "uncertain": 2
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97281,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 99,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 147.53,
+      "segmentation_filter": 226.85,
+      "classification_assessment": 115.42,
+      "total": 489.8
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 40,
+    "simulated_hours": 24,
+    "frame_index": 1200,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 98,
+      "Powdery Mildew": 0,
+      "uncertain": 3
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97251,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 98,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 160.61,
+      "segmentation_filter": 226.71,
+      "classification_assessment": 118.7,
+      "total": 506.02
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 45,
+    "simulated_hours": 27,
+    "frame_index": 1350,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.97091,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 156.33,
+      "segmentation_filter": 232.11,
+      "classification_assessment": 116.98,
+      "total": 505.43
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 50,
+    "simulated_hours": 30,
+    "frame_index": 1500,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 96,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.96717,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 96,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 155.71,
+      "segmentation_filter": 267.46,
+      "classification_assessment": 116.89,
+      "total": 540.06
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 55,
+    "simulated_hours": 33,
+    "frame_index": 1650,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.97136,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 161.68,
+      "segmentation_filter": 234.97,
+      "classification_assessment": 115.98,
+      "total": 512.64
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 60,
+    "simulated_hours": 36,
+    "frame_index": 1800,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.97105,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 151.71,
+      "segmentation_filter": 234.21,
+      "classification_assessment": 126.57,
+      "total": 512.49
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 65,
+    "simulated_hours": 39,
+    "frame_index": 1950,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 96,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.96991,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 96,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 158.71,
+      "segmentation_filter": 242.01,
+      "classification_assessment": 114.72,
+      "total": 515.45
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 70,
+    "simulated_hours": 42,
+    "frame_index": 2100,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.97153,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 163.15,
+      "segmentation_filter": 280.61,
+      "classification_assessment": 113.25,
+      "total": 557.0
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 75,
+    "simulated_hours": 45,
+    "frame_index": 2250,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.96893,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 149.46,
+      "segmentation_filter": 232.22,
+      "classification_assessment": 120.62,
+      "total": 502.3
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 80,
+    "simulated_hours": 48,
+    "frame_index": 2400,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97181,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 160.99,
+      "segmentation_filter": 243.39,
+      "classification_assessment": 120.95,
+      "total": 525.32
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 85,
+    "simulated_hours": 51,
+    "frame_index": 2550,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 96,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.9698,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 96,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 158.45,
+      "segmentation_filter": 237.01,
+      "classification_assessment": 117.55,
+      "total": 513.01
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 90,
+    "simulated_hours": 54,
+    "frame_index": 2700,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 96,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97108,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 96,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 151.35,
+      "segmentation_filter": 231.76,
+      "classification_assessment": 117.1,
+      "total": 500.21
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 95,
+    "simulated_hours": 57,
+    "frame_index": 2850,
+    "detected": 103,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97166,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 159.8,
+      "segmentation_filter": 227.07,
+      "classification_assessment": 115.05,
+      "total": 501.92
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 100,
+    "simulated_hours": 60,
+    "frame_index": 3000,
+    "detected": 104,
+    "regions": 101,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 96,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 3,
+    "mean_confidence": 0.97019,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 96,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 159.01,
+      "segmentation_filter": 230.87,
+      "classification_assessment": 117.88,
+      "total": 507.76
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 105,
+    "simulated_hours": 63,
+    "frame_index": 3150,
+    "detected": 102,
+    "regions": 100,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 97,
+      "Powdery Mildew": 0,
+      "uncertain": 3
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97149,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 97,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 155.92,
+      "segmentation_filter": 249.36,
+      "classification_assessment": 124.36,
+      "total": 529.64
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 110,
+    "simulated_hours": 66,
+    "frame_index": 3300,
+    "detected": 102,
+    "regions": 100,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 96,
+      "Powdery Mildew": 0,
+      "uncertain": 4
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.9727,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 96,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 158.04,
+      "segmentation_filter": 238.35,
+      "classification_assessment": 127.37,
+      "total": 523.76
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 115,
+    "simulated_hours": 69,
+    "frame_index": 3450,
+    "detected": 102,
+    "regions": 100,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 95,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.96903,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 95,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 165.88,
+      "segmentation_filter": 233.95,
+      "classification_assessment": 120.28,
+      "total": 520.11
+    }
+  },
+  {
+    "product": "apple",
+    "shipment_number": 100,
+    "scenario": "healthy",
+    "mode": "replay",
+    "fixed_masks": false,
+    "elapsed_seconds": 120,
+    "simulated_hours": 72,
+    "frame_index": 3599,
+    "detected": 102,
+    "regions": 100,
+    "counts": {
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 95,
+      "Powdery Mildew": 0,
+      "uncertain": 5
+    },
+    "duplicates": 0,
+    "quality_rejected": 2,
+    "mean_confidence": 0.97138,
+    "has_confident_result": true,
+    "apple_assessment": {
+      "version": 1,
+      "known": 95,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "timings_ms": {
+      "decode": 134.69,
+      "segmentation_filter": 227.49,
+      "classification_assessment": 119.52,
+      "total": 481.7
+    },
+    "apple_report": {
+      "last": {
+        "seconds": 120,
+        "hours": 72.0,
+        "detected": 100,
+        "Anthracnose": 0,
+        "Black Pox": 0,
+        "Healthy": 95,
+        "Powdery Mildew": 0,
+        "uncertain": 5,
+        "known": 95,
+        "suspected": 0,
+        "ratio": 0.0,
+        "quality": "ok",
+        "status": "observe",
+        "event": "",
+        "action": "continue_monitoring"
+      },
+      "usable_frames": 25,
+      "peak": 0.0,
+      "highest": "observe",
+      "events": []
+    }
+  }
+]

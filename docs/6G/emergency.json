@@ -1,0 +1,2102 @@
+[
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 66,
+      "ripe": 12,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 34
+    },
+    "percentages": {
+      "unripe": 58.93,
+      "ripe": 10.71,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 30.36
+    },
+    "mean_confidence": 0.80805,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": null,
+        "V": null,
+        "G": 0.5,
+        "H": 0.0
+      },
+      "weights": {
+        "M": 0.0,
+        "V": 0.0,
+        "G": 0.5714285714285715,
+        "H": 0.4285714285714286
+      },
+      "contributions": {
+        "M": null,
+        "V": null,
+        "G": 0.28571428571428575,
+        "H": 0.0
+      },
+      "score": null,
+      "proposed_target": null,
+      "action": "uncertain",
+      "dominant": null,
+      "override": false,
+      "green_hours": 60.0,
+      "velocity": null,
+      "wri": null,
+      "raw_wri": null,
+      "hot_hours": 0.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 0.0,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 0.0,
+      "version": 2
+    },
+    "elapsed_seconds": 0,
+    "simulated_hours": 0,
+    "air_c": 14,
+    "target_c": 14.0,
+    "cooling_available": false,
+    "thermal_age_hours": 0.0,
+    "decision": "uncertain",
+    "changed": false,
+    "quality": "uncertain",
+    "ripeness_pct": null,
+    "filtered_pct": null,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 379.19,
+      "total": 1144.72
+    },
+    "accepted_by_threshold": {
+      "0.6": 85,
+      "0.65": 82,
+      "0.7": 78,
+      "0.75": 67,
+      "0.8": 62
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 66,
+      "ripe": 14,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 32
+    },
+    "percentages": {
+      "unripe": 58.93,
+      "ripe": 12.5,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 28.57
+    },
+    "mean_confidence": 0.81063,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": null,
+        "V": null,
+        "G": 0.5000231657466008,
+        "H": 0.007977011470999607
+      },
+      "weights": {
+        "M": 0.0,
+        "V": 0.0,
+        "G": 0.5714285714285715,
+        "H": 0.4285714285714286
+      },
+      "contributions": {
+        "M": null,
+        "V": null,
+        "G": 0.28572752328377193,
+        "H": 0.0034187192018569745
+      },
+      "score": null,
+      "proposed_target": null,
+      "action": "warming_up",
+      "dominant": null,
+      "override": false,
+      "green_hours": 58.49728960764771,
+      "velocity": null,
+      "wri": null,
+      "raw_wri": 0.0875,
+      "hot_hours": 0.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 0.7499999999999893,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 3.005420784704573,
+      "version": 2
+    },
+    "elapsed_seconds": 5,
+    "simulated_hours": 3,
+    "air_c": 14.499999999999993,
+    "target_c": 14.0,
+    "cooling_available": false,
+    "thermal_age_hours": 3.005420784704573,
+    "decision": "warming_up",
+    "changed": false,
+    "quality": "warming_up",
+    "ripeness_pct": 17.5,
+    "filtered_pct": null,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 393.68,
+      "total": 992.51
+    },
+    "accepted_by_threshold": {
+      "0.6": 87,
+      "0.65": 83,
+      "0.7": 80,
+      "0.75": 71,
+      "0.8": 59
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 57,
+      "ripe": 18,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 37
+    },
+    "percentages": {
+      "unripe": 50.89,
+      "ripe": 16.07,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 33.04
+    },
+    "mean_confidence": 0.81692,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": null,
+        "V": null,
+        "G": 0.5001212757278708,
+        "H": 0.023418046514555257
+      },
+      "weights": {
+        "M": 0.0,
+        "V": 0.0,
+        "G": 0.5714285714285715,
+        "H": 0.4285714285714286
+      },
+      "contributions": {
+        "M": null,
+        "V": null,
+        "G": 0.28578358613021193,
+        "H": 0.010036305649095112
+      },
+      "score": null,
+      "proposed_target": null,
+      "action": "uncertain",
+      "dominant": null,
+      "override": false,
+      "green_hours": 56.98617456702272,
+      "velocity": null,
+      "wri": null,
+      "raw_wri": null,
+      "hot_hours": 0.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 2.9999999999999574,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 6.027650865954558,
+      "version": 2
+    },
+    "elapsed_seconds": 10,
+    "simulated_hours": 6,
+    "air_c": 14.999999999999986,
+    "target_c": 14.0,
+    "cooling_available": false,
+    "thermal_age_hours": 6.027650865954558,
+    "decision": "uncertain",
+    "changed": false,
+    "quality": "uncertain",
+    "ripeness_pct": null,
+    "filtered_pct": null,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 325.67,
+      "total": 880.78
+    },
+    "accepted_by_threshold": {
+      "0.6": 89,
+      "0.65": 83,
+      "0.7": 75,
+      "0.75": 73,
+      "0.8": 69
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 59,
+      "ripe": 25,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 28
+    },
+    "percentages": {
+      "unripe": 52.68,
+      "ripe": 22.32,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 25.0
+    },
+    "mean_confidence": 0.84521,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": null,
+        "V": null,
+        "G": 0.5003653707312465,
+        "H": 0.04966051226204815
+      },
+      "weights": {
+        "M": 0.0,
+        "V": 0.0,
+        "G": 0.5714285714285715,
+        "H": 0.4285714285714286
+      },
+      "contributions": {
+        "M": null,
+        "V": null,
+        "G": 0.28592306898928377,
+        "H": 0.021283076683734924
+      },
+      "score": null,
+      "proposed_target": null,
+      "action": "warming_up",
+      "dominant": null,
+      "override": false,
+      "green_hours": 55.45944384883164,
+      "velocity": null,
+      "wri": null,
+      "raw_wri": 0.1488095238095238,
+      "hot_hours": 0.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 6.749999999999904,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 9.081112302336702,
+      "version": 2
+    },
+    "elapsed_seconds": 15,
+    "simulated_hours": 9,
+    "air_c": 15.499999999999979,
+    "target_c": 14.0,
+    "cooling_available": false,
+    "thermal_age_hours": 9.081112302336702,
+    "decision": "warming_up",
+    "changed": false,
+    "quality": "warming_up",
+    "ripeness_pct": 29.761904761904763,
+    "filtered_pct": null,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 297.99,
+      "total": 867.51
+    },
+    "accepted_by_threshold": {
+      "0.6": 92,
+      "0.65": 91,
+      "0.7": 84,
+      "0.75": 81,
+      "0.8": 75
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 59,
+      "ripe": 32,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 21
+    },
+    "percentages": {
+      "unripe": 52.68,
+      "ripe": 28.57,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 18.75
+    },
+    "mean_confidence": 0.86317,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": null,
+        "V": null,
+        "G": 0.5008487769215109,
+        "H": 0.08723547411748234
+      },
+      "weights": {
+        "M": 0.0,
+        "V": 0.0,
+        "G": 0.5714285714285715,
+        "H": 0.4285714285714286
+      },
+      "contributions": {
+        "M": null,
+        "V": null,
+        "G": 0.28619930109800623,
+        "H": 0.03738663176463529
+      },
+      "score": null,
+      "proposed_target": null,
+      "action": "warming_up",
+      "dominant": null,
+      "override": false,
+      "green_hours": 53.90833209247682,
+      "velocity": null,
+      "wri": null,
+      "raw_wri": 0.17582417582417584,
+      "hot_hours": 0.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 11.99999999999983,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 12.183335815046357,
+      "version": 2
+    },
+    "elapsed_seconds": 20,
+    "simulated_hours": 12,
+    "air_c": 15.999999999999972,
+    "target_c": 14.0,
+    "cooling_available": false,
+    "thermal_age_hours": 12.183335815046357,
+    "decision": "warming_up",
+    "changed": false,
+    "quality": "warming_up",
+    "ripeness_pct": 35.16483516483517,
+    "filtered_pct": null,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 333.86,
+      "total": 932.4
+    },
+    "accepted_by_threshold": {
+      "0.6": 95,
+      "0.65": 93,
+      "0.7": 91,
+      "0.75": 85,
+      "0.8": 80
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 57,
+      "ripe": 36,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 50.89,
+      "ripe": 32.14,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 16.96
+    },
+    "mean_confidence": 0.87533,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.17582417582417584,
+        "V": null,
+        "G": 0.5016822493660904,
+        "H": 0.13742201556735978
+      },
+      "weights": {
+        "M": 0.5333333333333333,
+        "V": 0.0,
+        "G": 0.26666666666666666,
+        "H": 0.19999999999999998
+      },
+      "contributions": {
+        "M": 0.09377289377289377,
+        "V": null,
+        "G": 0.13378193316429077,
+        "H": 0.027484403113471955
+      },
+      "score": 0.2550392300506565,
+      "proposed_target": 13.872480384974672,
+      "action": "confirming",
+      "dominant": "G",
+      "override": false,
+      "green_hours": 52.32336381656051,
+      "velocity": null,
+      "wri": 0.17582417582417584,
+      "raw_wri": 0.1935483870967742,
+      "hot_hours": 0.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 19.499999999999723,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 15.353272366878974,
+      "version": 2
+    },
+    "elapsed_seconds": 25,
+    "simulated_hours": 15,
+    "air_c": 16.999999999999957,
+    "target_c": 14.0,
+    "cooling_available": false,
+    "thermal_age_hours": 15.353272366878974,
+    "decision": "confirming",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 38.70967741935484,
+    "filtered_pct": 35.16483516483517,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 318.72,
+      "total": 937.84
+    },
+    "accepted_by_threshold": {
+      "0.6": 101,
+      "0.65": 96,
+      "0.7": 93,
+      "0.75": 90,
+      "0.8": 81
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 53,
+      "ripe": 37,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 22
+    },
+    "percentages": {
+      "unripe": 47.32,
+      "ripe": 33.04,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 19.64
+    },
+    "mean_confidence": 0.87171,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.1935483870967742,
+        "V": null,
+        "G": 0.5030259111462476,
+        "H": 0.20578690885435913
+      },
+      "weights": {
+        "M": 0.5333333333333333,
+        "V": 0.0,
+        "G": 0.26666666666666666,
+        "H": 0.19999999999999998
+      },
+      "contributions": {
+        "M": 0.1032258064516129,
+        "V": null,
+        "G": 0.1341402429723327,
+        "H": 0.041157381770871825
+      },
+      "score": 0.27852343119481743,
+      "proposed_target": 13.860738284402592,
+      "action": "heat_emergency",
+      "dominant": "G",
+      "override": true,
+      "green_hours": 50.69135706308275,
+      "velocity": null,
+      "wri": 0.1935483870967742,
+      "raw_wri": 0.20555555555555555,
+      "hot_hours": 0.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 29.999999999999574,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 18.617285873834522,
+      "version": 2
+    },
+    "elapsed_seconds": 30,
+    "simulated_hours": 18,
+    "air_c": 17.999999999999943,
+    "target_c": 13.5,
+    "cooling_available": false,
+    "thermal_age_hours": 18.617285873834522,
+    "decision": "heat_emergency",
+    "changed": true,
+    "quality": "valid",
+    "ripeness_pct": 41.111111111111114,
+    "filtered_pct": 38.70967741935484,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 341.98,
+      "total": 970.84
+    },
+    "accepted_by_threshold": {
+      "0.6": 101,
+      "0.65": 95,
+      "0.7": 90,
+      "0.75": 84,
+      "0.8": 78
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 45,
+      "ripe": 42,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 25
+    },
+    "percentages": {
+      "unripe": 40.18,
+      "ripe": 37.5,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 22.32
+    },
+    "mean_confidence": 0.86715,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.20555555555555555,
+        "V": 0.35811825466997876,
+        "G": 0.505101467757008,
+        "H": 0.2925102266238131
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.08222222222222222,
+        "V": 0.08952956366749469,
+        "G": 0.10102029355140162,
+        "H": 0.04387653399357196
+      },
+      "score": 0.3166486134346905,
+      "proposed_target": 13.841675693282655,
+      "action": "heat_emergency",
+      "dominant": "G",
+      "override": true,
+      "green_hours": 48.99495469205621,
+      "velocity": 0.007162365093399576,
+      "wri": 0.20555555555555555,
+      "raw_wri": 0.2413793103448276,
+      "hot_hours": 3.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 42.74999999999942,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 22.010090615887574,
+      "version": 2
+    },
+    "elapsed_seconds": 35,
+    "simulated_hours": 21,
+    "air_c": 18.499999999999957,
+    "target_c": 13.5,
+    "cooling_available": false,
+    "thermal_age_hours": 22.010090615887574,
+    "decision": "heat_emergency",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 48.275862068965516,
+    "filtered_pct": 41.111111111111114,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 343.48,
+      "total": 925.08
+    },
+    "accepted_by_threshold": {
+      "0.6": 99,
+      "0.65": 93,
+      "0.7": 87,
+      "0.75": 82,
+      "0.8": 79
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 45,
+      "ripe": 44,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 23
+    },
+    "percentages": {
+      "unripe": 40.18,
+      "ripe": 39.29,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 20.54
+    },
+    "mean_confidence": 0.87041,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.2413793103448276,
+        "V": 0.3176076567860197,
+        "G": 0.5081401340501546,
+        "H": 0.3904176394126515
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.09655172413793105,
+        "V": 0.07940191419650493,
+        "G": 0.10162802681003091,
+        "H": 0.05856264591189772
+      },
+      "score": 0.3361443110563646,
+      "proposed_target": 13.831927844471817,
+      "action": "heat_emergency",
+      "dominant": "G",
+      "override": true,
+      "green_hours": 47.21854713118516,
+      "velocity": 0.006352153135720394,
+      "wri": 0.2413793103448276,
+      "raw_wri": 0.24719101123595505,
+      "hot_hours": 6.0,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 56.99999999999931,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 25.562905737629663,
+      "version": 2
+    },
+    "elapsed_seconds": 40,
+    "simulated_hours": 24,
+    "air_c": 18.99999999999997,
+    "target_c": 13.5,
+    "cooling_available": true,
+    "thermal_age_hours": 25.562905737629663,
+    "decision": "heat_emergency",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 49.438202247191015,
+    "filtered_pct": 48.275862068965516,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 462.03,
+      "total": 1121.94
+    },
+    "accepted_by_threshold": {
+      "0.6": 98,
+      "0.65": 92,
+      "0.7": 89,
+      "0.75": 85,
+      "0.8": 80
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 44,
+      "ripe": 46,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 22
+    },
+    "percentages": {
+      "unripe": 39.29,
+      "ripe": 41.07,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 19.64
+    },
+    "mean_confidence": 0.87568,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.24719101123595505,
+        "V": 0.27608298766327033,
+        "G": 0.5123382602322721,
+        "H": 0.48660939740277476
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.09887640449438202,
+        "V": 0.06902074691581758,
+        "G": 0.10246765204645443,
+        "H": 0.07299140961041621
+      },
+      "score": 0.34335621306707026,
+      "proposed_target": 13.828321893466464,
+      "action": "heat_emergency",
+      "dominant": "G",
+      "override": true,
+      "green_hours": 45.35254179839869,
+      "velocity": 0.005521659753265407,
+      "wri": 0.24719101123595505,
+      "raw_wri": 0.25555555555555554,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 69.53260235908645,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 29.294916403202617,
+      "version": 2
+    },
+    "elapsed_seconds": 45,
+    "simulated_hours": 27,
+    "air_c": 17.44092220815582,
+    "target_c": 13.5,
+    "cooling_available": true,
+    "thermal_age_hours": 29.294916403202617,
+    "decision": "heat_emergency",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 51.111111111111114,
+    "filtered_pct": 49.438202247191015,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 304.84,
+      "total": 887.82
+    },
+    "accepted_by_threshold": {
+      "0.6": 97,
+      "0.65": 95,
+      "0.7": 90,
+      "0.75": 88,
+      "0.8": 80
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 42,
+      "ripe": 47,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 23
+    },
+    "percentages": {
+      "unripe": 37.5,
+      "ripe": 41.96,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 20.54
+    },
+    "mean_confidence": 0.88008,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.25555555555555554,
+        "V": 0.2185917029001104,
+        "G": 0.5176876326046531,
+        "H": 0.5536091165084205
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.10222222222222221,
+        "V": 0.0546479257250276,
+        "G": 0.10353752652093062,
+        "H": 0.08304136747626308
+      },
+      "score": 0.34344904194444353,
+      "proposed_target": 13.828275479027779,
+      "action": "heat_emergency",
+      "dominant": "G",
+      "override": true,
+      "green_hours": 43.408113065581226,
+      "velocity": 0.004371834058002208,
+      "wri": 0.25555555555555554,
+      "raw_wri": 0.2640449438202247,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 78.087401318204,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 33.183773868837555,
+      "version": 2
+    },
+    "elapsed_seconds": 50,
+    "simulated_hours": 30,
+    "air_c": 16.32379415467924,
+    "target_c": 13.5,
+    "cooling_available": true,
+    "thermal_age_hours": 33.183773868837555,
+    "decision": "heat_emergency",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 52.80898876404494,
+    "filtered_pct": 51.111111111111114,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 383.78,
+      "total": 957.78
+    },
+    "accepted_by_threshold": {
+      "0.6": 100,
+      "0.65": 94,
+      "0.7": 89,
+      "0.75": 85,
+      "0.8": 81
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 42,
+      "ripe": 50,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 20
+    },
+    "percentages": {
+      "unripe": 37.5,
+      "ripe": 44.64,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 17.86
+    },
+    "mean_confidence": 0.88195,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.2640449438202247,
+        "V": 0.1292892879402994,
+        "G": 0.5239541310566209,
+        "H": 0.5848086219649691
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.10561797752808988,
+        "V": 0.03232232198507485,
+        "G": 0.10479082621132418,
+        "H": 0.08772129329474536
+      },
+      "score": 0.3304524190192343,
+      "proposed_target": 13.834773790490383,
+      "action": "confirming",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 41.415990598073975,
+      "velocity": 0.0025857857588059883,
+      "wri": 0.2640449438202247,
+      "raw_wri": 0.2717391304347826,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 83.79197959393647,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 37.16801880385205,
+      "version": 2
+    },
+    "elapsed_seconds": 55,
+    "simulated_hours": 33,
+    "air_c": 15.52333692644292,
+    "target_c": 13.5,
+    "cooling_available": true,
+    "thermal_age_hours": 37.16801880385205,
+    "decision": "confirming",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 54.34782608695652,
+    "filtered_pct": 52.80898876404494,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 291.66,
+      "total": 828.66
+    },
+    "accepted_by_threshold": {
+      "0.6": 102,
+      "0.65": 95,
+      "0.7": 92,
+      "0.75": 88,
+      "0.8": 82
+    }
+  },
+  {
+    "detected": 112,
+    "duplicates": 0,
+    "regions": 112,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 40,
+      "ripe": 51,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 21
+    },
+    "percentages": {
+      "unripe": 35.71,
+      "ripe": 45.54,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 18.75
+    },
+    "mean_confidence": 0.88053,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.2717391304347826,
+        "V": 0.13706852141146234,
+        "G": 0.5308501301239189,
+        "H": 0.5857663987256352
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.10869565217391304,
+        "V": 0.034267130352865584,
+        "G": 0.10617002602478379,
+        "H": 0.08786495980884527
+      },
+      "score": 0.3369977683604077,
+      "proposed_target": 13.831501115819796,
+      "action": "ripeness",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 39.40858906959081,
+      "velocity": 0.0027413704282292467,
+      "wri": 0.2717391304347826,
+      "raw_wri": 0.2802197802197802,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 87.45428550797848,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 41.18282186081837,
+      "version": 2
+    },
+    "elapsed_seconds": 60,
+    "simulated_hours": 36,
+    "air_c": 14.949784259636488,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 41.18282186081837,
+    "decision": "ripeness",
+    "changed": true,
+    "quality": "valid",
+    "ripeness_pct": 56.043956043956044,
+    "filtered_pct": 54.34782608695652,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 374.15,
+      "total": 949.97
+    },
+    "accepted_by_threshold": {
+      "0.6": 100,
+      "0.65": 93,
+      "0.7": 91,
+      "0.75": 85,
+      "0.8": 80
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 37,
+      "ripe": 53,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 23
+    },
+    "percentages": {
+      "unripe": 32.74,
+      "ripe": 46.9,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 20.35
+    },
+    "mean_confidence": 0.88345,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.2802197802197802,
+        "V": 0.15658769029555558,
+        "G": 0.5381271071321838,
+        "H": 0.565157143543976
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.11208791208791209,
+        "V": 0.039146922573888895,
+        "G": 0.10762542142643677,
+        "H": 0.08477357153159638
+      },
+      "score": 0.34363382761983413,
+      "proposed_target": 13.828183086190084,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 37.41170432229311,
+      "velocity": 0.003131753805911112,
+      "wri": 0.2802197802197802,
+      "raw_wri": 0.29444444444444445,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 89.8019566158105,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 45.176591355413784,
+      "version": 2
+    },
+    "elapsed_seconds": 65,
+    "simulated_hours": 39,
+    "air_c": 14.632786002451349,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 45.176591355413784,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 58.888888888888886,
+    "filtered_pct": 56.043956043956044,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 367.96,
+      "total": 936.08
+    },
+    "accepted_by_threshold": {
+      "0.6": 100,
+      "0.65": 91,
+      "0.7": 90,
+      "0.75": 85,
+      "0.8": 82
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 34,
+      "ripe": 55,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 24
+    },
+    "percentages": {
+      "unripe": 30.09,
+      "ripe": 48.67,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 21.24
+    },
+    "mean_confidence": 0.88601,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.29444444444444445,
+        "V": 0.1876549240985001,
+        "G": 0.545615462110596,
+        "H": 0.531740798191608
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.11777777777777779,
+        "V": 0.046913731024625024,
+        "G": 0.1091230924221192,
+        "H": 0.0797611197287412
+      },
+      "score": 0.35357572095326323,
+      "proposed_target": 13.823212139523369,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 35.44199395537351,
+      "velocity": 0.003753098481970002,
+      "wri": 0.29444444444444445,
+      "raw_wri": 0.3089887640449438,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 91.34084399789657,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 49.11601208925297,
+      "version": 2
+    },
+    "elapsed_seconds": 70,
+    "simulated_hours": 42,
+    "air_c": 14.405646825780872,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 49.11601208925297,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 61.79775280898876,
+    "filtered_pct": 58.888888888888886,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 428.63,
+      "total": 1138.5
+    },
+    "accepted_by_threshold": {
+      "0.6": 98,
+      "0.65": 93,
+      "0.7": 89,
+      "0.75": 84,
+      "0.8": 83
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 34,
+      "ripe": 58,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 21
+    },
+    "percentages": {
+      "unripe": 30.09,
+      "ripe": 51.33,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 18.58
+    },
+    "mean_confidence": 0.89311,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.3089887640449438,
+        "V": 0.19287584260715676,
+        "G": 0.5532236082675026,
+        "H": 0.491686160406716
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.12359550561797752,
+        "V": 0.04821896065178919,
+        "G": 0.11064472165350053,
+        "H": 0.07375292406100739
+      },
+      "score": 0.35621211198427466,
+      "proposed_target": 13.821893944007863,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 33.508229379937305,
+      "velocity": 0.003857516852143135,
+      "wri": 0.3089887640449438,
+      "raw_wri": 0.31521739130434784,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 92.30021251700315,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 52.983541240125376,
+      "version": 2
+    },
+    "elapsed_seconds": 75,
+    "simulated_hours": 45,
+    "air_c": 14.242894493838524,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 52.983541240125376,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 63.04347826086956,
+    "filtered_pct": 61.79775280898876,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 371.59,
+      "total": 1154.14
+    },
+    "accepted_by_threshold": {
+      "0.6": 101,
+      "0.65": 96,
+      "0.7": 92,
+      "0.75": 89,
+      "0.8": 86
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 31,
+      "ripe": 63,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 27.43,
+      "ripe": 55.75,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 16.81
+    },
+    "mean_confidence": 0.89607,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.31521739130434784,
+        "V": 0.21757692062964962,
+        "G": 0.5609168506240987,
+        "H": 0.4489923780300318
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.12608695652173915,
+        "V": 0.054394230157412404,
+        "G": 0.11218337012481974,
+        "H": 0.06734885670450476
+      },
+      "score": 0.36001341350847604,
+      "proposed_target": 13.819993293245762,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 31.613986755064893,
+      "velocity": 0.004351538412592992,
+      "wri": 0.31521739130434784,
+      "raw_wri": 0.3351063829787234,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 92.8443376257168,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 56.77202648987022,
+      "version": 2
+    },
+    "elapsed_seconds": 80,
+    "simulated_hours": 48,
+    "air_c": 14.12627735213293,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 56.77202648987022,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 67.02127659574468,
+    "filtered_pct": 63.04347826086956,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 372.18,
+      "total": 958.62
+    },
+    "accepted_by_threshold": {
+      "0.6": 101,
+      "0.65": 100,
+      "0.7": 94,
+      "0.75": 88,
+      "0.8": 86
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 29,
+      "ripe": 65,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 25.66,
+      "ripe": 57.52,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 16.81
+    },
+    "mean_confidence": 0.89938,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.3351063829787234,
+        "V": 0.21453015291169739,
+        "G": 0.5687010683276694,
+        "H": 0.40621336196847624
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.13404255319148936,
+        "V": 0.053632538227924346,
+        "G": 0.11374021366553388,
+        "H": 0.06093200429527143
+      },
+      "score": 0.36234730938021903,
+      "proposed_target": 13.81882634530989,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 29.75962628539081,
+      "velocity": 0.004290603058233948,
+      "wri": 0.3351063829787234,
+      "raw_wri": 0.34574468085106386,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.09092782937448,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 60.48074742921837,
+      "version": 2
+    },
+    "elapsed_seconds": 85,
+    "simulated_hours": 51,
+    "air_c": 14.042717518751253,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 60.48074742921837,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 69.14893617021276,
+    "filtered_pct": 67.02127659574468,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 320.86,
+      "total": 870.16
+    },
+    "accepted_by_threshold": {
+      "0.6": 101,
+      "0.65": 98,
+      "0.7": 94,
+      "0.75": 90,
+      "0.8": 88
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 29,
+      "ripe": 68,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 16
+    },
+    "percentages": {
+      "unripe": 25.66,
+      "ripe": 60.18,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 14.16
+    },
+    "mean_confidence": 0.9091,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.34574468085106386,
+        "V": 0.18930114881979987,
+        "G": 0.5766118778528708,
+        "H": 0.3649315276156613
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.13829787234042554,
+        "V": 0.04732528720494997,
+        "G": 0.11532237557057418,
+        "H": 0.05473972914234919
+      },
+      "score": 0.3556852642582989,
+      "proposed_target": 13.822157367870851,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 27.94361606171053,
+      "velocity": 0.0037860229763959975,
+      "wri": 0.34574468085106386,
+      "raw_wri": 0.35051546391752575,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.13274217786199,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 64.11276787657896,
+      "version": 2
+    },
+    "elapsed_seconds": 90,
+    "simulated_hours": 54,
+    "air_c": 13.982844281826956,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 64.11276787657896,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 70.10309278350516,
+    "filtered_pct": 69.14893617021276,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 309.82,
+      "total": 873.04
+    },
+    "accepted_by_threshold": {
+      "0.6": 103,
+      "0.65": 99,
+      "0.7": 97,
+      "0.75": 93,
+      "0.8": 89
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 27,
+      "ripe": 70,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 16
+    },
+    "percentages": {
+      "unripe": 23.89,
+      "ripe": 61.95,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 14.16
+    },
+    "mean_confidence": 0.9106,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.35051546391752575,
+        "V": 0.17770630477698185,
+        "G": 0.5847080255571495,
+        "H": 0.32607527280767634
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.1402061855670103,
+        "V": 0.04442657619424546,
+        "G": 0.11694160511142991,
+        "H": 0.04891129092115145
+      },
+      "score": 0.3504856577938371,
+      "proposed_target": 13.824757171103082,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 26.16339438989958,
+      "velocity": 0.0035541260955396373,
+      "wri": 0.35051546391752575,
+      "raw_wri": 0.36082474226804123,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.13274217786199,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 67.67321122020084,
+      "version": 2
+    },
+    "elapsed_seconds": 95,
+    "simulated_hours": 57,
+    "air_c": 13.939943232905295,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 67.67321122020084,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 72.16494845360825,
+    "filtered_pct": 70.10309278350516,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 307.67,
+      "total": 1019.11
+    },
+    "accepted_by_threshold": {
+      "0.6": 101,
+      "0.65": 99,
+      "0.7": 97,
+      "0.75": 94,
+      "0.8": 91
+    }
+  },
+  {
+    "detected": 114,
+    "duplicates": 0,
+    "regions": 114,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 27,
+      "ripe": 69,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 18
+    },
+    "percentages": {
+      "unripe": 23.68,
+      "ripe": 60.53,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 15.79
+    },
+    "mean_confidence": 0.90008,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.359375,
+        "V": 0.10602882576588424,
+        "G": 0.5930680387315697,
+        "H": 0.29013504576336224
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.14375000000000002,
+        "V": 0.02650720644147106,
+        "G": 0.11861360774631394,
+        "H": 0.043520256864504336
+      },
+      "score": 0.3323910710522894,
+      "proposed_target": 13.833804464473856,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 24.41591767610582,
+      "velocity": 0.0021205765153176847,
+      "wri": 0.359375,
+      "raw_wri": 0.359375,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.13274217786199,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 71.16816464778836,
+      "version": 2
+    },
+    "elapsed_seconds": 100,
+    "simulated_hours": 60,
+    "air_c": 13.909203288096466,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 71.16816464778836,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 71.875,
+    "filtered_pct": 71.875,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 394.05,
+      "total": 913.59
+    },
+    "accepted_by_threshold": {
+      "0.6": 105,
+      "0.65": 102,
+      "0.7": 96,
+      "0.75": 91,
+      "0.8": 88
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 26,
+      "ripe": 72,
+      "overripe": 1,
+      "rotten": 0,
+      "uncertain": 14
+    },
+    "percentages": {
+      "unripe": 23.01,
+      "ripe": 63.72,
+      "overripe": 0.88,
+      "rotten": 0.0,
+      "uncertain": 12.39
+    },
+    "mean_confidence": 0.89405,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.36082474226804123,
+        "V": 0.1080748697584901,
+        "G": 0.6017894928534577,
+        "H": 0.25731162102009497
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.1443298969072165,
+        "V": 0.027018717439622524,
+        "G": 0.12035789857069155,
+        "H": 0.03859674315301424
+      },
+      "score": 0.33030325607054484,
+      "proposed_target": 13.834848371964728,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 22.69799890735291,
+      "velocity": 0.002161497395169802,
+      "wri": 0.36082474226804123,
+      "raw_wri": 0.37373737373737376,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.13274217786199,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 74.60400218529418,
+      "version": 2
+    },
+    "elapsed_seconds": 105,
+    "simulated_hours": 63,
+    "air_c": 13.887177155155626,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 74.60400218529418,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 73.73737373737374,
+    "filtered_pct": 72.16494845360825,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 306.15,
+      "total": 881.17
+    },
+    "accepted_by_threshold": {
+      "0.6": 105,
+      "0.65": 100,
+      "0.7": 99,
+      "0.75": 90,
+      "0.8": 85
+    }
+  },
+  {
+    "detected": 113,
+    "duplicates": 0,
+    "regions": 113,
+    "quality_rejected": 2,
+    "counts": {
+      "unripe": 24,
+      "ripe": 68,
+      "overripe": 2,
+      "rotten": 0,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 21.24,
+      "ripe": 60.18,
+      "overripe": 1.77,
+      "rotten": 0.0,
+      "uncertain": 16.81
+    },
+    "mean_confidence": 0.88443,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.37373737373737376,
+        "V": 0.12973191740465276,
+        "G": 0.6109905714180057,
+        "H": 0.22761813406370823
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.14949494949494951,
+        "V": 0.03243297935116319,
+        "G": 0.12219811428360115,
+        "H": 0.034142720109556234
+      },
+      "score": 0.3382687632392701,
+      "proposed_target": 13.830865618380365,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 21.006509143427692,
+      "velocity": 0.0025946383480930555,
+      "wri": 0.37373737373737376,
+      "raw_wri": 0.3829787234042553,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.13274217786199,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 77.98698171314462,
+      "version": 2
+    },
+    "elapsed_seconds": 110,
+    "simulated_hours": 66,
+    "air_c": 13.871394741252654,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 77.98698171314462,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 74.46808510638297,
+    "filtered_pct": 73.73737373737374,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 319.73,
+      "total": 1008.34
+    },
+    "accepted_by_threshold": {
+      "0.6": 97,
+      "0.65": 96,
+      "0.7": 94,
+      "0.75": 87,
+      "0.8": 85
+    }
+  },
+  {
+    "detected": 114,
+    "duplicates": 0,
+    "regions": 114,
+    "quality_rejected": 7,
+    "counts": {
+      "unripe": 21,
+      "ripe": 68,
+      "overripe": 1,
+      "rotten": 0,
+      "uncertain": 24
+    },
+    "percentages": {
+      "unripe": 18.42,
+      "ripe": 59.65,
+      "overripe": 0.88,
+      "rotten": 0.0,
+      "uncertain": 21.05
+    },
+    "mean_confidence": 0.89148,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.3829787234042553,
+        "V": 0.13288669440991774,
+        "G": 0.6208139055648094,
+        "H": 0.2009501741461328
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.15319148936170213,
+        "V": 0.033221673602479435,
+        "G": 0.12416278111296189,
+        "H": 0.03014252612191992
+      },
+      "score": 0.3407184701990634,
+      "proposed_target": 13.829640764900468,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 19.33849081619472,
+      "velocity": 0.002657733888198355,
+      "wri": 0.3829787234042553,
+      "raw_wri": 0.3888888888888889,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.13274217786199,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 81.32301836761054,
+      "version": 2
+    },
+    "elapsed_seconds": 115,
+    "simulated_hours": 69,
+    "air_c": 13.860086147534743,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 81.32301836761054,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 76.66666666666667,
+    "filtered_pct": 74.46808510638297,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 308.56,
+      "total": 865.02
+    },
+    "accepted_by_threshold": {
+      "0.6": 96,
+      "0.65": 94,
+      "0.7": 90,
+      "0.75": 87,
+      "0.8": 83
+    }
+  },
+  {
+    "detected": 114,
+    "duplicates": 0,
+    "regions": 114,
+    "quality_rejected": 9,
+    "counts": {
+      "unripe": 18,
+      "ripe": 66,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 30
+    },
+    "percentages": {
+      "unripe": 15.79,
+      "ripe": 57.89,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 26.32
+    },
+    "mean_confidence": 0.88201,
+    "has_confident_result": true,
+    "science": {
+      "factors": {
+        "M": 0.3888888888888889,
+        "V": 0.13685966810966807,
+        "G": 0.6314330167369759,
+        "H": 0.17713365818334648
+      },
+      "weights": {
+        "M": 0.4,
+        "V": 0.25,
+        "G": 0.2,
+        "H": 0.15
+      },
+      "contributions": {
+        "M": 0.15555555555555556,
+        "V": 0.03421491702741702,
+        "G": 0.1262866033473952,
+        "H": 0.02657004872750197
+      },
+      "score": 0.34262712465786976,
+      "proposed_target": 13.828686437671065,
+      "action": "stable",
+      "dominant": "M",
+      "override": false,
+      "green_hours": 17.69121519662515,
+      "velocity": 0.0027371933621933614,
+      "wri": 0.3888888888888889,
+      "raw_wri": 0.39285714285714285,
+      "hot_hours": 7.75,
+      "cold_hours": 0.0,
+      "warm_degree_hours": 93.13274217786199,
+      "cold_degree_hours": 0.0,
+      "equivalent_hours": 84.6175696067497,
+      "version": 2
+    },
+    "elapsed_seconds": 120,
+    "simulated_hours": 72,
+    "air_c": 13.851983186057302,
+    "target_c": 13.831501115819796,
+    "cooling_available": true,
+    "thermal_age_hours": 84.6175696067497,
+    "decision": "stable",
+    "changed": false,
+    "quality": "valid",
+    "ripeness_pct": 78.57142857142857,
+    "filtered_pct": 76.66666666666667,
+    "scenario": "emergency",
+    "shipment_number": 100004,
+    "product": "banana",
+    "mode": "dynamic",
+    "fixed_masks": false,
+    "timings_ms": {
+      "render": 332.71,
+      "total": 820.04
+    },
+    "accepted_by_threshold": {
+      "0.6": 91,
+      "0.65": 88,
+      "0.7": 84,
+      "0.75": 80,
+      "0.8": 78
+    }
+  }
+]

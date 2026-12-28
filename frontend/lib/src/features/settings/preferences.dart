@@ -55,6 +55,13 @@ class PreferencesScope extends InheritedNotifier<Preferences> {
     required super.notifier,
     required super.child,
   });
+  static bool useFahrenheit(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<PreferencesScope>()
+          ?.notifier
+          ?.fahrenheit ??
+      false;
+
   static Preferences of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<PreferencesScope>()!.notifier!;
 }

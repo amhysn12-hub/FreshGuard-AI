@@ -13,12 +13,21 @@ class ExportOffer {
     required this.company,
     this.sellerName = "",
     this.avatar,
+    this.requestId,
+    this.requestStatus,
+    this.requestCount,
+    this.reserved = false,
+    this.canRequest = false,
+    this.canCancel = false,
     this.sample = false,
     required this.publishedAt,
     this.expires,
     required ExportDraft draft,
   }) : uuid = uuid ?? const Uuid().v4(),
        _snapshot = draft.copy();
+  final String? requestId, requestStatus;
+  final int? requestCount;
+  final bool reserved, canRequest, canCancel;
   final String uuid;
   final String sellerName;
   final Uint8List? avatar;

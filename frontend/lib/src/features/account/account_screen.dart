@@ -1,3 +1,5 @@
+import '../shipments/server_shipments.dart';
+import '../auth/server_auth.dart';
 import '../../validators/business_rules.dart';
 
 import 'package:country_picker/country_picker.dart';
@@ -13,7 +15,14 @@ import 'widgets/account_statistics.dart';
 import 'widgets/profile_avatar.dart';
 
 class AccountScreen extends StatelessWidget {
-  const AccountScreen({super.key, required this.profile});
+  const AccountScreen({
+    super.key,
+    required this.profile,
+    this.shipments,
+    this.server,
+  });
+  final ServerAuth? server;
+  final ServerShipments? shipments;
   final MerchantProfile profile;
 
   Future<void> _copy(BuildContext context, AppStrings t) async {
@@ -56,7 +65,7 @@ class AccountScreen extends StatelessWidget {
       primary: false,
       padding: const EdgeInsets.fromLTRB(18, 22, 18, 22),
       children: [
-        ProfileAvatar(profile: profile),
+        ProfileAvatar(profile: profile, server: server),
         const SizedBox(height: 12),
         Text(
           '${names.first} ${names.last}',
@@ -103,7 +112,12 @@ class AccountScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        const AccountStatistics(),
+        AccountStatistics(total: shipments?.accountTotal),
+        if (shipments?.error != null)
+          TextButton(
+            onPressed: shipments!.refresh,
+            child: Text(t.authError(shipments!.error!)),
+          ),
         AccountInfoCard(t.personal, [
           InfoRow(
             Icons.person_outline_rounded,

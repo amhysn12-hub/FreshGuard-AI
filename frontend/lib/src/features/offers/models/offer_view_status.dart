@@ -8,7 +8,28 @@ enum OfferViewStatus {
   accepted,
   rejected,
   cancelled,
+  reserved,
   expired;
+
+  static OfferViewStatus server(
+    ExportOffer offer,
+    String viewer,
+    DateTime now, {
+    bool publication = false,
+  }) {
+    if (offer.reserved) return reserved;
+    if (!offer.active(now)) return expired;
+    if (viewer == offer.merchantId) return publication ? available : own;
+    return switch (offer.requestStatus) {
+      'pending' => pending,
+      'accepted' => accepted,
+      'rejected' => rejected,
+      'expired' => expired,
+      'cancelled' => cancelled,
+      null => available,
+      _ => expired,
+    };
+  }
 
   static OfferViewStatus resolve(
     ExportOffer offer,
@@ -23,6 +44,7 @@ enum OfferViewStatus {
   }
 
   String label(AppStrings t) => switch (this) {
+    reserved => t.pick('محجوز', 'Reserved'),
     available => t.available,
     own => t.pick('عرضي', 'My offer'),
     pending => t.pick('بانتظار الموافقة', 'Pending approval'),

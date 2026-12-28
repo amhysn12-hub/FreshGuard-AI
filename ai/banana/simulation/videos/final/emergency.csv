@@ -1,0 +1,6 @@
+scene,second,decoded_frame,codec,fps,frames,bytes,mean_abs_difference,regions,excluded,changed,resolved_to_other,png_unripe,png_ripe,png_overripe,png_rotten,png_uncertain,mp4_unripe,mp4_ripe,mp4_overripe,mp4_rotten,mp4_uncertain
+emergency,0,0,h264,30,3600,44640664,2.144,112,0,20,0,66,12,0,0,34,75,7,0,0,30
+emergency,30,900,h264,30,3600,44640664,2.0131,112,0,12,0,46,44,0,0,22,57,43,0,0,12
+emergency,60,1800,h264,30,3600,44640664,2.0611,112,0,14,0,30,60,1,1,20,36,54,1,1,20
+emergency,90,2700,h264,30,3600,44640664,2.0826,112,0,13,0,25,62,2,2,21,31,55,2,2,22
+emergency,120,3599,h264,30,3600,44640664,2.0974,112,0,14,0,23,62,2,4,21,28,56,3,4,21

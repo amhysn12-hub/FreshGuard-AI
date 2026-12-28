@@ -41,11 +41,11 @@ def active(db: DB, viewer: Viewer, limit: Limit = 20, before: Cursor = None) -> 
 
 @router.get("/mine")
 def mine(db: DB, viewer: Viewer, limit: Limit = 20, before: Cursor = None) -> OfferPage:
-    """The signed-in seller's active and expired publications."""
+    """The signed-in seller's active, reserved and expired publications."""
     return offers.listing(db, viewer, True, limit, before)
 
 
 @router.get("/{offer_id}", responses={404: {"model": Error}})
 def detail(offer_id: UUID, db: DB, viewer: Viewer) -> OfferView:
-    """Only the seller can view an expired publication."""
+    """Only the seller can view a reserved or expired publication."""
     return offers.detail(db, viewer, offer_id)

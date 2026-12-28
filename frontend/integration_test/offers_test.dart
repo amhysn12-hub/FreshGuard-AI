@@ -24,7 +24,7 @@ class Memory implements SessionStore {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('Two sellers on rollback server', (t) async {
+  testWidgets('Two merchants import requests on rollback server', (t) async {
     expect(ApiClient.base, 'http://10.0.2.2:8054');
     final a = ServerAuth(ApiClient(() => 'en'), Memory());
     final b = ServerAuth(ApiClient(() => 'ar'), Memory());
@@ -137,6 +137,49 @@ void main() {
     expect(details.offer.uuid, offer.uuid);
     expect(details.offer.merchantId, seller.code);
     expect(details.offer.details.shipping.fromLabel(true), 'الرياض');
+    final endpoint = '/offers/${offer.uuid}/requests';
+    Future<void> denied(ServerAuth auth, String path, String reason) async {
+      await expectLater(
+        auth.trade('POST', path, body: {'confirmed': true}),
+        throwsA(isA<AuthFailure>().having((e) => e.code, 'code', reason)),
+      );
+    }
+
+    await denied(a, endpoint, 'own_offer');
+    await tap(find.text('تقديم طلب استيراد'));
+    await tap(find.text('إلغاء'));
+    expect((await a.offerRequest('/offers/${offer.uuid}'))['request_count'], 0);
+    await tap(find.text('تقديم طلب استيراد'));
+    await tap(find.text('تأكيد الطلب'));
+    await wait(find.text('إلغاء الطلب'));
+    final original = await b.offerRequest('/offers/${offer.uuid}');
+    expect(original['my_request_status'], 'pending');
+    await denied(b, endpoint, 'request_duplicate');
+    expect((await a.offerRequest('/offers/${offer.uuid}'))['request_count'], 1);
+    await tap(find.byType(BackButton));
+    await wait(find.text('بانتظار الموافقة'));
+    await home(a, seller, 'en');
+    await tap(find.text('Export').first);
+    await wait(find.textContaining('Import requests  ·  1'));
+    await home(b, buyer, 'en');
+    await tap(find.byKey(ValueKey(offer.uuid)));
+    await tap(find.text('Cancel request'));
+    await tap(find.text('Keep request'));
+    await tap(find.text('Cancel request'));
+    await tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Cancel request'),
+      ),
+    );
+    await wait(find.text('Request import'));
+    expect((await a.offerRequest('/offers/${offer.uuid}'))['request_count'], 0);
+    await tap(find.text('Request import'));
+    await tap(find.text('Confirm request'));
+    await wait(find.text('Cancel request'));
+    final latest = await b.offerRequest('/offers/${offer.uuid}');
+    expect(latest['my_request_id'], isNot(original['my_request_id']));
+    expect(latest['my_request_status'], 'pending');
     await t.pumpWidget(const SizedBox());
     await settle();
     final market = ServerOffers(b.offerRequest, buyer);
@@ -154,6 +197,20 @@ void main() {
     );
     await market.refresh(mine: true);
     expect(market.mine.single.uuid, newOffer.uuid);
+    final route = sample(DateTime.now());
+    final trip = route.shipping;
+    final city = trip.fromCity;
+    final country = trip.departure;
+    trip
+      ..fromCity = trip.toCity
+      ..departure = trip.destination
+      ..destination = country
+      ..toCity = city;
+    final wrong = await b.offerRequest(
+      '/offers',
+      body: ServerOffers.payload(route),
+    );
+    await denied(a, "/offers/${wrong['id']}/requests", 'wrong_destination');
     market.dispose();
     expect(await a.logout(), isTrue);
     expect(await b.logout(), isTrue);

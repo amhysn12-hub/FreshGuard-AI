@@ -209,6 +209,47 @@ class AppStrings {
   };
 
   String authError(String code) => switch (code) {
+    'offline' => pick(
+      'الاتصال مقطوع. البيانات المعروضة قديمة والعمليات متوقفة مؤقتًا.',
+      'Offline. Displayed data may be outdated. Changes are paused.',
+    ),
+    'busy' => pick(
+      'العملية قيد التنفيذ.',
+      'This action is already in progress.',
+    ),
+    'superseded' => pick(
+      'تم طلب بيانات أحدث.',
+      'A newer update was requested.',
+    ),
+    'invalid_response' => pick(
+      'تعذرت قراءة رد الخادم.',
+      'Could not read the server response.',
+    ),
+    'request_duplicate' => pick(
+      'قدّمت طلبًا لهذا العرض مسبقًا.',
+      'You already requested this offer.',
+    ),
+    'request_missing' || 'request_closed' => pick(
+      'الطلب لم يعد متاحًا للقرار.',
+      'This request is no longer actionable.',
+    ),
+    'offer_expired' => expiredOffer,
+    'own_offer' => ownOffer,
+    'wrong_destination' => pick(
+      'دولة الوصول لا تطابق دولة تسجيل منشأتك.',
+      'Destination differs from your business registration country.',
+    ),
+    'offer_reserved' => pick('تم حجز العرض.', 'This offer has been booked.'),
+    'notice_missing' => pick('الإشعار غير متاح.', 'Notification unavailable.'),
+    'notice_pending' => pick(
+      'اتخذ قرارًا قبل حذف الإشعار.',
+      'Decide before deleting this notification.',
+    ),
+    'shipment_missing' => pick('الشحنة غير متاحة.', 'Shipment unavailable.'),
+    'shipment_state' => pick(
+      'حالة الشحنة لا تسمح بهذه العملية.',
+      'Shipment status does not allow this action.',
+    ),
     'credentials' => invalidLogin,
     'duplicate' => duplicate,
     'registry_mismatch' =>

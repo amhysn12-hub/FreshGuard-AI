@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/auth_client.dart';
+import '../auth/server_auth.dart';
+import '../auth/auth_repository.dart';
+
 import '../../localization/app_strings.dart';
 import '../../validators/input_validators.dart';
 import '../auth/in_memory_auth_repository.dart';
@@ -32,7 +36,7 @@ class EditScreen extends StatefulWidget {
   });
   final Edit edit;
   final MerchantProfile profile;
-  final InMemoryAuthRepository auth;
+  final AuthRepository auth;
   @override
   State<EditScreen> createState() => _EditState();
 }
@@ -64,19 +68,43 @@ class _EditState extends State<EditScreen> {
     final t = AppStrings(ar);
     String tr(String a, String e) => ar ? a : e;
     final edit = widget.edit;
+    final repo = widget.auth;
     final phone = edit == Edit.phone;
     Future<void> save() async {
       if (busy || !form.currentState!.validate()) return;
       FocusScope.of(context).unfocus();
       setState(() => busy = true);
       UpdateResult result;
+      String? failure;
       try {
-        if (edit == Edit.business) {
-          result = widget.auth.updateBusiness(widget.profile, draft)
+        if (repo is ServerAuth) {
+          await repo.updateProfile(widget.profile, {
+            'current_password': current.text,
+            if (edit == Edit.business) ...{
+              'city': draft.city.trim(),
+              'address': draft.address.trim(),
+            },
+            if (edit == Edit.email) 'email': value.text.trim(),
+            if (phone) ...{
+              'phone': InputValidators.normalizedPhone(
+                value.text,
+                draft.country.countryCode,
+              ),
+              'phone_country': draft.country.countryCode,
+            },
+            if (edit == Edit.password) 'password': value.text,
+          });
+          result = UpdateResult.saved;
+        } else if (edit == Edit.business) {
+          result =
+              (repo as InMemoryAuthRepository).updateBusiness(
+                widget.profile,
+                draft,
+              )
               ? UpdateResult.saved
               : UpdateResult.invalid;
         } else {
-          result = await widget.auth.updateCredentials(
+          result = await (repo as InMemoryAuthRepository).updateCredentials(
             widget.profile,
             current.text,
             email: edit == Edit.email ? value.text : null,
@@ -84,6 +112,22 @@ class _EditState extends State<EditScreen> {
             country: phone ? draft.country : null,
             password: edit == Edit.password ? value.text : null,
           );
+        }
+      } on AuthFailure catch (e) {
+        result = switch (e.code) {
+          'duplicate' => UpdateResult.duplicate,
+          'wrong_password' => UpdateResult.wrongPassword,
+          'unchanged' => UpdateResult.unchanged,
+          _ => UpdateResult.invalid,
+        };
+        if (e.code == 'unavailable') {
+          failure = tr(
+            'تعذّر تأكيد الحفظ. راجع بياناتك بعد عودة الاتصال.',
+            'Save unconfirmed. Check your details after reconnecting.',
+          );
+        }
+        if (e.code == 'session') {
+          failure = tr('سجّل الدخول مجددًا', 'Sign in again');
         }
       } on Exception {
         result = UpdateResult.invalid;
@@ -108,7 +152,7 @@ class _EditState extends State<EditScreen> {
       };
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(message)));
+        ..showSnackBar(SnackBar(content: Text(failure ?? message)));
       if (result == UpdateResult.saved) Navigator.pop(context);
     }
 
@@ -130,14 +174,31 @@ class _EditState extends State<EditScreen> {
                   spacing: 18,
                   children: [
                     if (edit == Edit.business) ...[
-                      Text(t.demo),
+                      if (repo is ServerAuth)
+                        Text(
+                          tr(
+                            'عدّل عنوان مراسلات المنشأة فقط. بيانات الهوية والسجل ثابتة.',
+                            'Edit the business mailing address. Identity and registration details remain locked.',
+                          ),
+                        )
+                      else
+                        Text(t.demo),
                       BusinessInfoStep(
                         draft: draft,
                         onNext: save,
                         editing: true,
+                        contactOnly: repo is ServerAuth,
                       ),
-                    ] else ...[
-                      if (edit != Edit.password) ...[
+                    ],
+                    if (repo is ServerAuth && edit != Edit.business)
+                      Text(
+                        tr(
+                          'سيتم تسجيل الخروج من الجلسات الأخرى عند الحفظ.',
+                          'Saving signs you out on other devices.',
+                        ),
+                      ),
+                    if (edit != Edit.business || repo is ServerAuth) ...[
+                      if (edit == Edit.email || phone) ...[
                         Text(
                           phone
                               ? tr('رقم الهاتف الحالي', 'Current phone')

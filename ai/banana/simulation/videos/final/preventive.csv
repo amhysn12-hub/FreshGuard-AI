@@ -1,0 +1,6 @@
+scene,second,decoded_frame,codec,fps,frames,bytes,mean_abs_difference,regions,excluded,changed,resolved_to_other,png_unripe,png_ripe,png_overripe,png_rotten,png_uncertain,mp4_unripe,mp4_ripe,mp4_overripe,mp4_rotten,mp4_uncertain
+preventive,0,0,h264,30,3600,38760887,1.8963,79,2,5,0,60,1,0,0,16,63,1,0,0,13
+preventive,30,900,h264,30,3600,38760887,1.7366,79,2,9,0,52,6,0,0,19,56,3,0,0,18
+preventive,60,1800,h264,30,3600,38760887,1.7345,79,2,9,0,48,7,0,0,22,54,6,0,0,17
+preventive,90,2700,h264,30,3600,38760887,1.7389,79,2,11,0,45,9,0,0,23,51,8,0,0,18
+preventive,120,3599,h264,30,3600,38760887,1.7443,79,2,10,0,44,11,0,0,22,51,10,0,0,16

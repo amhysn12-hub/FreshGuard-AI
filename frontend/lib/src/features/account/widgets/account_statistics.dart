@@ -2,18 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../../../theme/app_theme.dart';
 import '../../../localization/app_strings.dart';
-import '../../shipments/models/shipment.dart';
 
 class AccountStatistics extends StatelessWidget {
-  const AccountStatistics({super.key});
+  const AccountStatistics({super.key, this.total});
+  final int? total;
   @override
   Widget build(BuildContext context) {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
-    final total = Shipment.exports
-        .followedBy(Shipment.imports)
-        .map((s) => s.id)
-        .toSet()
-        .length;
+
     return DecoratedBox(
       decoration: BoxDecoration(
         color: navy,
@@ -40,7 +36,8 @@ class AccountStatistics extends StatelessWidget {
               ),
             ),
             Text(
-              '$total',
+              total?.toString() ?? '—',
+              key: const ValueKey('account-total'),
               style: const TextStyle(
                 fontSize: 26,
                 height: 1.4,

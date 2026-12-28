@@ -49,7 +49,22 @@ class Tokens(BaseModel):
     session_expires_at: datetime
 
 
+class ContactChange(Input):
+    current_password: SecretStr = Field(min_length=1,max_length=32)
+    email: str | None = Field(default=None,min_length=3,max_length=254)
+    phone: str | None = Field(default=None,min_length=7,max_length=16)
+    phone_country: str | None = Field(default=None,pattern="^[A-Z]{2}$")
+    password: SecretStr | None = Field(default=None,min_length=15,max_length=32)
+    city: str | None = Field(default=None,min_length=2,max_length=120)
+    address: str | None = Field(default=None,min_length=2,max_length=300)
+
+
+class Avatar(Input):
+    image: str = Field(min_length=4,max_length=1398104)
+
+
 class Profile(BaseModel):
+    avatar: str | None = None
     id: UUID
     business_id: UUID
     email: str

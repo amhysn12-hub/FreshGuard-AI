@@ -1,3 +1,6 @@
+import '../../core/auth_client.dart';
+import '../../core/session_sync.dart';
+import '../export/repositories/server_offers.dart';
 import '../auth/registration_data.dart';
 import '../import_requests/import_requests.dart';
 import '../import_requests/request_sheet.dart';
@@ -25,10 +28,12 @@ class OfferDetailsScreen extends StatefulWidget {
     required this.offer,
     required this.viewer,
     this.buyer,
+    this.server,
     this.clock = DateTime.now,
     this.requests = const {},
   });
   final ExportOffer offer;
+  final ServerOffers? server;
   final MerchantProfile? buyer;
   final String viewer;
   final DateTime Function() clock;
@@ -39,6 +44,87 @@ class OfferDetailsScreen extends StatefulWidget {
 
 class _DetailsState extends State<OfferDetailsScreen> {
   Timer? timer;
+  late ExportOffer current = widget.offer;
+  bool busy = false, missing = false;
+  int revision = 0;
+  String? issue;
+  Future<void> updateDetails() async {
+    final server = widget.server;
+    if (server == null || missing || !mounted) return;
+    final v = ++revision;
+    try {
+      final latest = await server.detail(current.uuid);
+      if (mounted && v == revision) {
+        setState(() {
+          current = latest;
+          issue = null;
+        });
+      }
+    } catch (e) {
+      if (!mounted || v != revision) return;
+      final code = e is AuthFailure ? e.code : 'invalid_response';
+      if (code != 'superseded') {
+        setState(() {
+          issue = code;
+          missing = code == 'offer_missing';
+        });
+      }
+    }
+  }
+
+  Future<void> send(AppStrings t, bool cancel) async {
+    final server = widget.server!;
+    final repo = server.imports!;
+    final snapshot = current;
+    if (busy) return;
+    setState(() => busy = true);
+    revision++;
+    try {
+      final yes = cancel
+          ? await showDialog<bool>(
+              context: context,
+              builder: (c) => AlertDialog(
+                title: Text(
+                  t.pick('إلغاء طلب الاستيراد؟', 'Cancel import request?'),
+                ),
+                content: Text(
+                  t.pick(
+                    'يمكنك تقديم طلب جديد إذا بقي العرض متاحًا.',
+                    'You can request again while the offer is available.',
+                  ),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(c, false),
+                    child: Text(t.pick('الاحتفاظ بالطلب', 'Keep request')),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(c, true),
+                    child: Text(t.pick('إلغاء الطلب', 'Cancel request')),
+                  ),
+                ],
+              ),
+            )
+          : await confirmRequest(context, t);
+      if (!mounted || yes != true) return;
+      try {
+        final code = await repo.change(snapshot, cancel: cancel);
+        if (mounted) {
+          notify(
+            '${cancel ? t.pick("تم إلغاء الطلب", "Request cancelled") : t.pick("تم إرسال الطلب", "Request sent")}  $code',
+          );
+        }
+      } on AuthFailure catch (e) {
+        if (mounted) notify(t.offerError(e.code));
+      }
+      if (!repo.sync.closed) {
+        await Future.wait([updateDetails(), server.refresh(silent: true)]);
+      }
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   late final AppLifecycleListener lifecycle;
   late DateTime now;
   @override
@@ -46,6 +132,18 @@ class _DetailsState extends State<OfferDetailsScreen> {
     super.initState();
     lifecycle = AppLifecycleListener(onResume: refresh);
     schedule();
+    var first = true;
+    widget.server?.imports?.sync.watch(
+      'market.detail',
+      SessionSync.market,
+      () async {
+        if (first) {
+          first = false;
+          return;
+        }
+        if (mounted && !busy && !missing) await updateDetails();
+      },
+    );
   }
 
   void schedule() {
@@ -64,6 +162,7 @@ class _DetailsState extends State<OfferDetailsScreen> {
   @override
   void dispose() {
     timer?.cancel();
+    widget.server?.imports?.sync.unwatch('market.detail');
     lifecycle.dispose();
     super.dispose();
   }
@@ -145,11 +244,16 @@ class _DetailsState extends State<OfferDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppStrings(Localizations.localeOf(context).languageCode == 'ar');
-    final offer = widget.offer;
+    final offer = current;
     final d = offer.details;
-    final previous = ImportRequests.instance.find(offer, widget.viewer);
+    final previous = widget.server != null
+        ? null
+        : ImportRequests.instance.find(offer, widget.viewer);
     final own = widget.viewer == offer.merchantId;
-    final status = own
+    final remote = widget.server != null;
+    final status = remote
+        ? OfferViewStatus.server(offer, widget.viewer, now, publication: true)
+        : own
         ? ImportRequests.instance.publicationStatus(offer, now)
         : OfferViewStatus.resolve(
             offer,
@@ -158,8 +262,27 @@ class _DetailsState extends State<OfferDetailsScreen> {
             requests: widget.requests,
             personal: previous?.status,
           );
-    final pending = previous != null && status == OfferViewStatus.pending;
-    final available = status == OfferViewStatus.available;
+    final pending =
+        (remote ? offer.canCancel : previous != null) &&
+        status == OfferViewStatus.pending;
+    final available =
+        status == OfferViewStatus.available ||
+        remote && status == OfferViewStatus.cancelled;
+    final wrong =
+        remote &&
+        available &&
+        !own &&
+        widget.buyer?.data.registrationCountry.countryCode !=
+            d.shipping.destination?.countryCode;
+    final offline = widget.server?.imports?.sync.offline == true;
+    final enabled =
+        !busy &&
+        !offline &&
+        issue == null &&
+        !wrong &&
+        (pending || available && (!remote || offer.canRequest)) &&
+        widget.buyer != null &&
+        (!remote || widget.server?.imports != null);
     Widget section(String title, Widget child, {bool panel = true}) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 9,
@@ -299,6 +422,19 @@ class _DetailsState extends State<OfferDetailsScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
+                if (issue != null || offline || wrong)
+                  TextButton(
+                    onPressed: missing || wrong ? null : updateDetails,
+                    child: Text(
+                      t.offerError(
+                        wrong
+                            ? 'wrong_destination'
+                            : offline
+                            ? 'offline'
+                            : issue!,
+                      ),
+                    ),
+                  ),
                 section(t.sellerTitle, SellerInfoCard(offer)),
                 const SizedBox(height: 18),
                 section(t.productInfo, ProductDetailsCard(offer)),
@@ -334,8 +470,8 @@ class _DetailsState extends State<OfferDetailsScreen> {
                         borderRadius: BorderRadius.circular(15),
                       ),
                     ),
-                    onPressed: (available || pending) && widget.buyer != null
-                        ? () => request(t, previous)
+                    onPressed: enabled
+                        ? () => remote ? send(t, pending) : request(t, previous)
                         : null,
                     icon: Icon(
                       available
@@ -343,7 +479,11 @@ class _DetailsState extends State<OfferDetailsScreen> {
                           : Icons.info_outline,
                     ),
                     label: Text(
-                      pending
+                      busy
+                          ? '…'
+                          : missing
+                          ? t.pick('غير متاح', 'Unavailable')
+                          : pending
                           ? t.pick('إلغاء الطلب', 'Cancel request')
                           : available
                           ? t.requestImport

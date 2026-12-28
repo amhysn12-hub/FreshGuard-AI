@@ -1,0 +1,8 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/white" android:width="48dp" android:height="48dp" />
+    <item android:gravity="center" android:width="60dp" android:height="60dp"
+        android:top="13dp" android:right="2dp">
+        <bitmap android:src="@drawable/fresh_guard_original" android:gravity="fill" android:filter="true" />
+    </item>
+    <item android:top="41dp" android:drawable="@android:color/white" />
+</layer-list>

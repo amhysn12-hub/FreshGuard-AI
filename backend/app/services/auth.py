@@ -1,3 +1,4 @@
+from base64 import b64encode
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import secrets
@@ -13,7 +14,7 @@ from app.schemas.auth import Login, Profile, Register, Tokens
 
 ACCESS = timedelta(minutes=15)
 LIFETIME = timedelta(days=7)
-_DUMMY = hash_password("Aa1" + secrets.token_hex(12))
+_DUMMY = hash_password("Aa1!" + secrets.token_hex(12))
 
 
 class AuthError(Exception):
@@ -63,7 +64,7 @@ def login(db: Session, form: Login):
         address = normalize_email(form.email)
     except ValueError:
         address = ""
-    user = db.scalar(select(User).options(undefer(User.password_hash)).where(User.email == address))
+    user = db.scalar(select(User).options(undefer(User.password_hash)).where(User.email == address).with_for_update(of=User))
     valid = verify_password(user.password_hash if user else _DUMMY, form.password.get_secret_value())
     if not valid or user is None or not user.is_active:
         raise AuthError("credentials", 401)
@@ -85,7 +86,7 @@ def authenticated(db: Session, token: str, *, refresh=False, lock=False):
     return row
 
 
-def profile(db: Session, user_id):
+def profile(db: Session, user_id, *, photo=False):
     u, b, n, c = db.execute(
         select(User, Business, NationalRecord, CommercialRecord).select_from(User)
         .join(Business, Business.user_id == User.id)
@@ -96,5 +97,6 @@ def profile(db: Session, user_id):
     return Profile(id=u.id, business_id=b.id, email=u.email, phone=u.phone,
                    first_name=n.first_name, father_name=n.father_name, grandfather_name=n.grandfather_name,
                    family_name=n.family_name, nationality_code=n.nationality_code, date_of_birth=n.date_of_birth,
-                   company_name=c.company_name, business_type=c.business_type, city=c.city, address=c.address,
+                   company_name=c.company_name, business_type=c.business_type, city=u.contact_city or c.city, address=u.contact_address or c.address,
+                   avatar=b64encode(u.avatar).decode() if photo and u.avatar else None,
                    registration_country=c.registration_country, registration_number=c.registration_number)

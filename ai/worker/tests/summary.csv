@@ -1,0 +1,7 @@
+mode,scenario,readings,min_regions,max_regions,median_ms,max_ms,median_seg_ms,median_class_ms,end_unripe,end_ripe,end_overripe,end_rotten,end_uncertain
+fresh,preventive,25,75,75,507.42,1520.05,195.96,144.88,51,9,0,0,15
+fresh,adaptive,25,195,203,907.58,1028.06,382.43,354.48,79,78,2,5,33
+fresh,emergency,25,110,114,645.96,691.7,250.09,213.77,27,57,3,1,25
+fixed,preventive,25,75,75,314.28,384.43,0.0,143.96,50,11,0,0,14
+fixed,adaptive,25,200,200,513.39,857.19,0.0,332.63,81,79,2,9,29
+fixed,emergency,25,110,110,385.67,503.88,0.0,214.33,29,56,2,4,19

@@ -41,10 +41,10 @@ class SupportScreen extends StatelessWidget {
         ),
       ),
       (
-        tr('لماذا اختفى حسابي؟', 'Why did my account disappear?'),
+        tr('كيف أستعيد حسابي؟', 'How do I access my account again?'),
         tr(
-          'الحسابات تجريبية وتُفقد عند إغلاق التطبيق بالكامل. أنشئ حسابًا تجريبيًا جديدًا.',
-          'Accounts are temporary. Create a new test account after restarting the app.',
+          'سجّل الدخول بالبريد الحالي وكلمة المرور. المسودات مؤقتة وقد تختفي عند إغلاق التطبيق.',
+          'Sign in with your current email and password. Drafts are temporary and can disappear when the app closes.',
         ),
       ),
       (
@@ -106,8 +106,8 @@ class SupportScreen extends StatelessWidget {
           const SizedBox(height: 18),
           Text(switch (topic) {
             Topic.privacy => tr(
-              'استخدم بيانات وهمية فقط. يحتفظ التطبيق ببيانات الهوية والتواصل والمنشأة والصورة المختارة وبصمة كلمة المرور في الذاكرة لإنشاء الحساب وعرضه والتحقق من الدخول. يبقى الحساب بعد تسجيل الخروج ويختفي عند إنهاء عملية التطبيق.\n\nتُحفظ اللغة والمظهر ووحدة الحرارة محليًا على الجهاز. عند نسخ معرّفك ينتقل إلى حافظة النظام.',
-              'Use fictional data only. Identity, contact and business details, the selected photo and a password hash stay in memory for account display and authentication. Signing out retains the account until the app process ends.\n\nLanguage, theme and temperature units are stored on this device. Copying your ID places it on the system clipboard.',
+              'استخدم بيانات تجريبية. يحفظ الخادم بيانات الحساب والمنشأة وصورة الملف الشخصي وبصمة كلمة المرور. تُحفظ التفضيلات محليًا. عند اختيار تذكرني تُحفظ بيانات الجلسة على الجهاز.',
+              'Use fictional data. The server stores account and business details, your photo and a password hash. Preferences stay on this device. Remember me stores session credentials on the device.',
             ),
             Topic.terms => tr(
               'هذا العرض للمحاكاة فقط. استخدم حسابًا تجريبيًا ولا تدخل بيانات حقيقية لأشخاص أو منشآت. لا تستخدم صورًا دون إذن.\n\nالشحنات المعروضة أمثلة. لا تعتمد على النتائج التجريبية لتشخيص الأمراض أو ضبط التبريد أو اتخاذ قرارات تجارية.',

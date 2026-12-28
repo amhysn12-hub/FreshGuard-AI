@@ -11,7 +11,9 @@ class ShipmentCard extends StatelessWidget {
     super.key,
     required this.shipment,
     required this.importing,
+    this.open,
   });
+  final VoidCallback? open;
   final Shipment shipment;
   final bool importing;
 
@@ -28,14 +30,16 @@ class ShipmentCard extends StatelessWidget {
               .total(s.tons.toString());
     final banana = s.fruit == Fruit.banana;
     final (status, color) = switch (s.status) {
-      ShipmentStatus.pending => (t.waiting, context.subtle),
-      ShipmentStatus.inTransit => (t.moving, context.accent),
-      ShipmentStatus.attention => (
-        t.attention,
-        context.dark ? const Color(0xFFFFBC77) : const Color(0xFFAB5200),
+      ShipmentStatus.pending => (
+        t.waiting,
+        context.dark ? Colors.orangeAccent : const Color(0xffa14b00),
       ),
-      ShipmentStatus.critical => (
-        t.critical,
+      ShipmentStatus.inTransit => (
+        t.moving,
+        context.dark ? Colors.lightBlueAccent : const Color(0xff1165aa),
+      ),
+      ShipmentStatus.cancelled => (
+        t.pick('ملغاة', 'Cancelled'),
         context.dark ? const Color(0xFFFF9491) : const Color(0xFFBB3736),
       ),
       ShipmentStatus.delivered => (
@@ -86,23 +90,7 @@ class ShipmentCard extends StatelessWidget {
       color: context.panel,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => ScaffoldMessenger.of(context)
-          ..clearSnackBars()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(
-                s.status == ShipmentStatus.pending
-                    ? t.pick(
-                        'لم يتم شحن البضاعة بعد',
-                        'Shipment has not departed yet',
-                      )
-                    : t.unavailableDetails(s.id),
-              ),
-              backgroundColor: navy,
-              behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 2),
-            ),
-          ),
+        onTap: open,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(15, 14, 15, 12),
           child: Column(
@@ -247,59 +235,39 @@ class ShipmentCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(t.progress, style: small),
-                  Text(
-                    '${s.percent}%',
-                    textDirection: TextDirection.ltr,
-                    style: bold.copyWith(color: color),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              LinearProgressIndicator(
-                value: s.percent / 100,
-                minHeight: 6,
-                borderRadius: BorderRadius.circular(8),
-                backgroundColor: context.line,
-                color: color,
-              ),
-              if (s.temperature != null || s.hours != null) ...[
-                const SizedBox(height: 11),
+              if (s.record != null)
                 Wrap(
-                  spacing: 16,
-                  runSpacing: 4,
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: 8,
+                  runSpacing: 6,
                   children: [
-                    if (s.temperature != null)
-                      metric(
-                        Icons.thermostat_rounded,
-                        '\u2066${s.temperature}°C\u2069',
+                    metric(
+                      Icons.local_shipping_outlined,
+                      s.record!['ship_date'],
+                    ),
+                    metric(Icons.flag_outlined, s.record!['arrival_date']),
+                  ],
+                ),
+              if (open != null) ...[
+                Divider(height: 21, color: context.line),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 6,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        t.details,
+                        style: bold.copyWith(color: context.accent),
                       ),
-                    if (s.hours != null)
-                      metric(Icons.schedule_rounded, t.remaining(s.hours!)),
+                    ),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 18,
+                      color: context.accent,
+                    ),
                   ],
                 ),
               ],
-              Divider(height: 21, color: context.line),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 6,
-                children: [
-                  Flexible(
-                    child: Text(
-                      t.details,
-                      style: bold.copyWith(color: context.accent),
-                    ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 18,
-                    color: context.accent,
-                  ),
-                ],
-              ),
             ],
           ),
         ),

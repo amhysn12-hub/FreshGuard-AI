@@ -46,3 +46,16 @@ __pycache__/
 datasets/
 checkpoints/
 simulation/videos/
+
+# Local Fresh Guard LAN overrides
+backend/.lan/
+*.pfx
+*.der
+
+/monitoring_media/
+*.dump
+*.dpapi
+*.inspect.ndjson
+backend/tests/.6e-retry
+backend/tests/*.png
+ai/apple/simulation/**/*.mp4

@@ -1,9 +1,13 @@
+import '../../export/models/shipping_details.dart';
+import '../../../core/auth_client.dart';
+import '../../export/models/market_city.dart';
+
 import 'package:country_picker/country_picker.dart';
 
 import '../../import_requests/import_requests.dart';
 import '../../export/models/export_draft.dart' as product;
 
-enum ShipmentStatus { pending, inTransit, attention, critical, delivered }
+enum ShipmentStatus { pending, inTransit, cancelled, delivered }
 
 enum Fruit { banana, apple }
 
@@ -17,9 +21,7 @@ class Shipment {
     required this.fruit,
     required this.tons,
     required this.status,
-    required this.percent,
-    required this.temperature,
-    required this.hours,
+    this.record,
     required this.ar,
     required this.en,
   });
@@ -27,7 +29,46 @@ class Shipment {
   final String? pricePerTon, currency;
   final Fruit fruit;
   final num tons;
-  final int percent;
+  final Json? record;
+  factory Shipment.fromServer(Json r, CountryLocalizations? loc) {
+    final pricing = ShippingDetails()
+      ..price = r['price_per_ton']
+      ..currency = r['currency'];
+    if (pricing.total(r['quantity_tons'])?.replaceAll(',', '') !=
+        r['total_price']) {
+      throw const AuthFailure('invalid_response');
+    }
+    String location(String country, String region, bool arabic) {
+      final city = MarketCity.load(country).firstWhere((m) => m.en == region);
+      final name =
+          loc?.countryName(countryCode: country) ?? Country.parse(country).name;
+      return '${arabic ? city.ar : city.en} · $name';
+    }
+
+    ShipmentLabels labels(bool ar) => (
+      merchant: r['merchant'] as String,
+      origin: location(r['departure'], r['from_region'], ar),
+      destination: location(r['destination'], r['to_region'], ar),
+    );
+    return Shipment(
+      id: r['code'],
+      record: r,
+      pricePerTon: r['price_per_ton'],
+      currency: r['currency'],
+      fruit: Fruit.values.byName(r['product']),
+      tons: num.parse(r['quantity_tons']),
+      status: switch (r['status']) {
+        'pending' => ShipmentStatus.pending,
+        'in_transit' => ShipmentStatus.inTransit,
+        'delivered' => ShipmentStatus.delivered,
+        'cancelled' => ShipmentStatus.cancelled,
+        _ => throw const AuthFailure('invalid_response'),
+      },
+      ar: labels(true),
+      en: labels(false),
+    );
+  }
+
   factory Shipment.booked(
     ImportRequest r,
     bool importing,
@@ -49,115 +90,12 @@ class Shipment {
       fruit: draft.fruit == product.Fruit.banana ? Fruit.banana : Fruit.apple,
       tons: num.parse(draft.quantity),
       status: ShipmentStatus.pending,
-      percent: 0,
-      temperature: null,
-      hours: null,
+
       ar: labels(true),
       en: labels(false),
     );
   }
-  final int? temperature, hours;
+
   final ShipmentStatus status;
   final ShipmentLabels ar, en;
-
-  // Local fixtures from the signed-in merchant's perspective.
-  static const exports = [
-    Shipment(
-      id: 'FG-0001',
-      fruit: Fruit.banana,
-      tons: 20,
-      status: ShipmentStatus.inTransit,
-      percent: 65,
-      temperature: 13,
-      hours: 25,
-      ar: (
-        merchant: 'خالد العتيبي',
-        origin: 'إربد، الأردن',
-        destination: 'الرياض، السعودية',
-      ),
-      en: (
-        merchant: 'Khalid Al-Otaibi',
-        origin: 'Irbid, Jordan',
-        destination: 'Riyadh, Saudi Arabia',
-      ),
-    ),
-    Shipment(
-      id: 'FG-0003',
-      fruit: Fruit.banana,
-      tons: 12,
-      status: ShipmentStatus.pending,
-      percent: 0,
-      temperature: null,
-      hours: null,
-      ar: (
-        merchant: 'سالم الكعبي',
-        origin: 'الأغوار، الأردن',
-        destination: 'دبي، الإمارات',
-      ),
-      en: (
-        merchant: 'Salem Al-Kaabi',
-        origin: 'Jordan Valley, Jordan',
-        destination: 'Dubai, UAE',
-      ),
-    ),
-    Shipment(
-      id: 'FG-0005',
-      fruit: Fruit.apple,
-      tons: 18,
-      status: ShipmentStatus.delivered,
-      percent: 100,
-      temperature: 4,
-      hours: null,
-      ar: (
-        merchant: 'يوسف العبادي',
-        origin: 'الشوبك، الأردن',
-        destination: 'بغداد، العراق',
-      ),
-      en: (
-        merchant: 'Yousef Al-Abbadi',
-        origin: 'Shobak, Jordan',
-        destination: 'Baghdad, Iraq',
-      ),
-    ),
-  ];
-  static const imports = [
-    Shipment(
-      id: 'FG-0002',
-      fruit: Fruit.apple,
-      tons: 15,
-      status: ShipmentStatus.attention,
-      percent: 40,
-      temperature: 3,
-      hours: 43,
-      ar: (
-        merchant: 'أحمد يلماز',
-        origin: 'أنطاليا، تركيا',
-        destination: 'عمّان، الأردن',
-      ),
-      en: (
-        merchant: 'Ahmet Yilmaz',
-        origin: 'Antalya, Türkiye',
-        destination: 'Amman, Jordan',
-      ),
-    ),
-    Shipment(
-      id: 'FG-0004',
-      fruit: Fruit.banana,
-      tons: 22,
-      status: ShipmentStatus.critical,
-      percent: 75,
-      temperature: 19,
-      hours: 18,
-      ar: (
-        merchant: 'عمر المصري',
-        origin: 'الإسكندرية، مصر',
-        destination: 'العقبة، الأردن',
-      ),
-      en: (
-        merchant: 'Omar El-Masry',
-        origin: 'Alexandria, Egypt',
-        destination: 'Aqaba, Jordan',
-      ),
-    ),
-  ];
 }

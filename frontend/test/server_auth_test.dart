@@ -20,7 +20,12 @@ class Fake implements AuthClient {
   String? fail;
   bool rejectOnce = false;
   @override
-  Future<Json> request(String action, {Json? body, String? access}) async {
+  Future<Json> request(
+    String action, {
+    Json? body,
+    String? access,
+    String? method,
+  }) async {
     if (action == fail) {
       throw AuthFailure(action == 'refresh' ? 'session' : 'unavailable');
     }

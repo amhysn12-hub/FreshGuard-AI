@@ -1,3 +1,5 @@
+import '../../core/session_sync.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../localization/app_strings.dart';
@@ -34,7 +36,20 @@ class _ExportCenterState extends State<ExportCenter> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.server?.refresh(mine: true);
+      if (!mounted) return;
+      final sync = widget.server?.imports?.sync;
+      if (sync == null) {
+        widget.server?.refresh(mine: true);
+        return;
+      }
+      sync.watch('market.mine', SessionSync.market, () async {
+        if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+          await widget.server?.refresh(
+            mine: true,
+            silent: widget.server!.mine.isNotEmpty,
+          );
+        }
+      });
     });
     widget.server?.addListener(changed);
   }
@@ -45,6 +60,7 @@ class _ExportCenterState extends State<ExportCenter> {
 
   @override
   void dispose() {
+    widget.server?.imports?.sync.unwatch('market.mine');
     widget.server?.removeListener(changed);
     super.dispose();
   }
@@ -60,6 +76,7 @@ class _ExportCenterState extends State<ExportCenter> {
         MaterialPageRoute(
           builder: (_) => OfferDetailsScreen(
             offer: selected,
+            server: widget.server,
             viewer: widget.owner.code,
             clock: offers.clock,
           ),
@@ -257,8 +274,17 @@ class _ExportCenterState extends State<ExportCenter> {
   }
 
   Widget published(ExportOffer offer, AppStrings t, DateTime now) {
-    final status = requests.publicationStatus(offer, now);
-    final count = requests.requestCount(offer);
+    final status = widget.server == null
+        ? requests.publicationStatus(offer, now)
+        : OfferViewStatus.server(
+            offer,
+            widget.owner.code,
+            now,
+            publication: true,
+          );
+    final count = widget.server == null
+        ? requests.requestCount(offer)
+        : offer.requestCount ?? 0;
     final remaining = offer.expiresAt.difference(now);
     String pad(int n) => n.toString().padLeft(2, '0');
     final seconds = (remaining.inMicroseconds + 999999) ~/ 1000000;

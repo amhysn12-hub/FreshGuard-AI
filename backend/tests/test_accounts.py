@@ -11,7 +11,7 @@ from app.models.accounts import (User, Business, create_account, hash_password,
                                  verify_password, normalize_email, normalize_phone)
 from tests.test_registry import BY_NUMBER, form
 
-PASSWORD = "DemoPass1234567"
+PASSWORD = "DemoPass!1234567"
 
 
 @pytest.fixture
@@ -145,7 +145,7 @@ def test_password_hash(encoded):
     assert encoded.startswith("$argon2id$") and PASSWORD not in encoded
     assert encoded != hash_password(PASSWORD)
     assert not verify_password("invalid", PASSWORD)
-    assert verify_password(hash_password("A1"+"x"*30), "A1"+"x"*30)
+    assert verify_password(hash_password("A1!"+"x"*29), "A1!"+"x"*29)
 
 
 @pytest.mark.parametrize("value", ["07912345678", "٠٧٩١٢٣٤٥٦٧", "abc", "+971501234567", ""])

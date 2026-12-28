@@ -1,0 +1,61 @@
+{
+  "healthy": {
+    "last": {
+      "seconds": 120,
+      "hours": 72.0,
+      "detected": 100,
+      "Anthracnose": 0,
+      "Black Pox": 0,
+      "Healthy": 95,
+      "Powdery Mildew": 0,
+      "uncertain": 5,
+      "known": 95,
+      "suspected": 0,
+      "ratio": 0.0,
+      "quality": "ok",
+      "status": "observe",
+      "event": "",
+      "action": "continue_monitoring"
+    },
+    "usable_frames": 25,
+    "peak": 0.0,
+    "highest": "observe",
+    "events": []
+  },
+  "mixed": {
+    "last": {
+      "seconds": 120,
+      "hours": 72.0,
+      "detected": 86,
+      "Anthracnose": 6,
+      "Black Pox": 9,
+      "Healthy": 70,
+      "Powdery Mildew": 0,
+      "uncertain": 1,
+      "known": 85,
+      "suspected": 15,
+      "ratio": 0.17647058823529413,
+      "quality": "ok",
+      "status": "priority",
+      "event": "",
+      "action": "prioritize_inspection"
+    },
+    "usable_frames": 25,
+    "peak": 0.17857142857142858,
+    "highest": "priority",
+    "events": [
+      [
+        25,
+        "watch"
+      ],
+      [
+        70,
+        "review"
+      ],
+      [
+        110,
+        "priority"
+      ]
+    ]
+  }
+}

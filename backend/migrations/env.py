@@ -3,7 +3,7 @@ from sqlalchemy import create_engine, pool
 
 from app.core.config import Settings
 from app.database.base import Base
-from app.models import accounts, auth, offer, reference, registry  # noqa: F401
+from app.models import accounts, auth, import_request, notification, offer, reference, registry, shipment  # noqa: F401
 
 options = dict(target_metadata=Base.metadata, version_table_schema="migration_meta")
 

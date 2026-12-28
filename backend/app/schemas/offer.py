@@ -56,7 +56,13 @@ class OfferView(BaseModel):
     seller_name: str
     company: str
     is_mine: bool
-    status: Literal["active", "expired"]
+    status: Literal["active", "expired", "reserved"]
+    is_reserved: bool
+    my_request_id: UUID | None
+    my_request_status: Literal["pending", "accepted", "rejected", "cancelled", "expired"] | None
+    can_request: bool
+    can_cancel: bool
+    request_count: int | None
     published_at: datetime
     expires_at: datetime
     product: str

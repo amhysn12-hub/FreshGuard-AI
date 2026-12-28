@@ -8,6 +8,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'src/features/auth/login_screen.dart';
 import 'src/theme/app_theme.dart';
+import 'src/core/lan.dart';
+import 'src/core/lan_overlay.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +29,9 @@ class MainApp extends StatelessWidget {
       builder: (context, _) => MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Fresh Guard',
+        builder: Lan.enabled
+            ? (context, child) => LanOverlay(child: child!)
+            : null,
         locale: Locale(preferences.arabic ? 'ar' : 'en'),
         supportedLocales: const [Locale('ar'), Locale('en')],
         localizationsDelegates: const [

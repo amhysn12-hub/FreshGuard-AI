@@ -9,10 +9,24 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database.connection import engine
-from app.schemas.auth import Error, Login, Profile, Refresh, Register, Tokens
+from app.schemas.auth import Avatar, ContactChange, Error, Login, Profile, Refresh, Register, Tokens
 from app.services import auth
 
 MESSAGES = {
+    "wrong_password": ("Incorrect current password.", "كلمة المرور الحالية غير صحيحة."),
+    "unchanged": ("Enter a different value.", "أدخل قيمة مختلفة."),
+    "shipment_missing": ("Shipment unavailable.", "الشحنة غير متاحة."),
+    "shipment_state": ("Shipment status does not allow this action.", "حالة الشحنة لا تسمح بهذا الإجراء."),
+    "notice_missing": ("Notification unavailable.", "الإشعار غير متاح."),
+    "notice_pending": ("A decision is still required.", "لا يمكن حذف إشعار بانتظار قرارك."),
+    "offer_expired": ("Offer expired.", "انتهت صلاحية العرض."),
+    "offer_reserved": ("Offer already reserved.", "تم حجز العرض."),
+    "own_offer": ("You cannot import your own shipment.", "لا يمكنك استيراد شحنتك الخاصة."),
+    "wrong_destination": ("Your business must be registered in the destination country.",
+                          "يجب أن تكون منشأتك مسجلة في دولة الوجهة."),
+    "request_missing": ("Request unavailable.", "الطلب غير متاح."),
+    "request_duplicate": ("You already requested this offer.", "سبق أن قدمت طلبًا لهذا العرض."),
+    "request_closed": ("This request is closed.", "تم إغلاق الطلب."),
     "publication_conflict": ("This publication key belongs to a different offer.",
                              "مفتاح النشر مستخدم لعرض مختلف."),
     "offer_missing": ("Offer unavailable.", "العرض غير متاح."),
@@ -42,6 +56,10 @@ class AuthRoute(APIRoute):
 
         async def endpoint(request: Request):
             try:
+                if request.url.path == "/auth/avatar":
+                    size = request.headers.get("content-length", "")
+                    if not size.isascii() or not size.isdecimal() or len(size)>8 or int(size)>1400000:
+                        return error(request, auth.AuthError("invalid_input",422))
                 result = await handler(request)
                 result.headers["Cache-Control"] = "no-store"
                 return result
@@ -52,6 +70,10 @@ class AuthRoute(APIRoute):
             except auth.AuthError as exc:
                 return error(request, exc)
             except IntegrityError as exc:
+                constraint = getattr(getattr(exc.orig, "diag", None), "constraint_name", None)
+                if constraint in ("uq_request_winner", "uq_request_non_cancelled"):
+                    code = "offer_reserved" if constraint == "uq_request_winner" else "request_duplicate"
+                    return error(request, auth.AuthError(code, 409))
                 if getattr(exc.orig, "sqlstate", None) == "23505":
                     return error(request, auth.AuthError("duplicate", 409))
                 return error(request, auth.AuthError("unavailable", 503))
@@ -99,7 +121,7 @@ def refresh(form: Refresh, db: DB) -> Tokens:
 @router.get("/me", responses=unauthorized)
 def me(db: DB, bearer: Bearer) -> Profile:
     session = auth.authenticated(db, bearer.credentials if bearer else "")
-    return auth.profile(db, session.user_id)
+    return auth.profile(db, session.user_id, photo=True)
 
 
 @router.post("/logout", status_code=204, responses=unauthorized)
@@ -109,3 +131,15 @@ def logout(db: DB, bearer: Bearer) -> Response:
     session.revoked_at = auth.now()
     db.commit()
     return Response(status_code=204)
+
+
+@router.post("/update", responses=unauthorized)
+def update_account(form: ContactChange, db: DB, bearer: Bearer) -> Profile:
+    from app.services.profile_edit import change
+    return change(db,bearer.credentials if bearer else "",form)
+
+
+@router.post("/avatar", responses=unauthorized)
+def update_avatar(form: Avatar, db: DB, bearer: Bearer) -> Profile:
+    from app.services.profile_edit import avatar
+    return avatar(db,bearer.credentials if bearer else "",form)

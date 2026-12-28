@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../localization/app_strings.dart';
 import '../auth/registration_data.dart';
-import '../auth/in_memory_auth_repository.dart';
+
 import '../auth/auth_repository.dart';
 import '../home/widgets/home_bottom_navigation.dart';
 import 'preferences.dart';
@@ -212,29 +212,14 @@ class SettingsScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 18),
             children: [
               group(tr('الحساب والأمان', 'Account & security'), [
-                if (auth is! InMemoryAuthRepository)
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      tr(
-                        'بيانات الحساب للعرض فقط حاليًا. يمكنك مراجعتها من «حسابي».',
-                        'Account details are currently read-only. View them in My account.',
-                      ),
+                for (final edit in Edit.values)
+                  row(
+                    edit.icon,
+                    edit.label(ar),
+                    () => open(
+                      EditScreen(edit: edit, profile: profile, auth: auth),
                     ),
-                  )
-                else
-                  for (final edit in Edit.values)
-                    row(
-                      edit.icon,
-                      edit.label(ar),
-                      () => open(
-                        EditScreen(
-                          edit: edit,
-                          profile: profile,
-                          auth: auth as InMemoryAuthRepository,
-                        ),
-                      ),
-                    ),
+                  ),
               ]),
               group(tr('تفضيلات التطبيق', 'App preferences'), [
                 row(

@@ -1,3 +1,5 @@
+import '../../import_requests/server_requests.dart';
+
 import 'dart:async';
 
 import 'package:country_picker/country_picker.dart';
@@ -14,7 +16,13 @@ import 'in_memory_export_repository.dart';
 typedef OfferRequest = Future<Json> Function(String path, {Json? body});
 
 class ServerOffers extends ChangeNotifier {
-  ServerOffers(this.request, this.owner, {this.clock = DateTime.now});
+  ServerOffers(
+    this.request,
+    this.owner, {
+    this.clock = DateTime.now,
+    this.imports,
+  });
+  final ServerRequests? imports;
   final OfferRequest request;
   final MerchantProfile owner;
   final DateTime Function() clock;
@@ -22,7 +30,7 @@ class ServerOffers extends ChangeNotifier {
   final _sending = <Object>{};
   List<ExportOffer> _market = [], _mine = [];
   List<ExportOffer> get visible =>
-      _market.where((o) => o.active(clock())).toList();
+      _market.where((o) => !o.reserved && o.active(clock())).toList();
   List<ExportOffer> get mine => List.unmodifiable(_mine);
   Timer? _expiry;
   bool _closed = false;
@@ -52,6 +60,12 @@ class ServerOffers extends ChangeNotifier {
       throw const AuthFailure('invalid_offer');
     }
     return ExportOffer(
+      requestId: row['my_request_id'],
+      requestStatus: row['my_request_status'],
+      requestCount: row['request_count'],
+      reserved: row['is_reserved'] == true,
+      canRequest: row['can_request'] == true,
+      canCancel: row['can_cancel'] == true,
       id: row['code'],
       uuid: row['id'],
       merchantId: row['seller_id'],
@@ -130,19 +144,21 @@ class ServerOffers extends ChangeNotifier {
     }
   }
 
-  Future<void> refresh({bool mine = false}) async {
+  Future<void> refresh({bool mine = false, bool silent = false}) async {
     if (_closed) return;
+    if (silent && (mine ? loadingMine : loading)) return;
     final version = mine ? ++_mineVersion : ++_homeVersion;
     bool current() =>
         !_closed && version == (mine ? _mineVersion : _homeVersion);
+
     if (mine) {
-      loadingMine = true;
+      loadingMine = !silent;
       mineError = null;
     } else {
-      loading = true;
+      loading = !silent;
       error = null;
     }
-    notifyListeners();
+    if (!silent) notifyListeners();
     try {
       final rows = <ExportOffer>[];
       int? before;
@@ -174,6 +190,7 @@ class ServerOffers extends ChangeNotifier {
       }
     } catch (e) {
       if (!current()) return;
+      if (e is AuthFailure && e.code == 'superseded') return;
       final code = e is AuthFailure ? e.code : 'invalid_offer';
       if (mine) {
         mineError = code;

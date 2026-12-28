@@ -1,0 +1,16 @@
+<!-- Center the original symbol in the adaptive icon safe zone. The bottom
+     white layer hides the wordmark at launcher and system splash sizes. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingMode="stack">
+    <item android:drawable="@android:color/white" />
+    <item>
+        <inset android:insetLeft="7%" android:insetRight="10%"
+            android:insetTop="17%" android:insetBottom="0%">
+            <bitmap android:src="@drawable/fresh_guard_original"
+                android:gravity="fill" android:filter="true" />
+        </inset>
+    </item>
+    <item>
+        <inset android:insetTop="73%" android:drawable="@android:color/white" />
+    </item>
+</layer-list>

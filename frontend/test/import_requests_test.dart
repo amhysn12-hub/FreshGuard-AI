@@ -248,7 +248,8 @@ void main() {
         find.text(repo.find(offer, buyer.code)!.shipmentId),
         ar ? findsOneWidget : findsNothing,
       );
-      expect(find.text(ar ? '4' : '3'), findsOneWidget);
+      expect(find.text(ar ? '1' : '0'), findsWidgets);
+      expect(find.text('FG-0001'), findsNothing);
       local.dispose();
     });
     testWidgets('Request sheet consent and cancellation ar=$ar', (

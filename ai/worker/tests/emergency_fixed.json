@@ -1,0 +1,877 @@
+[
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 68,
+      "ripe": 5,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 37
+    },
+    "percentages": {
+      "unripe": 61.82,
+      "ripe": 4.55,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 33.64
+    },
+    "mean_confidence": 0.82146,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 0,
+    "simulated_hours": 0,
+    "frame_index": 0,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 55.23,
+      "segmentation_filter": 238.7,
+      "classification": 209.94,
+      "total": 503.88
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 70,
+      "ripe": 7,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 33
+    },
+    "percentages": {
+      "unripe": 63.64,
+      "ripe": 6.36,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 30.0
+    },
+    "mean_confidence": 0.82795,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 5,
+    "simulated_hours": 3,
+    "frame_index": 150,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 163.72,
+      "segmentation_filter": 0.0,
+      "classification": 221.94,
+      "total": 385.67
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 63,
+      "ripe": 23,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 24
+    },
+    "percentages": {
+      "unripe": 57.27,
+      "ripe": 20.91,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 21.82
+    },
+    "mean_confidence": 0.84868,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 10,
+    "simulated_hours": 6,
+    "frame_index": 300,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 201.46,
+      "segmentation_filter": 0.0,
+      "classification": 220.19,
+      "total": 421.66
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 57,
+      "ripe": 30,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 23
+    },
+    "percentages": {
+      "unripe": 51.82,
+      "ripe": 27.27,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 20.91
+    },
+    "mean_confidence": 0.87909,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 15,
+    "simulated_hours": 9,
+    "frame_index": 450,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 156.01,
+      "segmentation_filter": 0.0,
+      "classification": 221.42,
+      "total": 377.42
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 56,
+      "ripe": 39,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 15
+    },
+    "percentages": {
+      "unripe": 50.91,
+      "ripe": 35.45,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 13.64
+    },
+    "mean_confidence": 0.9119,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 20,
+    "simulated_hours": 12,
+    "frame_index": 600,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 199.13,
+      "segmentation_filter": 0.0,
+      "classification": 215.44,
+      "total": 414.57
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 55,
+      "ripe": 42,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 13
+    },
+    "percentages": {
+      "unripe": 50.0,
+      "ripe": 38.18,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 11.82
+    },
+    "mean_confidence": 0.92389,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 25,
+    "simulated_hours": 15,
+    "frame_index": 750,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 158.42,
+      "segmentation_filter": 0.0,
+      "classification": 219.99,
+      "total": 378.41
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 54,
+      "ripe": 43,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 13
+    },
+    "percentages": {
+      "unripe": 49.09,
+      "ripe": 39.09,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 11.82
+    },
+    "mean_confidence": 0.91723,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 30,
+    "simulated_hours": 18,
+    "frame_index": 900,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 198.43,
+      "segmentation_filter": 0.0,
+      "classification": 211.25,
+      "total": 409.68
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 50,
+      "ripe": 46,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 14
+    },
+    "percentages": {
+      "unripe": 45.45,
+      "ripe": 41.82,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 12.73
+    },
+    "mean_confidence": 0.91832,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 35,
+    "simulated_hours": 21,
+    "frame_index": 1050,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 156.62,
+      "segmentation_filter": 0.0,
+      "classification": 215.79,
+      "total": 372.41
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 49,
+      "ripe": 49,
+      "overripe": 0,
+      "rotten": 0,
+      "uncertain": 12
+    },
+    "percentages": {
+      "unripe": 44.55,
+      "ripe": 44.55,
+      "overripe": 0.0,
+      "rotten": 0.0,
+      "uncertain": 10.91
+    },
+    "mean_confidence": 0.91142,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 40,
+    "simulated_hours": 24,
+    "frame_index": 1200,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 198.79,
+      "segmentation_filter": 0.0,
+      "classification": 213.26,
+      "total": 412.06
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 47,
+      "ripe": 49,
+      "overripe": 1,
+      "rotten": 0,
+      "uncertain": 13
+    },
+    "percentages": {
+      "unripe": 42.73,
+      "ripe": 44.55,
+      "overripe": 0.91,
+      "rotten": 0.0,
+      "uncertain": 11.82
+    },
+    "mean_confidence": 0.9116,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 45,
+    "simulated_hours": 27,
+    "frame_index": 1350,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 157.96,
+      "segmentation_filter": 0.0,
+      "classification": 215.06,
+      "total": 373.02
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 44,
+      "ripe": 50,
+      "overripe": 1,
+      "rotten": 1,
+      "uncertain": 14
+    },
+    "percentages": {
+      "unripe": 40.0,
+      "ripe": 45.45,
+      "overripe": 0.91,
+      "rotten": 0.91,
+      "uncertain": 12.73
+    },
+    "mean_confidence": 0.91003,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 50,
+    "simulated_hours": 30,
+    "frame_index": 1500,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 198.16,
+      "segmentation_filter": 0.0,
+      "classification": 215.66,
+      "total": 413.82
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 42,
+      "ripe": 51,
+      "overripe": 1,
+      "rotten": 1,
+      "uncertain": 15
+    },
+    "percentages": {
+      "unripe": 38.18,
+      "ripe": 46.36,
+      "overripe": 0.91,
+      "rotten": 0.91,
+      "uncertain": 13.64
+    },
+    "mean_confidence": 0.90314,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 55,
+    "simulated_hours": 33,
+    "frame_index": 1650,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 161.5,
+      "segmentation_filter": 0.0,
+      "classification": 216.3,
+      "total": 377.8
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 37,
+      "ripe": 55,
+      "overripe": 1,
+      "rotten": 1,
+      "uncertain": 16
+    },
+    "percentages": {
+      "unripe": 33.64,
+      "ripe": 50.0,
+      "overripe": 0.91,
+      "rotten": 0.91,
+      "uncertain": 14.55
+    },
+    "mean_confidence": 0.90871,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 60,
+    "simulated_hours": 36,
+    "frame_index": 1800,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 202.73,
+      "segmentation_filter": 0.0,
+      "classification": 214.16,
+      "total": 416.9
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 36,
+      "ripe": 53,
+      "overripe": 1,
+      "rotten": 1,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 32.73,
+      "ripe": 48.18,
+      "overripe": 0.91,
+      "rotten": 0.91,
+      "uncertain": 17.27
+    },
+    "mean_confidence": 0.90156,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 65,
+    "simulated_hours": 39,
+    "frame_index": 1950,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 160.55,
+      "segmentation_filter": 0.0,
+      "classification": 215.74,
+      "total": 376.29
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 35,
+      "ripe": 54,
+      "overripe": 1,
+      "rotten": 2,
+      "uncertain": 18
+    },
+    "percentages": {
+      "unripe": 31.82,
+      "ripe": 49.09,
+      "overripe": 0.91,
+      "rotten": 1.82,
+      "uncertain": 16.36
+    },
+    "mean_confidence": 0.90493,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 70,
+    "simulated_hours": 42,
+    "frame_index": 2100,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 200.88,
+      "segmentation_filter": 0.0,
+      "classification": 210.8,
+      "total": 411.68
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 35,
+      "ripe": 54,
+      "overripe": 1,
+      "rotten": 2,
+      "uncertain": 18
+    },
+    "percentages": {
+      "unripe": 31.82,
+      "ripe": 49.09,
+      "overripe": 0.91,
+      "rotten": 1.82,
+      "uncertain": 16.36
+    },
+    "mean_confidence": 0.90328,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 75,
+    "simulated_hours": 45,
+    "frame_index": 2250,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 160.49,
+      "segmentation_filter": 0.0,
+      "classification": 210.64,
+      "total": 371.13
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 35,
+      "ripe": 54,
+      "overripe": 2,
+      "rotten": 2,
+      "uncertain": 17
+    },
+    "percentages": {
+      "unripe": 31.82,
+      "ripe": 49.09,
+      "overripe": 1.82,
+      "rotten": 1.82,
+      "uncertain": 15.45
+    },
+    "mean_confidence": 0.91024,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 80,
+    "simulated_hours": 48,
+    "frame_index": 2400,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 202.16,
+      "segmentation_filter": 0.0,
+      "classification": 213.53,
+      "total": 415.69
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 34,
+      "ripe": 54,
+      "overripe": 2,
+      "rotten": 2,
+      "uncertain": 18
+    },
+    "percentages": {
+      "unripe": 30.91,
+      "ripe": 49.09,
+      "overripe": 1.82,
+      "rotten": 1.82,
+      "uncertain": 16.36
+    },
+    "mean_confidence": 0.9027,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 85,
+    "simulated_hours": 51,
+    "frame_index": 2550,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 162.29,
+      "segmentation_filter": 0.0,
+      "classification": 214.82,
+      "total": 377.11
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 32,
+      "ripe": 54,
+      "overripe": 2,
+      "rotten": 3,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 29.09,
+      "ripe": 49.09,
+      "overripe": 1.82,
+      "rotten": 2.73,
+      "uncertain": 17.27
+    },
+    "mean_confidence": 0.8982,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 90,
+    "simulated_hours": 54,
+    "frame_index": 2700,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 203.92,
+      "segmentation_filter": 0.0,
+      "classification": 214.33,
+      "total": 418.25
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 32,
+      "ripe": 54,
+      "overripe": 2,
+      "rotten": 3,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 29.09,
+      "ripe": 49.09,
+      "overripe": 1.82,
+      "rotten": 2.73,
+      "uncertain": 17.27
+    },
+    "mean_confidence": 0.89696,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 95,
+    "simulated_hours": 57,
+    "frame_index": 2850,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 161.57,
+      "segmentation_filter": 0.0,
+      "classification": 213.81,
+      "total": 375.38
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 31,
+      "ripe": 55,
+      "overripe": 2,
+      "rotten": 4,
+      "uncertain": 18
+    },
+    "percentages": {
+      "unripe": 28.18,
+      "ripe": 50.0,
+      "overripe": 1.82,
+      "rotten": 3.64,
+      "uncertain": 16.36
+    },
+    "mean_confidence": 0.90168,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 100,
+    "simulated_hours": 60,
+    "frame_index": 3000,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 202.66,
+      "segmentation_filter": 0.0,
+      "classification": 209.85,
+      "total": 412.51
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 30,
+      "ripe": 54,
+      "overripe": 2,
+      "rotten": 4,
+      "uncertain": 20
+    },
+    "percentages": {
+      "unripe": 27.27,
+      "ripe": 49.09,
+      "overripe": 1.82,
+      "rotten": 3.64,
+      "uncertain": 18.18
+    },
+    "mean_confidence": 0.89666,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 105,
+    "simulated_hours": 63,
+    "frame_index": 3150,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 160.22,
+      "segmentation_filter": 0.0,
+      "classification": 210.81,
+      "total": 371.03
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 29,
+      "ripe": 55,
+      "overripe": 2,
+      "rotten": 4,
+      "uncertain": 20
+    },
+    "percentages": {
+      "unripe": 26.36,
+      "ripe": 50.0,
+      "overripe": 1.82,
+      "rotten": 3.64,
+      "uncertain": 18.18
+    },
+    "mean_confidence": 0.89795,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 110,
+    "simulated_hours": 66,
+    "frame_index": 3300,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 204.57,
+      "segmentation_filter": 0.0,
+      "classification": 213.24,
+      "total": 417.81
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 29,
+      "ripe": 56,
+      "overripe": 2,
+      "rotten": 4,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 26.36,
+      "ripe": 50.91,
+      "overripe": 1.82,
+      "rotten": 3.64,
+      "uncertain": 17.27
+    },
+    "mean_confidence": 0.89869,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 115,
+    "simulated_hours": 69,
+    "frame_index": 3450,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 162.62,
+      "segmentation_filter": 0.0,
+      "classification": 214.57,
+      "total": 377.19
+    }
+  },
+  {
+    "detected": 110,
+    "duplicates": 0,
+    "regions": 110,
+    "quality_rejected": 3,
+    "counts": {
+      "unripe": 29,
+      "ripe": 56,
+      "overripe": 2,
+      "rotten": 4,
+      "uncertain": 19
+    },
+    "percentages": {
+      "unripe": 26.36,
+      "ripe": 50.91,
+      "overripe": 1.82,
+      "rotten": 3.64,
+      "uncertain": 17.27
+    },
+    "mean_confidence": 0.89818,
+    "has_confident_result": true,
+    "shipment_number": 100001,
+    "scenario": "emergency",
+    "product": "banana",
+    "elapsed_seconds": 120,
+    "simulated_hours": 72,
+    "frame_index": 3599,
+    "fixed_masks": true,
+    "timings_ms": {
+      "decode": 157.95,
+      "segmentation_filter": 0.0,
+      "classification": 208.63,
+      "total": 366.58
+    }
+  }
+]

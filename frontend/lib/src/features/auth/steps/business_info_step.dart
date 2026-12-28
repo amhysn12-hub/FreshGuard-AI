@@ -61,10 +61,11 @@ class BusinessInfoStep extends StatefulWidget {
     super.key,
     required this.draft,
     this.editing = false,
+    this.contactOnly = false,
     required this.onNext,
   });
   final RegistrationData draft;
-  final bool editing;
+  final bool editing, contactOnly;
   final VoidCallback onNext;
   @override
   State<BusinessInfoStep> createState() => _BusinessInfoStepState();
@@ -121,13 +122,14 @@ class _BusinessInfoStepState extends State<BusinessInfoStep> {
       spacing: 18,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        field(
-          t.company,
-          d.company,
-          Icons.storefront_outlined,
-          200,
-          (v) => d.company = v,
-        ),
+        if (!widget.contactOnly)
+          field(
+            t.company,
+            d.company,
+            Icons.storefront_outlined,
+            200,
+            (v) => d.company = v,
+          ),
         if (!widget.editing)
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -148,23 +150,24 @@ class _BusinessInfoStepState extends State<BusinessInfoStep> {
               ),
             ],
           ),
-        DropdownButtonFormField<int>(
-          initialValue: d.type,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: t.companyType,
-            prefixIcon: const Icon(Icons.business_outlined),
-          ),
-          items: List.generate(
-            t.types.length,
-            (i) => DropdownMenuItem(
-              value: i,
-              child: Text(t.types[i], style: const TextStyle(fontSize: 14)),
+        if (!widget.contactOnly)
+          DropdownButtonFormField<int>(
+            initialValue: d.type,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: t.companyType,
+              prefixIcon: const Icon(Icons.business_outlined),
             ),
+            items: List.generate(
+              t.types.length,
+              (i) => DropdownMenuItem(
+                value: i,
+                child: Text(t.types[i], style: const TextStyle(fontSize: 14)),
+              ),
+            ),
+            onChanged: (v) => d.type = v,
+            validator: (v) => v == null ? t.typeHint : null,
           ),
-          onChanged: (v) => d.type = v,
-          validator: (v) => v == null ? t.typeHint : null,
-        ),
         if (!widget.editing)
           field(
             t.registration,
