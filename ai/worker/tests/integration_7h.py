@@ -1,4 +1,5 @@
 """Run from ai with python -B -m worker.tests.integration_7h."""
+import os
 import base64
 import csv
 import json
@@ -67,7 +68,8 @@ def check():
                              readings=len(rows),last=r["counts"],regions=r["regions"])
                 print(summary,flush=True)
                 summaries.append(summary)
-                (PHASE/f"worker_{scene}_{number}.json").write_text(json.dumps(rows,indent=2,allow_nan=False))
+                if os.getenv("FG_WRITE_TEST_REPORTS") == "1":
+                    (PHASE/f"worker_{scene}_{number}.json").write_text(json.dumps(rows,indent=2,allow_nan=False))
             proc.stdin.close()
             assert proc.wait(timeout=60)==0
         finally:

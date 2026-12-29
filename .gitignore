@@ -59,3 +59,11 @@ backend/.lan/
 backend/tests/.6e-retry
 backend/tests/*.png
 ai/apple/simulation/**/*.mp4
+
+# Experiment caches and local evidence
+ai/**/runtime/
+ai/**/.runtime/
+ai/**/Ultralytics/
+ai/.venv/
+**/.venv-ai/
+*.partial

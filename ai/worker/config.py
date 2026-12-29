@@ -3,7 +3,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SIM = HERE.parent / "banana/simulation"
 SEGMENTER = SIM / "weights/banana_seg_best.pt"
-CLASSIFIER = HERE.parents[2] / "banana/transfer_checkpoints/mobilenet_v3_large_best.pth"
+
+
+def banana_asset(relative):
+    local = HERE.parent / "banana" / relative
+    legacy = HERE.parents[2] / "banana" / relative
+    return local if local.exists() or not legacy.exists() else legacy
+
+
+CLASSIFIER = banana_asset("transfer_checkpoints/mobilenet_v3_large_best.pth")
 SCENARIOS = ("preventive", "adaptive", "emergency")
 SHAPE = (1672, 941)
 FPS, DURATION, STEP = 30, 120, 5

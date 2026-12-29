@@ -1,0 +1,37 @@
+{
+  "apple_01_healthy.mp4": {
+    "size": 707293269,
+    "sha256": "22960606fa84baa68c1ddfb6a318eca631626bea889ac03be31ab02f4d50d884",
+    "path": "apple/simulation/healthy/apple_01_healthy.mp4"
+  },
+  "apple_02_mixed.mp4": {
+    "size": 615672736,
+    "sha256": "48b6882c4b203d2cc383fa3541ba72a7ddf0686ad5d2a311c643283f5d8fa660",
+    "path": "apple/simulation/mixed/v4/apple_02_mixed.mp4"
+  },
+  "apple_seg_best.pt": {
+    "size": 6615389,
+    "sha256": "6ec9c6ebcc5b1d82c0c450be861caa5dbefb5b96a986bbdd75937af86e869ec1",
+    "path": "apple/experiment_7b/apple_seg_best.pt"
+  },
+  "banana_01_preventive.mp4": {
+    "size": 38760887,
+    "sha256": "c5f8b2a588c9b0096754156cdd36effe0ac391b79016fea27bf64cd9b4bc3daa",
+    "path": "banana/simulation/videos/final/banana_01_preventive.mp4"
+  },
+  "banana_02_adaptive.mp4": {
+    "size": 39330271,
+    "sha256": "30062e996796d241ce195102d0cc914ea5a357db717060b8656733cdb8faf4b6",
+    "path": "banana/simulation/videos/final/banana_02_adaptive.mp4"
+  },
+  "banana_03_emergency.mp4": {
+    "size": 44640664,
+    "sha256": "4b28c54de5e61944560fee38663aa2dc82710617492744f399d80a2f945cd302",
+    "path": "banana/simulation/videos/final/banana_03_emergency.mp4"
+  },
+  "banana_seg_best.pt": {
+    "size": 270724931,
+    "sha256": "64dff6b0975caaab64b4ca736d7f4dc4a54f2822c26d34fc0863d366abb000be",
+    "path": "banana/simulation/weights/banana_seg_best.pt"
+  }
+}

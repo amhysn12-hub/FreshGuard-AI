@@ -22,7 +22,8 @@ def metrics(pairs):
     return [stats(x) for x in [0,.5,.55,.6,.65,.7,.75,.8,.85,.9,.95]]
 
 def main():
-    base=HERE.parents[2]/"banana/FreshGuard_Split/valid"
+    from worker.config import banana_asset
+    base=banana_asset("FreshGuard_Split/valid")
     worker=Worker()
     images=[]
     counts={}

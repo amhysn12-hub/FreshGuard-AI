@@ -14,7 +14,7 @@ out=Path(__file__).resolve().parent
 root=out.parent
 dev='cuda' if torch.cuda.is_available() else 'cpu'
 review=json.load(sys.stdin) if '--review' in sys.argv else None
-ck=torch.load(root.parents[3]/'banana/transfer_checkpoints/mobilenet_v3_large_best.pth',map_location='cpu',weights_only=True)
+ck=torch.load((root.parent/'transfer_checkpoints/mobilenet_v3_large_best.pth' if (root.parent/'transfer_checkpoints/mobilenet_v3_large_best.pth').exists() else root.parents[3]/'banana/transfer_checkpoints/mobilenet_v3_large_best.pth'),map_location='cpu',weights_only=True)
 assert list(ck['classes'])==['overripe','ripe','rotten','unripe'] and ck['image_size']==128
 net=models.mobilenet_v3_large(weights=None)
 net.classifier=nn.Identity()

@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np,cv2,random,csv,hashlib
 base=Path(__file__).resolve().parents[1]
 root=base.parent
-split=root.parents[3]/'banana/FreshGuard_Split'
+split=(root.parent/'FreshGuard_Split' if (root.parent/'FreshGuard_Split').exists() else root.parents[3]/'banana/FreshGuard_Split')
 names=['unripe','ripe','overripe','rotten']
 def samples(part,k):
     files=sorted(p for p in (split/part/k).iterdir() if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp','.bmp'))

@@ -1,0 +1,13 @@
+# CPython 3.12, separate from backend. See README for the CUDA wheel index.
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.4.227
+numpy==2.4.4
+opencv-python==4.13.0.92
+scipy==1.17.1
+pillow==12.2.0
+matplotlib==3.10.9
+pandas==3.0.3
+scikit-learn==1.8.0
+seaborn==0.13.2
+PyYAML==6.0.3

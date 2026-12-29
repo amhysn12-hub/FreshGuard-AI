@@ -148,7 +148,7 @@ def classify():
     from torchvision import models,transforms
     from torch import nn
     from collections import OrderedDict,Counter
-    path=root.parents[3]/'banana/transfer_checkpoints/mobilenet_v3_large_best.pth'
+    path=(root.parent/'transfer_checkpoints/mobilenet_v3_large_best.pth' if (root.parent/'transfer_checkpoints/mobilenet_v3_large_best.pth').exists() else root.parents[3]/'banana/transfer_checkpoints/mobilenet_v3_large_best.pth')
     ck=torch.load(path,map_location='cpu',weights_only=True)
     names=ck['classes']
     size=ck['image_size']

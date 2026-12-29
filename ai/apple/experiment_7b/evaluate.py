@@ -1,7 +1,9 @@
 import os,sys,hashlib,csv,collections,importlib,json
 from pathlib import Path
 D=Path(__file__).resolve().parent
-A=D.parents[3]/'apple'
+A=D.parent
+if not (A/'saved_models/transfer/yolo26n_cls_best.pth').is_file() and (D.parents[3]/'apple/saved_models/transfer/yolo26n_cls_best.pth').is_file():
+ A=D.parents[3]/'apple'
 os.environ.update(YOLO_CONFIG_DIR=str(D/'runtime'),YOLO_AUTOINSTALL='false',YOLO_OFFLINE='true',MPLCONFIGDIR=str(D/'runtime'))
 import torch,numpy as np
 from PIL import Image,ImageDraw,ImageFont
