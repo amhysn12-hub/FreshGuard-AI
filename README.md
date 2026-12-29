@@ -1,34 +1,59 @@
+<p align="center"><img src="frontend/assets/images/logo/fresh_guard_original.jpeg" width="190" alt="FreshGuard AI"></p>
+
 # Fresh Guard AI
 
-[Flutter app](frontend) · [FastAPI and PostgreSQL](backend) · [Classification and segmentation](ai) · [Download weights and images](https://github.com/amhysn12-hub/FreshGuard-AI/releases/tag/freshguard-5g-report)
+**A bilingual Android prototype for produce trading and simulated cold-chain monitoring.**
 
-Fresh Guard is a bilingual Android prototype for fruit traders. Phase 5G connects registration, sessions and export offers to PostgreSQL. Drafts, import requests, notifications and shipment demonstrations still use local memory. Camera inference, video simulation and refrigeration control are outside this build.
+A trader can publish an export offer, request another trader’s shipment and follow an accepted shipment from dispatch to delivery. Both traders see the same monitoring session. A two-minute demonstration represents a 72-hour journey with 25 observations. The system uses simulated scenes and real model inference. It has no physical camera feed, temperature sensor or refrigeration actuator.
 
-## دليل الفريق للتقرير
+[دليل الفريق بالعربي](docs/team-ar.md) · [Setup](#run-the-demo) · [Architecture](docs/architecture) · [Database and ERD](docs/database) · [HTTP API](docs/api) · [Results](docs/scientific) · [Tests](docs/testing)
 
-- [دفاتر تدريب التفاح](ai/apple/coding) و[نتائج التقييم](ai/apple/saved_models)
-- [دفاتر تدريب الموز](ai/banana/coding) و[نتائج CNN](ai/banana/cnn_checkpoints) و[نتائج التعلم بالنقل](ai/banana/transfer_checkpoints)
-- [دفاتر فصل الثمار](ai/segmentation) و[دليل البيانات والأوزان](ai/README.md)
-- [ملف التجار التجريبيين](docs/outputs/phase-5b/FreshGuard-Registry.xlsx) و[ترحيلات قاعدة البيانات](backend/migrations/versions)
-- [اختبارات الخادم](backend/tests) و[اختبارات Flutter](frontend/test) و[اختبارات المحاكي](frontend/integration_test)
+| Sign in | Temperature history | Cooling decision |
+|:--:|:--:|:--:|
+| <img src="docs/screenshots/login.png" width="205" alt="Arabic sign in"> | <img src="docs/screenshots/temperature-en.png" width="205" alt="Simulated air and target temperatures"> | <img src="docs/6G/SCIENCE_detail_ar.png" width="205" alt="Weighted cooling factors in Arabic"> |
 
-حمّل ملفات الأوزان والصور من قسم Releases. فكّ ضغطها داخل مجلد ai مع دمج المجلدات المتطابقة. يحتوي المستودع على الأكواد والنتائج، ولا يشمل تنزيل الكود وحده ملفات الإصدار الكبيرة.
+## What the demo shows
 
-## Local demo
+- One account can buy and sell. Registration checks synthetic national and business records. There is no live government verification or OTP service.
+- Offers last 48 hours. Drafts stay in memory. Offers, requests, decisions, notifications, shipment events and monitoring records persist in PostgreSQL.
+- The seller accepts or rejects a request. Approval reserves the offer and creates a shipment for both parties. The seller can dispatch early. Scheduled dispatch follows midnight in Amman.
+- Banana monitoring estimates visible ripeness, proposes cooling targets and plots simulated air temperature. Apple monitoring highlights visual signs for review. A missing metric is unavailable, never a measured zero.
+- Counts describe visible fruit in one frame. The same fruit can appear many times. Do not sum frame counts or infer disease transmission or food safety.
 
-Use Python 3.12 and PostgreSQL on the development machine. In a new virtual environment, run `python -m pip install -e ".[test]"` from `backend`. Use a dedicated empty local database named `freshguard_db`, a restricted login role named `freshguard_app` with CONNECT, and a local `.env` based on `.env.example`. Keep all credentials private.
+## Run the demo
 
-On a fresh PostgreSQL instance with a local administrator, run these one-time steps in order from `backend`. Each setup script prompts for the local administrator password. Use an isolated test database for tests and disposable demo identities.
+Use a Windows development machine with Git, Python 3.12, PostgreSQL 18, Flutter and an Android emulator. Open PowerShell at the repository root.
 
-```sh
-python -m migrations.bootstrap_reference
-python -m migrations.apply_registry
-python -m migrations.apply_accounts
-python -m migrations.apply_auth
-python -m migrations.apply_offers
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+1. Install the Flutter dependencies first with the [Android guide](frontend/README.md).
+2. Set up the dedicated [AI environment](ai/README.md) and download runtime assets. Training data is optional.
+3. Follow the [database and server setup](backend/README.md) on an empty, dedicated PostgreSQL installation. Keep the API running.
+4. Start Flutter, register two distinct synthetic traders from the [demo workbook](docs/outputs/phase-5b/FreshGuard-Registry.xlsx) and follow the [walkthrough](docs/screenshots).
+5. Use [verification steps](docs/testing) for a fresh installation. Review [known limitations](docs/scientific#limits) before reporting results.
+
+## Download centre
+
+Source archives and Git clones omit large files. Run the following **from the repository root** using the AI Python environment.
+
+```powershell
+python ai/download.py --group runtime --list
+python ai/download.py --group runtime
 ```
 
-Open the [local API docs](http://127.0.0.1:8000/docs). With an Android emulator running, run `flutter pub get` then `flutter run` from `frontend`. The debug build uses the emulator host alias `10.0.2.2:8000`. Register with one eligible synthetic identity and matching business from the workbook, plus a unique test email, mobile and password. Sign in by email. Use a second account to view the first trader's published offers.
+| Collection | Contents | Integrity |
+|---|---|---|
+| [Training data and classifiers](https://github.com/amhysn12-hub/FreshGuard-AI/releases/tag/freshguard-5g-report) | 33 ZIP files, about 1.75 GB | [Manifest](ai/assets.json) |
+| [Simulation media and segmentation](https://github.com/amhysn12-hub/FreshGuard-AI/releases/tag/freshguard-11-simulation) | Five MP4s and two PT files, about 1.72 GB | [Manifest](ai/simulation_assets.json) |
 
-The bundled Cairo font includes its [Open Font License](frontend/assets/fonts/OFL.txt).
+The runtime subset uses nine files from those collections. For all 40 use `python ai/download.py --group all`. The [AI guide](ai/README.md) explains dataset layouts, source attribution and checkpoint selection.
+
+## Repository map
+
+| Location | Start here |
+|---|---|
+| [frontend](frontend) | Flutter client, localization, state synchronization, Android discovery and tests |
+| [backend](backend) | FastAPI, PostgreSQL migrations, local gateway and monitoring queue |
+| [ai/worker](ai/worker) | Inference bridge, scene rendering, thermal simulation and apple analysis |
+| [ai/apple](ai/apple) and [ai/banana](ai/banana) | Training notebooks, experiment outputs and scenario assets |
+| [docs](docs) | [Report evidence](docs/scientific), [OpenAPI JSON](docs/api/openapi.json), [schema](docs/database) and [screenshots](docs/screenshots) |
+
+See the [change log](CHANGELOG.md). The signed Android build, private signing material, real account data and database dumps are excluded. The bundled Cairo font includes its [Open Font License](frontend/assets/fonts/OFL.txt). Dataset attribution and upstream model terms are described in the AI guide.

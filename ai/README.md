@@ -1,6 +1,35 @@
-# AI materials for the project report
+# AI runtime and report materials
 
-Download the [release assets](https://github.com/amhysn12-hub/FreshGuard-AI/releases/tag/freshguard-5g-report) and merge the extracted apple and banana folders here. Run notebooks with the corresponding fruit directory as the working directory. Review paths, datasets and runtime dependencies before running any cells. Some segmentation notebooks use Colab and refer to external files. The saved outputs document earlier runs. This publication did not retrain or re-evaluate models.
+## Run inference
+
+Use a dedicated CPython 3.12 environment from the repository root. The backend and AI packages have different Pillow requirements. Keep them separate.
+
+```powershell
+py -3.12 -m venv ai/.venv
+.\ai\.venv\Scripts\python.exe -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
+.\ai\.venv\Scripts\python.exe -m pip install -r ai/requirements.txt
+.\ai\.venv\Scripts\python.exe -m pip check
+.\ai\.venv\Scripts\python.exe ai/download.py --group runtime
+```
+
+The demonstration environment used the cu126 wheels. On CPU-only machines use the CPU wheel index instead and expect different throughput. The [runtime requirements](requirements.txt) cover the worker and analysis tools. Training notebooks can require their own packages.
+
+The runtime group selects two core classifier ZIPs plus the seven [simulation assets](https://github.com/amhysn12-hub/FreshGuard-AI/releases/tag/freshguard-11-simulation). The [simulation manifest](simulation_assets.json) gives sizes, hashes and installation paths. Keep the destination at its default for running the application. Use only the trusted project releases. With a custom cache, remove or move a corrupted cache entry before trying again. An unexpected existing destination is never silently replaced.
+
+| Purpose | File relative to ai |
+|---|---|
+| Banana segmentation | `banana/simulation/weights/banana_seg_best.pt` |
+| Banana classification | `banana/transfer_checkpoints/mobilenet_v3_large_best.pth` |
+| Apple segmentation | `apple/experiment_7b/apple_seg_best.pt` |
+| Apple classification | `apple/saved_models/transfer/yolo26n_cls_best.pth` |
+| Banana fallback replays | `banana/simulation/videos/final/` |
+| Apple replays | `apple/simulation/healthy/` and `apple/simulation/mixed/v4/` |
+
+The worker prefers classifier files inside ai. When a classifier is absent, an existing installation can still read its matching apple or banana folder beside the repository. The backend selects the interpreter with FG_AI_PYTHON. See the [launcher guide](../backend/README.md) and [test commands](../docs/testing).
+
+## Datasets and checkpoints
+
+[Training release](https://github.com/amhysn12-hub/FreshGuard-AI/releases/tag/freshguard-5g-report) · [Training manifest](assets.json) · [Findings and figures](../docs/scientific)
 
 | Material | Contents |
 | --- | --- |
@@ -9,21 +38,21 @@ Download the [release assets](https://github.com/amhysn12-hub/FreshGuard-AI/rele
 | banana-all-images | Flattened copy of the 5,616 banana images |
 | banana-split | Project split of the same 5,616 images. See [split metadata](banana/freshguard_split_metadata.csv) and [similarity groups](banana/freshguard_similarity_groups.csv). |
 | apple-weights, banana-weights | Each fruit has eight saved classification checkpoints and a YOLO .pt file. The .pt files are separate from the trained .pth checkpoints. |
-| [Segmentation](segmentation) | One apple notebook, three banana notebooks and the accompanying notes. No separate segmentation weights were supplied. |
+| [Segmentation](segmentation) | One apple notebook, three banana notebooks and the accompanying notes. Both segmentation checkpoints are now in the simulation release. |
 
-## Download options
+## Training downloads
 
 With Python 3.12 from the repository root, use one of these commands. The helper verifies SHA-256 before extraction. Existing files with different contents are protected. Use a new cache folder if an earlier download was interrupted.
 
 ```sh
-python ai/download.py --cache ../freshguard-archives
+python ai/download.py --group training --cache ../freshguard-archives
 python ai/download.py --group apple-weights
 python ai/download.py --group banana-weights
 python ai/download.py --group apple-data-224
 python ai/download.py --group banana-split
 ```
 
-The full set uses about 1.75 GB of downloads plus 1.8 GB of extracted data. Each ZIP is independent. For manual installation extract every matching ZIP into ai, including each numbered part. See [file sizes and SHA-256](assets.json). All 15 training plots and confusion matrices are in the results folders above the model weights. No data download is needed for report tables or plots.
+The training collection uses about 1.75 GB of downloads plus 1.8 GB of extracted data. Each ZIP is independent. Run notebooks from the corresponding fruit directory after reviewing input paths. The notebooks document historical training and can use additional Colab or training-only dependencies. No notebook is needed to run the worker. For manual installation extract every matching ZIP into ai, including each numbered part. See [file sizes and SHA-256](assets.json). All 15 training plots and confusion matrices are in the results folders above the model weights. No data download is needed for report tables or plots.
 
 ## Interpreting the results
 
@@ -35,7 +64,8 @@ The full set uses about 1.75 GB of downloads plus 1.8 GB of extracted data. Each
 Count each split once. The processed apple training set includes augmented versions. The three banana folders are alternative layouts of the dataset. For report figures, distinguish per-class metrics, validation and held-out test scores. These results concern classification of individual images. They do not measure detection, tracking, fruit counts or video performance.
 
 - [Apple YOLO classification summary](apple/saved_models/transfer/yolo26n_cls_test_summary.csv) records 88 correct predictions out of 88 test images.
-- [Banana YOLO classification summary](banana/transfer_checkpoints/yolo26n_cls_test_summary.csv) records 796 correct predictions out of 830 test images.
+- [Deployed banana MobileNet class metrics](banana/transfer_checkpoints/mobilenet_v3_large_test_class_metrics.csv) are the source for the deployed classifier.
+- [Comparison only, banana YOLO classification summary](banana/transfer_checkpoints/yolo26n_cls_test_summary.csv) records 796 correct predictions out of 830 test images.
 
 ## Source notes
 

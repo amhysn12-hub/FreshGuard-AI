@@ -1,5 +1,48 @@
 # PostgreSQL data model
 
+## Entity relationships
+
+Each edge describes one foreign key. A circle indicates optional participation. Uniqueness is derived from unconditional key constraints. A partial index additionally permits at most one accepted request per offer. The service limits a completed simulation to 25 readings.
+
+```mermaid
+erDiagram
+  currencies ||..o{ countries : "currency_code"
+  countries ||..o{ mock_national_registry : "nationality_code"
+  countries ||..o{ regions : "country_code"
+  mock_national_registry ||..o{ mock_commercial_registry : "owner_registry_id"
+  countries ||..o{ mock_commercial_registry : "registration_country"
+  mock_national_registry ||..o| users : "national_registry_id"
+  users ||..o{ auth_sessions : "user_id"
+  mock_commercial_registry ||..o| businesses : "commercial_registry_id"
+  users ||..o| businesses : "user_id"
+  currencies ||..o{ export_offers : "currency"
+  regions ||..o{ export_offers : "departure_from_region"
+  regions ||..o{ export_offers : "destination_to_region"
+  countries ||..o{ export_offers : "origin"
+  products ||..o{ export_offers : "product"
+  users ||..o{ export_offers : "seller_id"
+  countries ||..o{ import_requests : "buyer_country"
+  users ||..o{ import_requests : "buyer_id"
+  export_offers ||..o{ import_requests : "offer_id"
+  import_requests ||..o| shipments : "request_id_request_status"
+  shipments ||..o| monitoring_sessions : "shipment_id"
+  users ||..o{ monitoring_sessions : "started_by"
+  users |o..o{ shipment_events : "actor_id"
+  shipments ||..o{ shipment_events : "shipment_id"
+  monitoring_sessions ||..o{ monitoring_readings : "session_id"
+  monitoring_sessions ||..o{ monitoring_readings : "session_id_product"
+  monitoring_readings ||..o| cooling_decisions : "reading_id"
+  monitoring_readings ||..o| cooling_decisions : "reading_id_product"
+  monitoring_sessions ||..o{ monitoring_alerts : "session_id"
+  monitoring_readings |o..o{ monitoring_alerts : "session_id_reading_id"
+  users |o..o{ notifications : "actor_id"
+  monitoring_alerts |o..o{ notifications : "monitoring_alert_id"
+  users ||..o{ notifications : "recipient_id"
+  import_requests ||..o{ notifications : "request_id"
+```
+
+## Foreign key map
+
 The diagram shows foreign key direction from child to parent. Each arrow denotes one constraint, including composite keys. The dictionary lists the ORM fields. See [migrations](../../backend/migrations/versions) for check constraints, partial indexes, database permissions and the authoritative schema. The Alembic metadata table is separate.
 
 ```mermaid
