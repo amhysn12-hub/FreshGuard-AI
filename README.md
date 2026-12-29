@@ -2,6 +2,9 @@
 
 # Fresh Guard AI
 
+**Graduation report (2026/2027) | January 2027**  
+[Download PDF](docs/report/Fresh_Guard_AI_Final.pdf) | [Download Word](docs/report/Fresh_Guard_AI_Final.docx)
+
 **A bilingual Android prototype for produce trading and simulated cold-chain monitoring.**
 
 A trader can publish an export offer, request another trader’s shipment and follow an accepted shipment from dispatch to delivery. Both traders see the same monitoring session. A two-minute demonstration represents a 72-hour journey with 25 observations. The system uses simulated scenes and real model inference. It has no physical camera feed, temperature sensor or refrigeration actuator.
