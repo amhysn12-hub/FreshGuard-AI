@@ -67,3 +67,5 @@ ai/**/Ultralytics/
 ai/.venv/
 **/.venv-ai/
 *.partial
+ai/banana/simulation/videos/**/*.mp4
+*.egg-info/
