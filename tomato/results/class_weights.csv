@@ -1,0 +1,7 @@
+Class,Training images,Class weight
+Mature Green,332,0.9237
+Breaker,71,4.3192
+Turning,155,1.9785
+Pink,507,0.6049
+Light Red,367,0.8356
+Red,408,0.7516

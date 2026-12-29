@@ -1,0 +1,4 @@
+Architecture,Validation accuracy,Validation macro F1
+InceptionV3,60.16%,59.22%
+MobileNetV2,74.33%,73.43%
+ResNet50,86.86%,85.06%

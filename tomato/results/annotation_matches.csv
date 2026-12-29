@@ -1,0 +1,7 @@
+Dataset 1 label,Corresponding IEEE label,Matched objects (IoU ≥ 0.50)
+class 1,Green,226
+class 2,Breaker,268
+class 3,Turning,211
+class 4,Pink,392
+class 5,Light Red,392
+class 6,Red,136

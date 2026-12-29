@@ -1,0 +1,6 @@
+Minimum target / class,Training images,Validation accuracy,Validation macro F1,Epochs
+220,"1,421",15.40%,4.45%,7
+300,"1,800",68.38%,67.38%,30
+400,"2,400",70.43%,70.55%,30
+500,"3,000",70.84%,70.62%,30
+600,"3,600",73.10%,73.23%,30
